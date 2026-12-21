@@ -1,0 +1,28 @@
+{
+  "observed_date": "2026-12-21",
+  "url": "https://cloakr.ai/admin.php",
+  "displayed_version": "2.5.7",
+  "method": "Read-only DOM inspection of public login page, without sign-in; not a full network capture",
+  "external_references": [
+    {
+      "type": "preconnect",
+      "url": "https://fonts.googleapis.com/"
+    },
+    {
+      "type": "preconnect",
+      "url": "https://fonts.gstatic.com/"
+    },
+    {
+      "type": "stylesheet",
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    },
+    {
+      "type": "script",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+    }
+  ],
+  "local_application_script": "https://cloakr.ai/frontend/dist/assets/index-Dt4FKh7E.js",
+  "reviewed_upstream_commit": "be370b241cb323f39053be396151e58317311df0",
+  "live_backend_commit_verified": false,
+  "production_changes_applied": false
+}

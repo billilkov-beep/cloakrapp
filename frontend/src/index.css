@@ -1,0 +1,2725 @@
+@import "tailwindcss";
+
+/* Vite writes hashed output into ../dist, which Tailwind's automatic source
+   detection would otherwise scan — each build would change what the next
+   build sees, so content hashes never stabilize. Keep dist out of the scan. */
+@source not "../dist";
+/*  Layout half of the component styles below, in Tailwind's base layer.
+
+   The rest of this file is unlayered on purpose: visual properties (padding,
+   radius, font size, colours, borders) of .btn, .form-input, .card and the
+   other component classes stay authoritative, so every button and field
+   looks the same wherever it is used. Layout properties (display, width,
+   margin, flex, grid placement, fluid widths) live here instead, so a Tailwind utility on
+   the element wins — hidden / xl:block, w-14, flex-1, ml-auto, w-auto now do
+   what the markup says. Unlayered, `.btn { display: inline-flex }` beat
+   `hidden` and `input { width: 100% }` beat `w-14`.
+
+   Fixed sizes (a 20px checkbox, a 480px modal) stay below with the look.
+
+   Adding a rule? Put display / fluid width / margin / flex / grid placement here,
+   everything else in the matching rule further down.  */
+@layer base {
+  .dashboard {
+    margin: 40px auto;
+  }
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  .input {
+    width: 100%;
+  }
+  .input-with-icon {
+    display: flex;
+    width: 100%;
+  }
+  table {
+    width: 100%;
+  }
+  .dropdown-menu {
+    margin-top: 8px !important;
+  }
+  .badge {
+    display: inline-flex;
+  }
+  .alert-banner {
+    display: flex;
+    margin-bottom: 16px;
+  }
+  .progress-ring {
+    display: flex;
+  }
+  .icon-circle {
+    display: flex;
+  }
+  .header {
+    display: flex;
+    margin-bottom: 40px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .divider {
+    margin: 16px 0;
+  }
+  .page-header {
+    display: flex;
+    margin-bottom: 16px;
+  }
+  .page-table {
+    width: 100%;
+  }
+  .tracker-table {
+    min-width: 100%;
+    width: max-content;
+  }
+  .tracker-table td button,
+  .tracker-table td .action-btn {
+    flex-shrink: 0;
+  }
+  .form-input {
+    width: 100%;
+  }
+  .form-select {
+    width: 100%;
+  }
+  .form-textarea {
+    width: 100%;
+  }
+  .form-label {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .btn {
+    display: inline-flex;
+  }
+  .modal-overlay {
+    display: flex;
+  }
+  .modal-content {
+    width: 100%;
+  }
+  .modal-header {
+    display: flex;
+    margin-bottom: 16px;
+  }
+  .modal-footer {
+    display: flex;
+    margin-top: 16px;
+  }
+  .empty-state-icon {
+    margin: 0 auto 16px;
+  }
+  .empty-state-title {
+    margin-bottom: 8px;
+  }
+  .status-badge {
+    display: inline-flex;
+  }
+  .form-hint {
+    margin-top: 6px;
+  }
+  .form-checkbox-label {
+    display: flex;
+  }
+  .form-checkbox-label input[type="checkbox"] {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .form-checkbox-content {
+    flex: 1;
+  }
+  .form-checkbox-description {
+    margin: 2px 0 0 0;
+  }
+  .form-section {
+    display: flex;
+  }
+  .form-divider {
+    margin-top: 32px;
+  }
+  .form-section-title {
+    margin-bottom: 16px;
+  }
+  .action-buttons {
+    display: flex;
+  }
+  @media (max-width: 1024px) {
+    .dashboard {
+      margin: 24px auto;
+    }
+  }
+  @media (max-width: 768px) {
+    .dashboard {
+      margin: 16px auto;
+    }
+    .modal-content {
+      max-width: 100%;
+    }
+    .header {
+      margin-bottom: 20px;
+    }
+  }
+  @media (max-width: 480px) {
+    .dashboard {
+      margin: 8px;
+    }
+    .modal-content {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .conversions-filters .conversions-search {
+      grid-column: span 1 !important;
+    }
+    .conversions-filters .conversions-dates {
+      grid-column: span 1 !important;
+    }
+    .tb-release {
+      width: auto !important;
+      min-width: 0 !important;
+    }
+    .tb-search {
+      width: 100% !important;
+    }
+    .tb-hide-sm {
+      display: none !important;
+    }
+  }
+  .card-metric-grid {
+    display: grid;
+  }
+}
+
+/* CSS Variables for Theming */
+:root {
+  /* Base */
+  --color-bg-main: #f4f5f7;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #f4f5f7;
+  --color-bg-hover: #f0f1f3;
+  --color-bg-soft: #f0f1f3;
+  --color-bg-dropdown: #ffffff;
+
+  /* Text */
+  --color-text-primary: #111111;
+  --color-text-secondary: #8f9196;
+  --color-text-muted: #b6b8bc;
+  --color-text-inverse: #ffffff;
+
+  /* Accent */
+  --color-primary: #f05a3e;
+  --color-primary-hover: #e14f34;
+  --color-primary-light: #ffe7e1;
+  --color-primary-shadow: rgba(240, 90, 62, 0.25);
+  --color-accent-turquoise: #0ea5e9;
+  --color-accent-purple: #8b5cf6;
+  --color-real-rev: #4338CA;
+  --color-real-roi: #6366F1;
+  --color-ctr: #EC4899;
+
+  /* Borders */
+  --color-border: #ececec;
+  --color-border-dark: #ececec;
+
+  /* Shadows */
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.04);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  /* Status Colors (Backward Compatibility) */
+  --color-success: #10b981;
+  --color-success-bg: #d1fae5;
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fef3c7;
+  --color-warning-border: #fde68a;
+  --color-danger: #ef4444;
+  --color-danger-bg: #fee2e2;
+  --color-danger-border: #fecaca;
+  --color-info: #3b82f6;
+  --color-info-bg: #dbeafe;
+
+  /* Header Colors */
+  --color-bg-header: #f4f5f7;
+  --color-text-header: #111111;
+
+  /* Sidebar */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+}
+
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  transition: 0.25s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] {
+  --color-bg-main: #121417;
+  --color-bg-card: #1A1D21;
+  --color-bg-sidebar: #1A1D21;
+  --color-bg-hover: #22262B;
+  --color-bg-soft: #22262B;
+  --color-bg-dropdown: #22262B;
+
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #A1A5AB;
+  --color-text-muted: #6C7178;
+  /* On the primary accent this theme inherits coral from :root, so text on
+     primary stays white — the value existed but had no consumers until
+     .btn-primary started using it. */
+  --color-text-inverse: #ffffff;
+
+  --color-primary-shadow: rgba(240, 90, 62, 0.15);
+  --color-primary-light: rgba(240, 90, 62, 0.15);
+
+  --color-border: #2A2E34;
+  --color-border-dark: #2A2E34;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  /* Status Colors Dark Overrides */
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.35);
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-danger-border: rgba(239, 68, 68, 0.35);
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.12);
+  --color-success-border: rgba(16, 185, 129, 0.35);
+  --color-info: #3b82f6;
+  --color-info-bg: rgba(59, 130, 246, 0.12);
+  --color-info-border: rgba(59, 130, 246, 0.35);
+
+  --color-bg-header: #181b1f;
+  --color-text-header: #F5F5F5;
+}
+
+[data-theme="dark"] .navbar-header {
+  background: rgba(24, 27, 31, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Green Theme Overrides */
+[data-theme="green"] {
+  --color-bg-main: #F4F7F6;
+  --color-bg-card: #FFFFFF;
+  --color-bg-sidebar: #F4F7F6;
+  --color-bg-hover: #E9EDEC;
+  --color-bg-soft: #E9EDEC;
+  --color-bg-dropdown: #FFFFFF;
+
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #9CA3AF;
+  --color-text-inverse: #FFFFFF;
+
+  --color-primary: #114D32;
+  --color-primary-hover: #0e3e28;
+  --color-primary-light: #D1F5D3;
+  --color-primary-shadow: rgba(17, 77, 50, 0.2);
+
+  --color-border: #F0F0F0;
+  --color-border-dark: #E5E7EB;
+
+  --shadow-main: 0 4px 20px rgba(0, 0, 0, 0.03);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.02);
+
+  --color-bg-header: #F4F7F6;
+  --color-text-header: #1A1A1A;
+}
+
+/* Neon Night Theme Overrides (High-Contrast) */
+[data-theme="neon"] {
+  --color-bg-main: #000000;
+  --color-bg-card: #121212;
+  --color-bg-sidebar: #121212;
+  --color-bg-hover: #262626;
+  --color-bg-soft: #1a1a1a;
+  --color-bg-dropdown: #121212;
+
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #6B7280;
+  --color-text-inverse: #000000;
+
+  --color-primary: #A3E635;
+  --color-primary-hover: #84cc16;
+  --color-primary-light: rgba(163, 230, 53, 0.15);
+  --color-primary-shadow: rgba(163, 230, 53, 0.2);
+
+  --color-border: #333333;
+  --color-border-dark: #333333;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.8);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.6);
+
+  /* Status Colors Neon Overrides */
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.15);
+  --color-warning-border: rgba(251, 191, 36, 0.4);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.15);
+  --color-danger-border: rgba(248, 113, 113, 0.4);
+  --color-success: #34d399;
+  --color-success-bg: rgba(52, 211, 153, 0.15);
+  --color-success-border: rgba(52, 211, 153, 0.4);
+  --color-info: #60a5fa;
+  --color-info-bg: rgba(96, 165, 250, 0.15);
+  --color-info-border: rgba(96, 165, 250, 0.4);
+
+  --color-bg-header: rgba(18, 18, 18, 0.85);
+  --color-text-header: #FFFFFF;
+}
+
+[data-theme="neon"] .navbar-header {
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(163, 230, 53, 0.1);
+}
+
+/* Terminal — a phosphor console: near-black glass, one green accent, a
+   scanline texture and a tube vignette. Deliberately static: a CRT is a
+   picture of light, not an animation. The overlays are fixed body pseudo-
+   elements above every layer (pointer-events pass through) — that is what
+   makes them read as the tube rather than as page decoration. */
+[data-theme="terminal"] {
+  --color-bg-main: #05070a;
+  --color-bg-card: #0a0e13;
+  --color-bg-sidebar: #070a0e;
+  --color-bg-hover: #101720;
+  --color-bg-soft: #0d1319;
+  --color-bg-dropdown: #0a0e13;
+
+  --color-text-primary: #cfe9da;
+  --color-text-secondary: #7fa491;
+  --color-text-muted: #4e6b5b;
+  --color-text-inverse: #04120a;
+
+  --color-primary: #35f08a;
+  --color-primary-hover: #2bd878;
+  --color-primary-light: rgba(53, 240, 138, 0.12);
+  --color-primary-shadow: rgba(53, 240, 138, 0.25);
+
+  --color-border: #16211b;
+  --color-border-dark: #1c2b22;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.8);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.6);
+
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.14);
+  --color-warning-border: rgba(251, 191, 36, 0.4);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.14);
+  --color-danger-border: rgba(248, 113, 113, 0.4);
+  --color-success: #34d399;
+  --color-success-bg: rgba(52, 211, 153, 0.14);
+  --color-success-border: rgba(52, 211, 153, 0.4);
+  --color-info: #60a5fa;
+  --color-info-bg: rgba(96, 165, 250, 0.14);
+  --color-info-border: rgba(96, 165, 250, 0.4);
+
+  --color-bg-header: rgba(8, 12, 16, 0.88);
+  --color-text-header: #cfe9da;
+}
+
+[data-theme="terminal"] .navbar-header {
+  background: rgba(7, 10, 14, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(53, 240, 138, 0.16);
+}
+
+/* Phosphor bleed: the accent glows the way phosphor does when it is hit. */
+[data-theme="terminal"] .btn-primary {
+  text-shadow: 0 0 8px rgba(53, 240, 138, 0.45);
+  box-shadow: 0 0 16px rgba(53, 240, 138, 0.25);
+}
+
+[data-theme="terminal"] body {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="terminal"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+
+[data-theme="terminal"] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Aurora — cold light over deep navy. The washes drift slowly across the
+   page background and the navbar carries a static bloom; both are decoration
+   the panel reads fine without, so reduced-motion turns the drift off. */
+[data-theme="aurora"] {
+  --color-bg-main: #070b18;
+  --color-bg-card: #0c1224;
+  --color-bg-sidebar: #0a0f1f;
+  --color-bg-hover: #131b33;
+  --color-bg-soft: #0f162b;
+  --color-bg-dropdown: #0c1224;
+
+  --color-text-primary: #e6edf7;
+  --color-text-secondary: #8fa0bf;
+  --color-text-muted: #5b6a8a;
+  --color-text-inverse: #06101f;
+
+  --color-primary: #7dd3fc;
+  --color-primary-hover: #38bdf8;
+  --color-primary-light: rgba(125, 211, 252, 0.14);
+  --color-primary-shadow: rgba(125, 211, 252, 0.22);
+
+  --color-border: #1b2440;
+  --color-border-dark: #232e52;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.65);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.45);
+
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.14);
+  --color-warning-border: rgba(251, 191, 36, 0.4);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.14);
+  --color-danger-border: rgba(248, 113, 113, 0.4);
+  --color-success: #34d399;
+  --color-success-bg: rgba(52, 211, 153, 0.14);
+  --color-success-border: rgba(52, 211, 153, 0.4);
+  --color-info: #60a5fa;
+  --color-info-bg: rgba(96, 165, 250, 0.14);
+  --color-info-border: rgba(96, 165, 250, 0.4);
+
+  --color-bg-header: rgba(10, 15, 31, 0.75);
+  --color-text-header: #e6edf7;
+}
+
+[data-theme="aurora"] .navbar-header {
+  background: rgba(10, 15, 31, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+  /* Header bloom: a cold halo under the bar. Static — animating a box-shadow
+     on a fixed bar repaints it every frame for a glow nobody watches. */
+  box-shadow: 0 10px 36px rgba(56, 189, 248, 0.14);
+}
+
+[data-theme="aurora"] body {
+  background-image:
+    radial-gradient(42% 34% at 18% 0%, rgba(56, 189, 248, 0.10), transparent 70%),
+    radial-gradient(48% 40% at 85% 8%, rgba(129, 140, 248, 0.09), transparent 70%),
+    radial-gradient(52% 42% at 50% 110%, rgba(45, 212, 191, 0.07), transparent 70%);
+  background-attachment: fixed;
+  animation: aurora-drift 48s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="aurora"] body { animation: none; }
+}
+
+/* ─── Twins for the themes that had only one half, so the navbar night-mode
+   toggle can stay inside the user's scheme (see utils/themeMode.js). Each
+   keeps its original's accent family and character. */
+
+/* Green Dark — the pine forest at night: deep green-black, an emerald
+   accent bright enough to read on it. */
+[data-theme="green-dark"] {
+  --color-bg-main: #0b1310;
+  --color-bg-card: #111c17;
+  --color-bg-sidebar: #0e1713;
+  --color-bg-hover: #18261f;
+  --color-bg-soft: #15211b;
+  --color-bg-dropdown: #111c17;
+
+  --color-text-primary: #e4efe8;
+  --color-text-secondary: #98aea2;
+  --color-text-muted: #62776b;
+  --color-text-inverse: #04140b;
+
+  --color-primary: #3ccf86;
+  --color-primary-hover: #2fb874;
+  --color-primary-light: rgba(60, 207, 134, 0.14);
+  --color-primary-shadow: rgba(60, 207, 134, 0.2);
+
+  --color-border: #1c2a23;
+  --color-border-dark: #24352c;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.35);
+
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.35);
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-danger-border: rgba(239, 68, 68, 0.35);
+  --color-success: #34d399;
+  --color-success-bg: rgba(52, 211, 153, 0.12);
+  --color-success-border: rgba(52, 211, 153, 0.35);
+  --color-info: #60a5fa;
+  --color-info-bg: rgba(96, 165, 250, 0.12);
+  --color-info-border: rgba(96, 165, 250, 0.35);
+
+  --color-bg-header: #0e1713;
+  --color-text-header: #e4efe8;
+}
+
+[data-theme="green-dark"] .navbar-header {
+  background: rgba(14, 23, 19, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(60, 207, 134, 0.1);
+}
+
+/* Neon Day — the same high contrast in daylight: pure white, ink-black
+   text and hard borders, the lime deepened until white text holds on it. */
+[data-theme="neon-light"] {
+  --color-bg-main: #f6f7f2;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #ffffff;
+  --color-bg-hover: #eef1e6;
+  --color-bg-soft: #f0f2ea;
+  --color-bg-dropdown: #ffffff;
+
+  --color-text-primary: #050505;
+  --color-text-secondary: #4b5045;
+  --color-text-muted: #7d8274;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #4d8a0c;
+  --color-primary-hover: #3f7209;
+  --color-primary-light: rgba(132, 204, 22, 0.18);
+  --color-primary-shadow: rgba(77, 138, 12, 0.22);
+
+  --color-border: #dfe3d4;
+  --color-border-dark: #c9cfba;
+
+  --shadow-main: 0 6px 24px rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.04);
+
+  --color-bg-header: #ffffff;
+  --color-text-header: #050505;
+}
+
+[data-theme="neon-light"] .navbar-header {
+  border-bottom: 2px solid #a3e635;
+}
+
+/* Terminal Paper — the console's printout: pale green-bar fanfold paper,
+   dark phosphor-green ink, tabular figures. The green-bar bands replace the
+   scanlines and are just as static; no vignette — paper is lit evenly. */
+[data-theme="terminal-light"] {
+  --color-bg-main: #eef3ed;
+  --color-bg-card: #f9fbf8;
+  --color-bg-sidebar: #f3f7f2;
+  --color-bg-hover: #e3ece3;
+  --color-bg-soft: #e8f0e8;
+  --color-bg-dropdown: #f9fbf8;
+
+  --color-text-primary: #0c2116;
+  --color-text-secondary: #3e5c4a;
+  --color-text-muted: #6d8878;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #0b7f43;
+  --color-primary-hover: #086836;
+  --color-primary-light: rgba(11, 127, 67, 0.12);
+  --color-primary-shadow: rgba(11, 127, 67, 0.2);
+
+  --color-border: #d3e0d6;
+  --color-border-dark: #bfd1c4;
+
+  --shadow-main: 0 4px 18px rgba(12, 33, 22, 0.06);
+  --shadow-soft: 0 2px 8px rgba(12, 33, 22, 0.04);
+
+  --color-bg-header: rgba(243, 247, 242, 0.92);
+  --color-text-header: #0c2116;
+}
+
+[data-theme="terminal-light"] .navbar-header {
+  background: rgba(243, 247, 242, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px dashed rgba(11, 127, 67, 0.35);
+}
+
+[data-theme="terminal-light"] body {
+  font-variant-numeric: tabular-nums;
+  background-image: repeating-linear-gradient(0deg, rgba(11, 127, 67, 0.035) 0 28px, transparent 28px 56px);
+  background-attachment: fixed;
+}
+
+/* Aurora Day — the polar sky at noon: icy white-blue, a deeper sky accent
+   and the same three washes, fainter, drifting just as slowly. */
+[data-theme="aurora-light"] {
+  --color-bg-main: #f2f6fc;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #f7faff;
+  --color-bg-hover: #e8eef8;
+  --color-bg-soft: #edf2fa;
+  --color-bg-dropdown: #ffffff;
+
+  --color-text-primary: #0d1a2e;
+  --color-text-secondary: #4a5b78;
+  --color-text-muted: #7d8ba5;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #0277b6;
+  --color-primary-hover: #025f93;
+  --color-primary-light: rgba(56, 189, 248, 0.16);
+  --color-primary-shadow: rgba(2, 119, 182, 0.2);
+
+  --color-border: #dbe4f0;
+  --color-border-dark: #c8d4e6;
+
+  --shadow-main: 0 8px 28px rgba(30, 64, 120, 0.08);
+  --shadow-soft: 0 3px 10px rgba(30, 64, 120, 0.05);
+
+  --color-bg-header: rgba(255, 255, 255, 0.75);
+  --color-text-header: #0d1a2e;
+}
+
+[data-theme="aurora-light"] .navbar-header {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(2, 119, 182, 0.12);
+  box-shadow: 0 10px 36px rgba(56, 189, 248, 0.12);
+}
+
+[data-theme="aurora-light"] body {
+  background-image:
+    radial-gradient(42% 34% at 18% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(48% 40% at 85% 8%, rgba(129, 140, 248, 0.11), transparent 70%),
+    radial-gradient(52% 42% at 50% 110%, rgba(45, 212, 191, 0.10), transparent 70%);
+  background-attachment: fixed;
+  animation: aurora-drift 48s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="aurora-light"] body { animation: none; }
+}
+
+/* ─── Palette themes — color schemes ported from the DESIGN-*.md analyses.
+   Fonts are NOT swapped: the source palettes assume proprietary brand
+   faces whose own docs list Inter as the sanctioned stand-in — which is
+   already this app's stack. Palette vars only. */
+
+/* Cobalt Light — signal blue #0070d1 on white, airy minimal chrome (DESIGN-playstation.md) */
+[data-theme="cobalt"] {
+  --color-bg-main: #f3f3f3;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #f3f3f3;
+  --color-bg-hover: #ececec;
+  --color-bg-soft: #f5f7fa;
+  --color-bg-dropdown: #ffffff;
+
+  --color-text-primary: #000000;
+  --color-text-secondary: rgba(0, 0, 0, 0.6);
+  --color-text-muted: #6b6b6b;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #0070d1;
+  --color-primary-hover: #0064b7;
+  --color-primary-light: #e3f0fc;
+  --color-primary-shadow: rgba(0, 112, 209, 0.22);
+
+  --color-border: #e8e8e8;
+  --color-border-dark: #e0e0e0;
+
+  --shadow-main: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+  --color-bg-header: #ffffff;
+  --color-text-header: #000000;
+}
+
+/* Cobalt Dark — signal blue on the pure-black canvas (DESIGN-playstation.md) */
+[data-theme="cobalt-dark"] {
+  --color-bg-main: #000000;
+  --color-bg-card: #121314;
+  --color-bg-sidebar: #121314;
+  --color-bg-hover: #1f2024;
+  --color-bg-soft: #181818;
+  --color-bg-dropdown: #181818;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.7);
+  --color-text-muted: rgba(229, 229, 229, 0.55);
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #0070d1;
+  --color-primary-hover: #0064b7;
+  --color-primary-light: rgba(0, 112, 209, 0.16);
+  --color-primary-shadow: rgba(0, 112, 209, 0.25);
+
+  --color-border: #26282c;
+  --color-border-dark: #26282c;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.35);
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-danger-border: rgba(239, 68, 68, 0.35);
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.12);
+  --color-success-border: rgba(16, 185, 129, 0.35);
+  --color-info: #3b82f6;
+  --color-info-bg: rgba(59, 130, 246, 0.12);
+  --color-info-border: rgba(59, 130, 246, 0.35);
+
+  --color-bg-header: #121314;
+  --color-text-header: #ffffff;
+}
+
+[data-theme="cobalt-dark"] .navbar-header {
+  background: rgba(18, 19, 20, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Canary Light — black-pill CTAs, canary-yellow accent on white (DESIGN-miro.md) */
+[data-theme="canary"] {
+  --color-bg-main: #f7f8fa;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #f7f8fa;
+  --color-bg-hover: #f0f1f5;
+  --color-bg-soft: #fafbfc;
+  --color-bg-dropdown: #ffffff;
+
+  --color-text-primary: #1c1c1e;
+  --color-text-secondary: #555a6a;
+  --color-text-muted: #a5a8b5;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #1c1c1e;
+  --color-primary-hover: #2c2c34;
+  --color-primary-light: rgba(28, 28, 30, 0.08);
+  --color-primary-shadow: rgba(28, 28, 30, 0.2);
+
+  --color-border: #e0e2e8;
+  --color-border-dark: #c7cad5;
+
+  --shadow-main: 0 4px 12px rgba(5, 0, 56, 0.06);
+  --shadow-soft: 0 1px 2px rgba(5, 0, 56, 0.04);
+
+  --color-bg-header: #ffffff;
+  --color-text-header: #1c1c1e;
+}
+
+/* Canary Dark — canary yellow on warm charcoal (DESIGN-miro.md) */
+[data-theme="canary-dark"] {
+  --color-bg-main: #161719;
+  --color-bg-card: #1c1c1e;
+  --color-bg-sidebar: #1c1c1e;
+  --color-bg-hover: #2c2c34;
+  --color-bg-soft: #232326;
+  --color-bg-dropdown: #232326;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a5a8b5;
+  --color-text-muted: #6b6f7e;
+  --color-text-inverse: #000000;
+
+  --color-primary: #ffd02f;
+  --color-primary-hover: #fcb900;
+  --color-primary-light: rgba(255, 208, 47, 0.14);
+  --color-primary-shadow: rgba(255, 208, 47, 0.2);
+
+  --color-border: #2e2f33;
+  --color-border-dark: #2e2f33;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.35);
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-danger-border: rgba(239, 68, 68, 0.35);
+  --color-success: #00b473;
+  --color-success-bg: rgba(0, 180, 115, 0.12);
+  --color-success-border: rgba(0, 180, 115, 0.35);
+  --color-info: #4262ff;
+  --color-info-bg: rgba(66, 98, 255, 0.12);
+  --color-info-border: rgba(66, 98, 255, 0.35);
+
+  --color-bg-header: #1c1c1e;
+  --color-text-header: #ffffff;
+}
+
+[data-theme="canary-dark"] .navbar-header {
+  background: rgba(28, 28, 30, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 208, 47, 0.08);
+}
+
+/* Parchment Light — warm putty-cream canvas, ink-black pill CTAs (DESIGN-mastercard.md) */
+[data-theme="parchment"] {
+  --color-bg-main: #f3f0ee;
+  --color-bg-card: #fcfbfa;
+  --color-bg-sidebar: #f3f0ee;
+  --color-bg-hover: #eae6e1;
+  --color-bg-soft: #f7f5f3;
+  --color-bg-dropdown: #fcfbfa;
+
+  --color-text-primary: #141413;
+  --color-text-secondary: #696969;
+  --color-text-muted: #8f8a83;
+  --color-text-inverse: #f3f0ee;
+
+  --color-primary: #141413;
+  --color-primary-hover: #262627;
+  --color-primary-light: rgba(20, 20, 19, 0.07);
+  --color-primary-shadow: rgba(20, 20, 19, 0.18);
+
+  --color-border: #e5e1dc;
+  --color-border-dark: #d1cdc7;
+
+  --shadow-main: 0 4px 24px rgba(0, 0, 0, 0.04);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+  --color-bg-header: #fcfbfa;
+  --color-text-header: #141413;
+}
+
+/* Parchment Dark — ink canvas, cream elevated surfaces (DESIGN-mastercard.md) */
+[data-theme="parchment-dark"] {
+  --color-bg-main: #141413;
+  --color-bg-card: #1e1e1d;
+  --color-bg-sidebar: #141413;
+  --color-bg-hover: #262625;
+  --color-bg-soft: #1a1a19;
+  --color-bg-dropdown: #1e1e1d;
+
+  --color-text-primary: #f3f0ee;
+  --color-text-secondary: #a8a49d;
+  --color-text-muted: #6e6b66;
+  --color-text-inverse: #141413;
+
+  --color-primary: #fcfbfa;
+  --color-primary-hover: #ffffff;
+  --color-primary-light: rgba(252, 251, 250, 0.1);
+  --color-primary-shadow: rgba(252, 251, 250, 0.12);
+
+  --color-border: #2b2b29;
+  --color-border-dark: #2b2b29;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.35);
+
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.35);
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-danger-border: rgba(239, 68, 68, 0.35);
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.12);
+  --color-success-border: rgba(16, 185, 129, 0.35);
+  --color-info: #3860be;
+  --color-info-bg: rgba(56, 96, 190, 0.14);
+  --color-info-border: rgba(56, 96, 190, 0.35);
+
+  --color-bg-header: #1a1a19;
+  --color-text-header: #f3f0ee;
+}
+
+[data-theme="parchment-dark"] .navbar-header {
+  background: rgba(20, 20, 19, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(243, 240, 238, 0.06);
+}
+
+/* Indigo Light — violet-blue accents on a clean light canvas (DESIGN-discord.md) */
+[data-theme="indigo"] {
+  --color-bg-main: #f2f3f5;
+  --color-bg-card: #ffffff;
+  --color-bg-sidebar: #f2f3f5;
+  --color-bg-hover: #e3e5e8;
+  --color-bg-soft: #ebedef;
+  --color-bg-dropdown: #ffffff;
+
+  --color-text-primary: #1e1f22;
+  --color-text-secondary: #4e5058;
+  --color-text-muted: #80848e;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #5865f2;
+  --color-primary-hover: #4752c4;
+  --color-primary-light: rgba(88, 101, 242, 0.1);
+  --color-primary-shadow: rgba(88, 101, 242, 0.25);
+
+  --color-border: #e3e5e8;
+  --color-border-dark: #d6d8dc;
+
+  --shadow-main: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  --color-bg-header: #ffffff;
+  --color-text-header: #1e1f22;
+}
+
+/* Indigo Dark — violet-blue on the deep-indigo canvas (DESIGN-discord.md) */
+[data-theme="indigo-dark"] {
+  --color-bg-main: #0a0d3a;
+  --color-bg-card: #1e2353;
+  --color-bg-sidebar: #161a44;
+  --color-bg-hover: #272c62;
+  --color-bg-soft: #232865;
+  --color-bg-dropdown: #232865;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.72);
+  --color-text-muted: rgba(255, 255, 255, 0.45);
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #5865f2;
+  --color-primary-hover: #4752c4;
+  --color-primary-light: rgba(88, 101, 242, 0.22);
+  --color-primary-shadow: rgba(88, 101, 242, 0.35);
+
+  --color-border: #2e335f;
+  --color-border-dark: #2e335f;
+
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.15);
+  --color-warning-border: rgba(251, 191, 36, 0.4);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.15);
+  --color-danger-border: rgba(248, 113, 113, 0.4);
+  --color-success: #35ed7e;
+  --color-success-bg: rgba(53, 237, 126, 0.12);
+  --color-success-border: rgba(53, 237, 126, 0.4);
+  --color-info: #00b0f4;
+  --color-info-bg: rgba(0, 176, 244, 0.12);
+  --color-info-border: rgba(0, 176, 244, 0.4);
+
+  --color-bg-header: rgba(10, 13, 58, 0.85);
+  --color-text-header: #ffffff;
+}
+
+[data-theme="indigo-dark"] .navbar-header {
+  background: rgba(10, 13, 58, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(88, 101, 242, 0.15);
+}
+
+body {
+  font-family: "Inter", "SF Pro Display", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.small {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Layout Variables (Custom user wrapper classes if needed) */
+.dashboard {
+  max-width: 1400px;
+  padding: 40px;
+  border-radius: 30px;
+  background: var(--color-bg-main);
+}
+
+
+
+/* Card Styles */
+.card {
+  background: var(--color-bg-card);
+  border-radius: 24px !important;
+  box-shadow: var(--shadow-main);
+  border: none !important;
+  padding: 28px;
+  transition: box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* A card that holds an open dropdown must not lift on hover.
+   `transform` creates a stacking context, which traps every absolutely
+   positioned child inside the card no matter how high its z-index is — the
+   dashboard filter bar's date menu was landing *underneath* the stat cards
+   for exactly that reason, because the pointer is by definition hovering the
+   bar while its menu is open. The lift is also plain wrong for a filter bar:
+   it made the whole row jump whenever the pointer crossed it. */
+.card--flat:hover {
+  transform: none;
+  box-shadow: var(--shadow-main);
+}
+
+
+/* Default Button Styles */
+.btn,
+button.btn {
+  border-radius: 18px !important;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  /* white text vanished into light primaries (neon's lime) — each theme
+     declares the contrasting inverse color */
+  color: var(--color-text-inverse, white);
+  border: none;
+  padding: 14px 26px;
+  border-radius: 18px !important;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 20px var(--color-primary-shadow);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px var(--color-primary-shadow);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-soft {
+  background: var(--color-bg-soft);
+  border-radius: 16px !important;
+  padding: 12px 20px;
+  border: none;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-soft:hover {
+  background: var(--color-border);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  padding: 14px 26px;
+  border-radius: 18px !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-bg-soft);
+  border-color: transparent;
+}
+
+/* Input Styles */
+input,
+select,
+textarea,
+.input {
+  background: var(--color-bg-soft);
+  border-radius: 16px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+  color: var(--color-text-primary);
+  transition: 0.25s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* CodeEditor's textarea sits on the editor's own dark canvas; this class
+   keeps the shared input rule above from painting it with the theme's
+   form background (its fixed light text would become unreadable). */
+.code-editor-textarea {
+  background: transparent;
+}
+
+/* Default padding for inputs without Tailwind classes */
+input:not([type="checkbox"]):not([type="radio"]):not([class*="p-"]):not([class*="px-"]):not([class*="py-"]):not([class*="pl-"]):not([class*="pr-"]),
+select:not([class*="p-"]):not([class*="px-"]):not([class*="py-"]):not([class*="pl-"]):not([class*="pr-"]),
+textarea:not([class*="p-"]):not([class*="px-"]):not([class*="py-"]):not([class*="pl-"]):not([class*="pr-"]) {
+  padding: 14px 18px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus,
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-border), inset 0 0 5px var(--color-bg-card);
+}
+
+.input-with-icon {
+  position: relative;
+  align-items: center;
+}
+
+.input-with-icon input,
+.input-with-icon select,
+.input-with-icon button {
+  padding-left: 2.75rem;
+}
+
+.input-with-icon>svg,
+.input-with-icon>i,
+.input-with-icon svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-text-muted);
+  z-index: 10;
+}
+
+.input-with-icon:focus-within>svg,
+.input-with-icon:hover>svg,
+.input-with-icon:focus-within svg,
+.input-with-icon:hover svg {
+  color: var(--color-primary);
+}
+
+.input-with-icon .form-input,
+.input-with-icon .form-select {
+  padding-left: 2.75rem;
+}
+
+/* Table Styles - Adjusted for Neumorphism */
+.table-container {
+  background-color: var(--color-bg-card);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-main);
+  padding: 16px;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+th {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+td {
+  padding: 16px;
+  background: var(--color-bg-card);
+  font-size: 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+}
+
+tbody tr {
+  transition: 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--color-bg-soft);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+  border-radius: 16px;
+}
+
+tbody tr:hover td {
+  border-bottom: 1px solid transparent;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  background-color: var(--color-bg-dropdown);
+  border-radius: 16px !important;
+  border: none !important;
+  box-shadow: var(--shadow-main);
+  overflow: hidden;
+  padding: 8px;
+}
+
+/* Badges */
+.badge {
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badge-danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.badge-info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+/* Alerts */
+.alert {
+  padding: 16px;
+  border-radius: 16px;
+  border: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.alert-banner {
+  padding: 14px 16px;
+  border-radius: 16px;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.alert-success {
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border, var(--color-success));
+  color: var(--color-text-primary);
+}
+
+.alert-warning {
+  background-color: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border, var(--color-warning));
+  color: var(--color-text-primary);
+}
+
+.alert-danger {
+  background-color: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border, var(--color-danger));
+  color: var(--color-text-primary);
+}
+
+.alert-info {
+  background-color: var(--color-info-bg);
+  border: 1px solid var(--color-info-border, var(--color-info));
+  color: var(--color-text-primary);
+}
+
+/* Progress Ring & Icons */
+.progress-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-primary) 0% 36%, var(--color-border) 36% 100%);
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring-inner {
+  width: 90px;
+  height: 90px;
+  background: white;
+  border-radius: 50%;
+}
+
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-bg-soft);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Chart Line */
+.chart-line {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  fill: none;
+}
+
+/* Soft System Lock */
+.soft-circle {
+  background: var(--color-bg-soft);
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  box-shadow: inset 4px 4px 12px rgba(0, 0, 0, 0.04), inset -4px -4px 12px rgba(255, 255, 255, 0.8);
+}
+
+
+/* Utilities */
+.header {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE/Edge legacy */
+  scrollbar-width: none; /* Firefox */
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+
+.sidebar-transition {
+  transition: width 0.3s cubic-bezier(.4, 0, .2, 1), background-color 0.3s ease;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  border-radius: 6px;
+}
+
+input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  background-color: var(--color-bg-soft);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* ========================================
+   Page Layout Components
+   ======================================== */
+
+/* Page Card - основная карточка страницы */
+.page-card {
+  background: var(--color-bg-card);
+  border-radius: 24px;
+  box-shadow: var(--shadow-main);
+  padding: 24px;
+  border: none;
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Page Header - заголовок страницы с кнопками */
+.page-header {
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Page Content - контент страницы */
+.page-content {
+  padding: 0;
+}
+
+/* ========================================
+   Table Styles
+   ======================================== */
+
+.page-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.page-table thead {
+  background: var(--color-bg-soft);
+}
+
+.page-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-table td {
+  padding: 16px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.page-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.page-table tbody tr:hover {
+  background-color: var(--color-bg-hover);
+}
+
+.page-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Click-to-sort headers of the plain report tables (common/PageTableSort.jsx).
+   The button inherits the header's uppercase 12px look instead of the
+   browser's button font, so a sortable header reads like any other. */
+.page-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.page-sort-btn:hover,
+.page-sort-btn[data-active="true"] {
+  color: var(--color-primary);
+}
+.page-sort-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.4;
+}
+.page-sort-btn[data-active="true"] .page-sort-icon {
+  opacity: 1;
+}
+
+/* Totals row of a report table: pinned under the data, never sorted. */
+.page-table tfoot td {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background: var(--color-bg-soft);
+  border-top: 2px solid var(--color-border);
+  font-variant-numeric: tabular-nums;
+}
+
+/* High-Density Tracker Data Table — layered on top of .page-table for the
+   analytical tables (Campaigns / Reports / Landers / Offers): compact 38px rows,
+   tabular-nums digits, a bold TOTAL footer and a light vertical grid
+   (border-right column dividers) so wide metric sets stay readable.
+   Defined after .page-table so these overrides win without touching every
+   other page's tables. */
+.tracker-table-container {
+  overflow: auto;
+  max-height: max(360px, calc(100vh - 320px));
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-card);
+}
+
+.tracker-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.tracker-table th {
+  /* Tight by design: the tracker tables carry twenty-odd columns, and every
+     px of horizontal padding is a px the numbers do not get. 10px here is a
+     contract with `.tracker-table td` and `tfoot td` below - all three must
+     match or the totals row sits offset from the column it sums. */
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  user-select: none;
+  vertical-align: middle;
+  /* Stated explicitly: .page-table th sets text-align:left and this rule sits
+     at equal specificity, so without it a table wearing both classes keeps the
+     left-aligned header over its centred value. */
+  text-align: center;
+  /* The container is the vertical scroll context, so sticky actually pins —
+     with page-level scroll an overflow-x wrapper would silently not stick. */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-bg-soft);
+  box-shadow: 0 1px 0 var(--color-border);
+  /* Hard clip on every header cell, not only the .resizable-th ones — a
+     narrowed column must never let its label run under the neighbour. The
+     ellipsis lives on SortableTh's inner .truncate span, which is real text
+     and can actually be shortened; at th level it only ever appended a "…"
+     beside the intact flex row of grip + label + sort icon. */
+  overflow: hidden;
+  text-overflow: clip;
+  border-right: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
+}
+
+/* Plain-text headers (Actions, Payout) have no inner truncate span. */
+.tracker-table th.cell-text {
+  text-overflow: ellipsis;
+}
+
+.tracker-table th:last-child {
+  border-right: none;
+}
+
+.tracker-table td {
+  padding: 6px 10px;
+  font-size: 12.5px;
+  height: 36px;
+  white-space: nowrap;
+  /* Cells default to baseline alignment — inline-flex buttons (Actions) and
+     badges (Status/Group) then sit visibly off-centre against text rows. */
+  vertical-align: middle;
+  /* Header labels are centred (SortableTh), so values are too — a centred
+     header over a left-hugging value read crooked at every column width. */
+  text-align: center;
+  /* Hard clip at the cell boundary: with table-layout:fixed a narrowed
+     column used to let its nowrap content paint over the neighbour's cell.
+     CLIP, not ellipsis: text-overflow cannot elide an atomic inline box (a
+     flex wrapper, an <input>, an icon button), so on a cell full of controls
+     it elided nothing and just painted a stray "…" beside intact icons the
+     moment the content box came up a fraction short. Cells that hold real
+     text opt back into the ellipsis through .cell-text below. */
+  overflow: hidden;
+  text-overflow: clip;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+}
+
+.tracker-table td:last-child {
+  border-right: none;
+}
+
+/* Opaque rows: transparent cells over a patterned/hovered underlay let
+   clipped edges read as see-through; the row itself paints solid and the
+   Tailwind hover class on <tr> still swaps it wholesale. */
+.tracker-table tbody tr {
+  background-color: var(--color-bg-card);
+}
+
+/* Icons and buttons inside flex cells must not deform while there is still
+   room — they keep their size and get clipped by the cell instead. */
+
+/* The ellipsis belongs to text, and only to text. A cell whose content is a
+   control renders an atomic inline box that cannot be shortened, so the
+   browser appends "…" next to fully visible content — which is what made the
+   marker appear "too early", with nothing actually hidden. Text cells ask for
+   it explicitly; .truncate spans (the campaign name) already carry their own. */
+.tracker-table td.cell-text,
+.tracker-table tfoot td.cell-text {
+  text-overflow: ellipsis;
+}
+
+/* The checkbox column is a fixed anchor: 40px in every <colgroup>, no resize
+   handle on its header, and no ellipsis. Its 14px box inside 2×14px of side
+   padding needs 42px — two more than the column has — which is exactly why a
+   "…" sat next to every checkbox. Zero side padding leaves it centred with
+   room to spare. */
+.tracker-table th.col-check,
+.tracker-table td.col-check {
+  width: 40px;
+  min-width: 40px;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+  text-overflow: clip;
+}
+
+/* ---- Per-column alignment (common/tableColumns.js -> ColRow) ----
+   One definition of where a column reads from, stamped onto the header, the
+   body cells and the totals cell alike, so the three can never disagree.
+   Names and action rows read from the left; short tokens (ID, Status, GEO,
+   Type) centre, because a two-character value pinned to an edge reads as a
+   rendering fault; numbers go right so digits line up by place value, which is
+   the entire point of the tabular figures this table already asks for. */
+.tracker-table th.align-left,
+.tracker-table td.align-left,
+.tracker-table tfoot td.align-left {
+  text-align: left;
+}
+
+.tracker-table th.align-center,
+.tracker-table td.align-center,
+.tracker-table tfoot td.align-center {
+  text-align: center;
+}
+
+.tracker-table td.align-right,
+.tracker-table tfoot td.align-right {
+  text-align: right;
+}
+
+/* Metric HEADERS read from the left although their values are right-aligned:
+   a short label centred over a wide column drifts away from the table's
+   reading edge and drags the sort arrow with it, and the eye then has to find
+   each heading somewhere different. The values still line up on the right. */
+.tracker-table th.align-right {
+  text-align: left;
+}
+
+/* SortableTh's inner flex row is what actually positions grip + label + sort
+   icon, so it follows the same rule as the text alignment above. */
+.tracker-table th .th-inner {
+  justify-content: center;
+}
+
+.tracker-table th.align-left .th-inner,
+.tracker-table th.align-right .th-inner {
+  justify-content: flex-start;
+}
+
+/* The drag grip is invisible until its header is hovered. It keeps its box at
+   rest — opacity only, never `display` or `width: 0` — so nothing shifts when
+   it appears, and measureColumnContent() (ColumnResize.jsx) measures the same
+   width the column really occupies. Collapsing it instead is what gave the
+   reference implementation a phantom ~129px floor nobody could drag back
+   past. */
+.tracker-table th .col-grip {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tracker-table th:hover .col-grip {
+  opacity: 0.55;
+}
+
+.tracker-table th .col-grip:hover {
+  opacity: 0.9;
+}
+
+/* While a column drag is in flight the pointer is no longer over the source
+   header, so without this the grip the user is holding fades out under them. */
+.tracker-table th .col-grip:active {
+  opacity: 0.9;
+}
+
+/* Report tree column: rows are indented with padding-left by depth, so the
+   centring above would flatten the hierarchy into one ragged stack. */
+.tracker-table td.report-pinned-name,
+.tracker-table th.report-pinned-name {
+  text-align: left;
+}
+
+/* Horizontal padding MUST match `.tracker-table td` above, or every totals figure
+   sits offset from the column it belongs to. The vertical value is deliberately
+   larger — the footer is a heavier row — but the 10px is a contract, not a taste
+   choice. Landings/Offers used to add `px-4 py-3` on their footer cells on top of
+   this, which is exactly how the two drifted apart. */
+.tracker-table tfoot td {
+  padding: 8px 10px;
+  background-color: var(--color-bg-soft);
+  font-weight: 700;
+  font-size: 12px;
+  border-top: 2px solid var(--color-border);
+  border-bottom: none;
+  border-right: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
+  white-space: nowrap;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+.tracker-table tfoot td:last-child {
+  border-right: none;
+}
+
+/* Zebra striping for scanning wide rows; the hover rule must come after it
+   (equal specificity — later wins) or hover dies on even rows. */
+.tracker-table tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--color-text-primary) 2.5%, transparent);
+}
+
+.tracker-table tbody tr:hover {
+  background-color: var(--color-bg-hover);
+}
+
+/* ---- Pinned identity columns (Campaigns) ----
+   The leading fixed columns stick to the left edge while the metric columns
+   scroll beneath them, so a row keeps its name at any scroll position — with
+   thirty chosen columns the name otherwise leaves the screen entirely. A
+   sticky cell is transparent by default and the columns sliding past
+   underneath would show straight through it, so each pinned cell paints an
+   opaque background mirroring the row paints: card, the zebra tint on even
+   rows, hover on hover. These mirrors must stay AFTER the zebra/hover rules
+   above (equal specificity, later wins) or an even row's pinned cell paints
+   the plain card colour over its stripe. */
+.tracker-table td.col-pinned {
+  position: sticky;
+  z-index: 2;
+  background-color: var(--color-bg-card);
+}
+
+.tracker-table tbody tr:nth-child(even) td.col-pinned {
+  background-color: color-mix(in srgb, var(--color-text-primary) 2.5%, var(--color-bg-card));
+}
+
+.tracker-table tbody tr:hover td.col-pinned {
+  background-color: var(--color-bg-hover);
+}
+
+/* ---- Resizable table columns (components/common/ColumnResize.jsx) ---- */
+
+/* The class is deliberately bare (0,1,0): it must stay BELOW .tracker-table
+   th's position:sticky (0,1,1) so sticky headers keep working, while static
+   .page-table th's (no position rule anywhere) gain a positioning context
+   for the absolutely-placed resize handle.
+   overflow:hidden is half of what makes resizing work in fixed layout: a
+   long header (grip + label + sort icon) wider than its column would else
+   spill LEFT over the previous column's resize handle — and being inside the
+   LATER sticky th, it paints above it and steals the pointer. */
+.resizable-th {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header labels centre within their column: with user-resizable widths a
+   label hugging the left/right edge of a wide cell reads crooked. !important
+   beats the per-column inline text-aligns left by older markup.
+   `:not([data-col])` is what lets the tracker tables opt out: a header stamped
+   by ColRow follows its own column's alignment (block below) instead, and an
+   !important here would win over every one of those rules. The Trends report
+   opts out the same way (its sortable headers declare Period left / metrics
+   right inline). Tables that set no alignment of their own — CampaignReports,
+   Domains — keep the centred default. */
+.tracker-table th:not([data-col]),
+.page-table th:not([data-col]) {
+  text-align: center !important;
+}
+
+/* Vertical middle for the remaining tables (Domains, Networks, Sources,
+   Trends, Conversions) — .tracker-table already sets it. */
+.page-table th,
+.page-table td {
+  vertical-align: middle;
+}
+
+/* Conversions, Sources & Networks tables: fixed-width resizable columns must
+   clip long values (IPv6 addresses, click IDs, URLs, long names, offer params)
+   instead of bleeding into the adjacent column. */
+.conversions-table.page-table th,
+.conversions-table.page-table td,
+.sources-table.page-table th,
+.sources-table.page-table td,
+.networks-table.page-table th,
+.networks-table.page-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Toolbar search wrapper: keep the search icon and clear button vertically
+   centered inside the input even inside flex toolbars with taller pill buttons. */
+.tb-search {
+  display: flex;
+  align-items: center;
+}
+
+/* Opaque chip used as the drag image during column reorder. Lives offscreen;
+   setDragImage snapshots it as-is, so the floating ghost is a small solid
+   label instead of a translucent snapshot of the whole wide header. */
+.col-drag-ghost {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-primary);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-main);
+}
+
+.col-resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 3;
+}
+
+/* The grab indicator — invisible until hover, lit while dragging. */
+.col-resize-handle::before {
+  content: '';
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.col-resize-handle:hover::before {
+  opacity: 0.55;
+}
+
+.col-resize-handle.is-dragging::before {
+  opacity: 0.9;
+}
+
+/* Live width readout shown next to the handle mid-drag. */
+.col-resize-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2px 7px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+
+/* While a resize is in flight the whole page shows the resize cursor and
+   suspends text selection, so leaving the 8px handle doesn't flash. */
+body.col-resizing,
+body.col-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* ========================================
+   Form Elements
+   ======================================== */
+
+/* Form Input - поле ввода */
+.form-input {
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* bg-soft on bg-card is nearly identical in dark themes — without a border
+   the field reads as floating text until clicked. The 1px border is what
+   makes the outline visible at rest; hover deepens it, focus goes primary. */
+.form-input:hover {
+  border-color: color-mix(in srgb, var(--color-text-muted) 60%, transparent);
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.form-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Override padding for inputs with left icon (pl-12) */
+.form-input.pl-12,
+.form-select.pl-12,
+.form-textarea.pl-12 {
+  padding-left: 3rem !important;
+}
+
+/* Form Select - выпадающий список со стрелкой (appearance:none убирает
+   системную, своя рисуется фоном) */
+.form-select {
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 38px 14px 18px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-select:hover {
+  border-color: color-mix(in srgb, var(--color-text-muted) 60%, transparent);
+}
+
+.form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* Выпадающее меню опций иначе берёт системный (белый) фон в части браузеров. */
+.form-select option {
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
+}
+
+/* Form Textarea - многострочное поле */
+.form-textarea {
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-textarea:hover {
+  border-color: color-mix(in srgb, var(--color-text-muted) 60%, transparent);
+}
+
+.form-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* Form Label */
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+/* .btn-primary lives once, up in the Default Button Styles section, and its
+   text color is the theme's --color-text-inverse — a hardcoded white here
+   used to override it (unreadable on neon's lime primary). */
+
+.btn-secondary {
+  background: var(--color-bg-soft);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-hover);
+  border-color: transparent;
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 14px;
+}
+
+.btn-icon {
+  padding: 10px;
+  border-radius: 16px;
+}
+
+/* ========================================
+   Modal
+   ======================================== */
+
+/* Modal stacking scale — the navbar is fixed at z-1500, so anything below that is
+   a modal whose title bar and close button sit underneath it and cannot be reached:
+     1500  navbar
+     2000  modal overlays (this rule)
+     2050  full-screen panes opened *inside* an editor modal
+     2100  secondary modals opened on top of a modal (column pickers, customisers)
+     2500  toasts
+   Never override this downward on an individual overlay. */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Symmetric padding: a former 100px top pad pushed max-height:90vh modals
+     below the fold — footers were unreachable without zooming out. */
+  padding: 24px;
+}
+
+.modal-content {
+  background: var(--color-bg-card);
+  border-radius: 24px;
+  box-shadow: var(--shadow-main);
+  padding: 24px;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.modal-footer {
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ========================================
+   Empty State
+   ======================================== */
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--color-text-secondary);
+}
+
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  color: var(--color-text-muted);
+}
+
+.empty-state-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.empty-state-text {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Status Badges
+   ======================================== */
+
+.status-badge {
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 12px;
+}
+
+.status-active {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.status-inactive {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.status-pending {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+/* ========================================
+   Form Elements Extended
+   ======================================== */
+
+/* Form Hint - подпись под полем ввода */
+.form-hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Form Checkbox Label - обёртка для чекбокса */
+.form-checkbox-label {
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+/* Form Checkbox Content */
+
+.form-checkbox-title {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.form-checkbox-description {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Form Section */
+.form-section {
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Form Section Divider */
+.form-divider {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Form Section Title */
+.form-section-title {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Action Buttons (для таблиц)
+   ======================================== */
+
+.action-buttons {
+  /* Centred like every other cell: the header above it is centred too. */
+  justify-content: center;
+  gap: 4px;
+}
+
+.action-btn {
+  padding: 8px;
+  border-radius: 12px;
+  color: var(--color-text-muted);
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.action-btn:hover.text-blue {
+  color: #3b82f6;
+}
+
+.action-btn:hover.text-green {
+  color: #10b981;
+}
+
+.action-btn:hover.text-orange {
+  color: #f59e0b;
+}
+
+.action-btn:hover.text-red {
+  color: #ef4444;
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+/* Tablet — compact grids */
+@media (max-width: 1024px) {
+  .dashboard {
+    padding: 24px;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 20px !important;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+
+/* Mobile — major layout changes */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  /* Navbar compact */
+  .navbar-header {
+    height: 56px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  /* Page card */
+  .page-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  /* Page header — stack vertically */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 22px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  .page-title {
+    font-size: 16px;
+  }
+
+  /* Tables — horizontal scroll */
+  .table-container,
+  .page-card>div:has(> table),
+  .page-card>table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  th {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  td {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  /* Cards */
+  .card {
+    padding: 16px;
+    border-radius: 16px !important;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  /* Buttons */
+  .btn-primary,
+  .btn-secondary {
+    padding: 12px 18px;
+    font-size: 13px;
+    border-radius: 14px !important;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 13px;
+    border-radius: 14px;
+  }
+
+  /* Inputs */
+  input:not([class*="p-"]):not([class*="px-"]):not([class*="py-"]):not([class*="pl-"]):not([class*="pr-"]),
+  select:not([class*="p-"]):not([class*="px-"]):not([class*="py-"]):not([class*="pl-"]):not([class*="pr-"]),
+  textarea:not([class*="p-"]):not([class*="px-"]):not([class*="py-"]):not([class*="pl-"]):not([class*="pr-"]) {
+    padding: 12px 14px;
+  }
+
+  .form-input,
+  .form-select {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    padding: 70px 12px 12px 12px;
+    align-items: flex-start;
+  }
+
+  .modal-content {
+    border-radius: 16px;
+    padding: 16px;
+    max-height: 85vh;
+  }
+
+  /* Utility spacing */
+  .header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Table hover — disable transform on mobile */
+  tbody tr:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Badges */
+  .badge {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  /* Action buttons */
+  .action-buttons {
+    gap: 2px;
+  }
+
+  .action-btn {
+    padding: 6px;
+  }
+
+  /* Scrollbar thinner on mobile */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* Touch devices — 44px minimum hit area, no hover-dependent affordances.
+   (hover: none) matches phones/tablets; pointer (mouse) users are untouched,
+   so the desktop layout stays pixel-identical. */
+@media (hover: none) {
+  .btn-icon,
+  .action-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Explicit up/down and pill buttons inside the column customisers. */
+  .touch-min-44 {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Hit-area extension for compact controls whose visuals must stay small
+     (toggle switches, tight icon buttons): the pseudo-element reaches 10px
+     past the visual without changing the layout. */
+  .hit-44 {
+    position: relative;
+  }
+
+  .hit-44::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .page-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .navbar-header {
+    height: 48px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Phones: modals are full-height sheets, not centred dialogs — a floating
+     card left tall forms' footers below the fold and showed the page behind.
+     100dvh, not 100vh: iOS Safari's collapsing toolbar eats a vh footer.
+     safe-area insets need viewport-fit=cover, which index.html sets. */
+  .modal-overlay {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .modal-content {
+    /* !important: several modals carry inline width/padding/borderRadius on
+       .modal-content — a sheet must still be a sheet for them. Scoped to
+       this media block only. */
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    padding: 14px !important;
+    padding-top: calc(14px + env(safe-area-inset-top)) !important;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Report tables: the pinned name column eats a phone's width — scroll the
+     whole table instead. !important overrides the inline sticky styles;
+     the class is applied to exactly the three left-pinned cells. */
+  .report-pinned-name {
+    position: static !important;
+    left: auto !important;
+  }
+
+  /* ConversionsLog filters: auto-fit collapses to one column below the
+     minmax floor; a cell that still spans two overflows the card. */
+  .conversions-filters {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Toolbar controls release their desktop widths so they can share rows
+     instead of stacking one per line. tb-search takes a full row (bigger
+     touch target for the main search field); tb-hide-sm drops labels the
+     icon or context already conveys. */
+
+  .btn,
+  .btn-primary,
+  .btn-secondary {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+/* Mobile card metric grid: four across, so the eight metrics the card picker
+   allows (common/CardMetrics.jsx) fill two even rows. Two across on the
+   narrowest phones, where a quarter of the card leaves ~70px — not enough for
+   a currency figure, which would then truncate on every single card. */
+.card-metric-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 380px) {
+  .card-metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* UsersPage: the global `.page-table th:not([data-col])` centre rule exists
+   for stat-style tables; over Users it reads as broken columns — centred
+   uppercase headers floating above left-aligned pills and timestamps.
+   Left-align headers with their values; the actions column stays right. */
+.users-table.page-table th:not([data-col]) {
+  text-align: left !important;
+}
+
+.users-table.page-table td {
+  text-align: left;
+}
+
+.users-table.page-table th:last-child {
+  text-align: right !important;
+}
+
+.users-table.page-table td:last-child {
+  text-align: right;
+}
+
+.users-table.page-table td:last-child .action-buttons {
+  justify-content: flex-end;
+}
+
+/* Dense data tables inside cards and modals (the change log's impact table):
+   opt out of the global table look — 16px cell padding, uppercase headers,
+   spaced rows that lift on hover — which is made for page-level lists. */
+.compact-table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.compact-table th,
+.compact-table td {
+  padding: 6px 8px;
+  font-size: inherit;
+  background: transparent;
+  text-transform: none;
+  letter-spacing: normal;
+  border-bottom: 1px solid var(--color-border);
+}
+.compact-table tbody tr:hover {
+  transform: none;
+  box-shadow: none;
+  background-color: var(--color-bg-soft);
+}

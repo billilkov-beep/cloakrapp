@@ -1,0 +1,40 @@
+name: Source checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3, mbstring, json
+          coverage: none
+      - name: Syntax checks for changed deployment files
+        run: |
+          bash -n install.sh
+          bash -n cli/server_setup.sh
+          php -l api.php
+          php -l core/server_setup.php
+      - name: Existing version and server setup checks
+        run: |
+          php tests/version_sync_test.php
+          php tests/server_setup_cron_test.php
+          php tests/server_setup_nginx_limits_test.php
+          php tests/server_setup_swap_test.php
+      - name: Compose configuration and shipped build
+        run: |
+          docker compose config --quiet
+          test -s frontend/dist/index.html
+          test -s LICENSE
+          test -L _internal_assets
+          test "$(readlink _internal_assets)" = "."
