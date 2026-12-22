@@ -19030,6 +19030,12 @@ try {
                     'proxy' => $geoReady['proxy']
                 ];
 
+                require_once __DIR__ . '/core/PhpLanding.php';
+                if (PhpLanding::staticOnly()) {
+                    $data['allow_php_landings'] = '0';
+                    $data['php_landings_host_locked'] = true;
+                }
+
                 // The whole panel loads this endpoint for currency/update
                 // flags, but its whitelist also carries secrets. Non-admins
                 // get the flags only.
@@ -19055,6 +19061,16 @@ try {
                 $settings = $input['settings'] ?? [];
                 $extra = [];
                 if (!empty($settings)) {
+                    require_once __DIR__ . '/core/PhpLanding.php';
+                    if (in_array($settings['allow_php_landings'] ?? null, ['1', 1, true], true) && PhpLanding::staticOnly()) {
+                        http_response_code(409);
+                        echo json_encode([
+                            'status' => 'error',
+                            'code' => 'php_landings_host_locked',
+                            'message' => 'This deployment serves static landings only.',
+                        ]);
+                        break;
+                    }
                     // ТЗ 2.1: stats_retention_days stays a read/write alias for
                     // stats_raw_retention_days (API/MCP compatibility). The panel
                     // posts the new names.

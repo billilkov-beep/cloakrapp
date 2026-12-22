@@ -50,6 +50,8 @@ Confirm the panel owner's timezone and the approved Telegram chat before enablin
 
 The same checks run before unpacking a direct upload or a LeadForge archive. The limits are 6,000 entries, 256 MiB per expanded file and 768 MiB for all expanded files. Names must be portable across supported hosts. An archive rejected during these checks leaves the installed landing intact. Exercise a static fixture first and record who operates any application that handles form data.
 
+For a static-only deployment, pass ORBITRA_STATIC_LANDINGS_ONLY=1 to the actual PHP web process. The panel reports the effective disabled setting and cannot override it. Verify static content still loads and that PHP-dependent pages receive an unavailable response through the serving web server. Keep directly served upload folders out of PHP execution as part of web-server configuration. Generated order handlers that require code execution need a separate service and a reviewed form contract before use.
+
 ## Receive remote CRM leads
 
 Set the CRM ingest secret through administrator settings and supply it to the sender through its server-side secret store. A sender signs the exact JSON request body using the existing HMAC-SHA256 contract and supplies the hexadecimal signature in X-Orbitra-Signature. Keep the same signed body on retry. An optional event_id should identify one logical event across retries and be unique across senders sharing the receiver. A retry receives the first lead ID. Conflicting content with the same event ID receives HTTP 409. A signed sender without an event ID gets protection for exact-body retries.

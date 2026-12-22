@@ -57,6 +57,13 @@ jobs:
           for case in static entry_budget expanded_budget portable_names; do
             php tests/landing_archive_policy_test.php "$case"
           done
+      - name: Host landing execution policy
+        run: |
+          php -l core/PhpLanding.php
+          for case in host_override legacy panel_disabled settings_unavailable; do
+            php tests/landing_runtime_policy_test.php "$case"
+          done
+          php tests/landing_runtime_http_test.php
       - name: CRM intake and queue health fixtures
         run: |
           php -l index.php

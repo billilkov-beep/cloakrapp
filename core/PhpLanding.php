@@ -284,16 +284,25 @@ class PhpLanding
         return $stripped;
     }
 
+    /** A deployment can prohibit uploaded PHP independently of panel access. */
+    public static function staticOnly(): bool
+    {
+        return getenv('ORBITRA_STATIC_LANDINGS_ONLY') === '1';
+    }
+
     /** Is the feature switched on for this instance? */
     public static function enabled(PDO $pdo): bool
     {
+        if (self::staticOnly()) {
+            return false;
+        }
         try {
             $value = $pdo->query("SELECT value FROM settings WHERE key = 'allow_php_landings' LIMIT 1")->fetchColumn();
             // On by default since v1.0.4 (LeadForge bundles are unusable without
             // it), so a missing row means enabled — only an explicit '0' is off.
             return $value !== '0';
         } catch (\Throwable $e) {
-            return true;
+            return false;
         }
     }
 

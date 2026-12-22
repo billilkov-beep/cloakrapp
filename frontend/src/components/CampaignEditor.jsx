@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useId, useMemo, useRef } from 'react';
 import GeoSelector from './GeoSelector';
 import FilterValueSelector from './FilterValueSelector';
 import HelpTooltip from './HelpTooltip';
@@ -757,6 +757,7 @@ function campaignHasPage(streams) {
 }
 
 const CampaignEditor = ({ campaignId, onClose }) => {
+    const editorFieldId = useId();
     const { t, language } = useLanguage();
     const [activeTab, setActiveTab] = useState(() => {
         try {
@@ -3660,7 +3661,7 @@ const CampaignEditor = ({ campaignId, onClose }) => {
                                                 <div className="p-4 space-y-4">
                                                     <div>
                                                         <div className="flex items-center justify-between gap-2 mb-1.5">
-                                                            <label className="form-label" style={{ marginBottom: 0 }}>{t('editor.name')}</label>
+                                                            <label htmlFor={editorFieldId + '-name'} className="form-label" style={{ marginBottom: 0 }}>{t('editor.name')}</label>
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setFormData({ ...formData, name: suggestedName })}
@@ -3672,6 +3673,7 @@ const CampaignEditor = ({ campaignId, onClose }) => {
                                                             </button>
                                                         </div>
                                                         <input
+                                                            id={editorFieldId + '-name'}
                                                             type="text"
                                                             value={formData.name}
                                                             onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -3698,9 +3700,12 @@ const CampaignEditor = ({ campaignId, onClose }) => {
                                                         )}
                                                     </div>
                                                     <div>
-                                                        <label className="form-label">{t('editor.alias')} <HelpTooltip textKey="help.aliasTooltip" /></label>
+                                                        <div className="form-label">
+                                                            <label htmlFor={editorFieldId + '-alias'}>{t('editor.alias')}</label> <HelpTooltip textKey="help.aliasTooltip" />
+                                                        </div>
                                                         <div className="flex gap-2">
                                                             <input
+                                                                id={editorFieldId + '-alias'}
                                                                 type="text"
                                                                 value={formData.alias}
                                                                 onChange={e => setFormData({ ...formData, alias: e.target.value })}
@@ -3716,9 +3721,10 @@ const CampaignEditor = ({ campaignId, onClose }) => {
                                                         </div>
                                                     </div>
                                                     <div>
-                                                        <label className="form-label">{t('campaigns.group')}</label>
+                                                        <label htmlFor={editorFieldId + '-group'} className="form-label">{t('campaigns.group')}</label>
                                                         <div className="flex gap-2">
                                                             <select
+                                                                id={editorFieldId + '-group'}
                                                                 value={formData.group_id}
                                                                 onChange={e => setFormData({ ...formData, group_id: e.target.value })}
                                                                 className="form-select"
