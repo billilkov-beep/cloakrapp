@@ -802,7 +802,7 @@ const CleanupContent = () => {
 };
 
 // Main AdminPage component - uses useLanguage for dynamic titles
-const AdminPage = ({ page, user, subTabHint = null }) => {
+const AdminPage = ({ page, user, subTabHint = null, allowCsvExport = true }) => {
     const { t } = useLanguage();
     const isUsersTabSelfService = (user?.role ?? 'admin') !== 'admin';
 
@@ -861,7 +861,7 @@ const AdminPage = ({ page, user, subTabHint = null }) => {
             icon: <FileStack className="w-6 h-6" />,
             description: t('nav.adminLogs') || t('admin.logs'),
             comingSoon: false,
-            content: <LogsPage />
+            content: <LogsPage allowCsvExport={allowCsvExport} />
         },
         admin_archive: {
             title: t('admin.archive'),

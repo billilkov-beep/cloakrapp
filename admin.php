@@ -126,6 +126,10 @@ $pwaHead = ''
     . '<link rel="manifest" href="' . htmlspecialchars($panelPath . '?orbitra_manifest=1', ENT_QUOTES) . '">'
     . '<meta name="theme-color" content="#f05a3e">'
     . '<link rel="apple-touch-icon" href="/frontend/dist/icons/apple-touch-icon.png">';
+// The private gateway sets this response header before loading the panel.
+if (in_array('X-Cloakr-Environment: private-test', headers_list(), true)) {
+    $pwaHead .= '<meta name="orbitra-environment" content="private-test">';
+}
 $html = str_replace('</head>', $pwaHead . '</head>', $html);
 $brandNameHtml=htmlspecialchars($publicBrand['name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $brandJson=json_encode($publicBrand,JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);

@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/ReportMetrics.php';
+
 /**
  * Logs page queries (Logs → Traffic / Postbacks / S2S / System / Audit).
  *
@@ -220,7 +222,8 @@ function orbitraLogsUtcBound(?string $date, int $tzOffsetSeconds, bool $endOfDay
  * reason, click_id (traffic/postbacks, exact), date_from, date_to (panel-local
  * Y-m-d), cursor (see above).
  * Traffic only: param_filters (parsed by orbitraLogsParseParamFilters) and
- * param_cols (click-parameter columns to add as p_<name> aliases).
+ * param_cols (click-parameter columns to add as p_<name> aliases), plus
+ * dashboard_period ([preset, custom-from day, custom-to day]) for Recent Clicks.
  *
  * @return array{0:string,1:array} SQL without LIMIT/OFFSET, and its params
  */
@@ -330,6 +333,13 @@ function orbitraLogsBuildQuery(string $type, array $f, string $dbTzOffset, int $
     if ($clickIdFilter !== '') {
         $f['date_from'] = null;
         $f['date_to'] = null;
+    } elseif ($type === 'traffic' && isset($f['dashboard_period'])) {
+        [$range, $fromDay, $toDay] = $f['dashboard_period'];
+        [$condition, $dateParams] = orbitraDashboardDateCondition("$alias.created_at", $range, $fromDay, $toDay, $dbTzOffset);
+        if ($condition !== '') {
+            $where[] = $condition;
+            array_push($params, ...$dateParams);
+        }
     }
     $from = orbitraLogsUtcBound($f['date_from'] ?? null, $tzOffsetSeconds, false);
     if ($from !== null) {

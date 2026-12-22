@@ -12708,11 +12708,21 @@ try {
             $logsScope = orbitraCampaignScope($pdo);
             $logFilters['scope_campaign_ids'] = $logsScope !== null ? $logsScope['ids'] : null;
             $logsFinance = orbitraRequestFinanceFlags();
+            $dashboardLogs = $action === 'logs' && ($_GET['dashboard'] ?? null) === 'true';
 
             // Click-parameter filters and columns (traffic log, Keitaro-style).
             // Anything malformed is a 400, never a silently dropped filter: the
             // operator would read unfiltered rows as filtered ones.
             try {
+                if ($dashboardLogs && $type === 'traffic' && isset($_GET['date_range'])) {
+                    $range = $_GET['date_range'];
+                    $from = $_GET['custom_from'] ?? null;
+                    $to = $_GET['custom_to'] ?? null;
+                    if (!is_string($range) || ($from !== null && !is_string($from)) || ($to !== null && !is_string($to))) {
+                        throw new InvalidArgumentException('Dashboard date filters must be strings');
+                    }
+                    $logFilters['dashboard_period'] = [$range, $from, $to];
+                }
                 $paramFilters = $_GET['param_filters'] ?? '';
                 $paramColumns = $_GET['param_cols'] ?? '';
                 if (!is_string($paramFilters) || !is_string($paramColumns)) {
@@ -12786,7 +12796,7 @@ try {
             }
 
             // Strictly limit dashboard requests to 20 for performance
-            if (isset($_GET['dashboard']) && $_GET['dashboard'] === 'true') {
+            if ($dashboardLogs) {
                 $limit = 20;
             } else {
                 $limit = orbitraLogsClampLimit($_GET['limit'] ?? null, 50);

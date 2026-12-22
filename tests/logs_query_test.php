@@ -98,6 +98,13 @@ $d2 = orbitraLogsFetchPage($pdo, 'traffic', ['date_from' => '2026-09-18'], 500, 
 $assert('next local day: only the late row', array_column($d2['rows'], 'click_id'), ['late']);
 $assert('bad date ignored', orbitraLogsUtcBound('2026/09/17', 0, false), null);
 $assert('local time shown', substr($d2['rows'][0]['created_at'], 0, 16), '2026-09-18 03:00');
+$dashboardDay = ['dashboard_period' => ['custom', '2026-09-18', '2026-09-18']];
+$recent = orbitraLogsFetchPage($pdo, 'traffic', $dashboardDay, 20, 0, '+03:00', 10800);
+$assert('Recent Clicks uses the selected local dashboard day', array_column($recent['rows'], 'click_id'), ['late']);
+$recent = orbitraLogsFetchPage($pdo, 'traffic', ['click_id' => 'c0001'] + $dashboardDay, 20, 0, '+03:00', 10800);
+$assert('lookup by exact click id still ignores date filters', array_column($recent['rows'], 'click_id'), ['c0001']);
+$recent = orbitraLogsFetchPage($pdo, 'traffic', ['dashboard_period' => ['custom', 'bad day', null]], 20, 0, '+03:00', 10800);
+$assert('invalid custom dashboard day matches no rows', $recent['rows'], []);
 
 echo "postbacks + system\n";
 $pdo->exec("INSERT INTO incoming_postbacks_log (click_id, status, payout, created_at, campaign_id) VALUES ('c0001', 'sale', 5, '2026-09-17 10:00:00', 1), ('x', 'lead', 0, '2026-09-17 11:00:00', NULL)");
@@ -144,6 +151,8 @@ $pdo->exec("INSERT INTO clicks (id, campaign_id, stream_id, ip, parameters_json,
     ('legacy', 1, 11, '2.2.2.2', '', '$pd 12:04:00')");
 $ids = fn(array $rows) => array_map(fn($r) => $r['click_id'], $rows);
 $day = ['date_from' => $pd, 'date_to' => $pd];
+$todayRecent = orbitraLogsFetchPage($pdo, 'traffic', ['dashboard_period' => ['today', null, null]], 20, 0, '+00:00', 0);
+$assert('Today in Recent Clicks excludes earlier days', $ids($todayRecent['rows']), ['legacy', 'noparams', 'mac', 'tt2', 'tt1']);
 
 $f = orbitraLogsParseParamFilters(json_encode([['param' => 'ad_id', 'op' => 'eq', 'value' => '1878908994123889']]));
 $assert('eq matches only the exact id', $ids(orbitraLogsFetchPage($pdo, 'traffic', $day + ['param_filters' => $f], 500, 0, '+00:00', 0)['rows']), ['tt1']);

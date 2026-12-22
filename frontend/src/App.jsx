@@ -155,6 +155,7 @@ function PageChunkSpinner() {
 
 function App() {
   const { t } = useLanguage();
+  const isPrivateTest = document.querySelector('meta[name="orbitra-environment"]')?.content === 'private-test';
   const ACTIVE_TAB_STORAGE_KEY = 'orbitra_active_tab';
   const SESSION_TAB_KEY = 'orbitra_session_tab';
   const SESSION_CAMPAIGN_KEY = 'orbitra_session_campaign_id';
@@ -1203,7 +1204,11 @@ function App() {
               />
             )}
 
-            {activeTab === 'campaigns' && (
+            {activeTab === 'campaigns' && (isPrivateTest ? (
+              <p className="card p-4 text-[var(--color-text-secondary)]" role="status">
+                {t('campaigns.privateTestUnavailable', 'Campaign management is unavailable in this private test.')}
+              </p>
+            ) : (
               <Campaigns
                 campaigns={campaigns}
                 refreshData={fetchData}
@@ -1211,7 +1216,7 @@ function App() {
                 setEditingCampaignId={setEditingCampaignId}
                 user={user}
               />
-            )}
+            ))}
 
             {activeTab === 'landings' && (
               <Landings
@@ -1310,9 +1315,9 @@ function App() {
 
             {/* Admin Pages */}
             {activeTab === 'logs' ? (
-              <AdminPage page="admin_logs" />
+              <AdminPage page="admin_logs" allowCsvExport={!isPrivateTest} />
             ) : activeTab.startsWith('admin_') && (
-              <AdminPage page={activeTab} user={user} subTabHint={activeTab === 'admin_users' ? subTabHint : null} />
+              <AdminPage page={activeTab} user={user} subTabHint={activeTab === 'admin_users' ? subTabHint : null} allowCsvExport={!isPrivateTest} />
             )}
             </Suspense>
 

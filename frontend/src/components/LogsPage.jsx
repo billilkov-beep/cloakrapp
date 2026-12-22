@@ -127,7 +127,7 @@ const parseStoredColumns = () => {
     return { ids: DEFAULT_COLUMN_IDS, customized: false };
 };
 
-const LogsPage = () => {
+const LogsPage = ({ allowCsvExport = true }) => {
     const { t, language } = useLanguage();
     const [timezone] = useTimezone();
     const [revealPostbackSecrets, setRevealPostbackSecrets] = useState(false);
@@ -1183,7 +1183,7 @@ const LogsPage = () => {
                             <span>{revealPostbackSecrets ? t('logs.hideSecrets') : t('logs.revealSecrets')}</span>
                         </button>
                     )}
-                    {!isReplays && <a
+                    {!isReplays && allowCsvExport && <a
                         href={exportHref}
                         className="btn btn-secondary flex items-center gap-2 text-xs"
                         title={t('logs.exportHint')}
@@ -1235,7 +1235,7 @@ const LogsPage = () => {
 
             {/* Info */}
             {!isReplays && <div className="mt-4 text-xs text-[var(--color-text-muted)]">
-                {t('logs.shownCount', { count: logs.length })} {t('logs.lastRecords')}
+                {t('logs.shownCount', { count: logs.length })} {allowCsvExport && t('logs.lastRecords')}
             </div>}
 
             {selectedClickId && (
