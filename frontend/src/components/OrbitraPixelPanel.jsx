@@ -1,3 +1,4 @@
+import { getBrand } from '../config/branding';
 import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { Copy, CheckCircle2, AlertTriangle, XCircle, Info, ExternalLink, Search, Database } from 'lucide-react';
@@ -74,14 +75,14 @@ export default function OrbitraPixelPanel({ onOpenVault }) {
     const base = summary?.campaign?.domain ? `https://${summary.campaign.domain}` : window.location.origin;
     const token = summary?.campaign?.token || '';
 
-    const codeMain = useMemo(() => `<!-- Orbitra Pixel -->
+    const codeMain = useMemo(() => `<!-- ${getBrand().name} Pixel -->
 <script>
   var orbitra_db_url = '${base}';
   var orbitra_campaign_token = '${token}';
 </script>
 <script src="${base}/tracking.js"></script>`, [base, token]);
 
-    const codeThankYou = useMemo(() => `<!-- Orbitra Pixel: thank-you page -->
+    const codeThankYou = useMemo(() => `<!-- ${getBrand().name} Pixel: thank-you page -->
 <script>
   var orbitra_db_url = '${base}';
   var orbitra_campaign_token = '${token}';

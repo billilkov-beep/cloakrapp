@@ -1,3 +1,4 @@
+import { applyBrandToDocument } from './config/branding';
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -47,6 +48,8 @@ window.addEventListener('vite:preloadError', (event) => {
 
 // UpdateToast sits outside App so the service worker registers on the login
 // screen too — updates are detected before the first authenticated session.
+applyBrandToDocument();
+
 const render = () => {
     createRoot(document.getElementById('root')).render(
       <StrictMode>

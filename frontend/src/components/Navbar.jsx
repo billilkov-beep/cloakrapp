@@ -1,3 +1,4 @@
+import BrandMark from './BrandMark';
 import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { Home, LayoutDashboard, Globe, Users, DollarSign, Activity, PieChart, Tag, Bell, Search, Settings, Link, FileText, Mail, ChevronDown, UserCog, Palette, Map, Plug, BarChart3, FileStack, Archive, Upload, Trash2, Database, ArrowRightLeft, RefreshCw, Server, LogOut, Palette as BrandIcon, TrendingUp, Sun, Moon, Menu, X, MessageSquare, Sparkles, Zap, Images, Download, LayoutTemplate } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -42,6 +43,8 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
     const linkChecksProblem = linkChecksSummary?.enabled ? (linkChecksSummary.failed || 0) + (linkChecksSummary.warning || 0) : 0;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const adminMenuRef = useRef(null);
+    const adminToggleRef = useRef(null);
+    const mobileToggleRef = useRef(null);
     const userMenuRef = useRef(null);
 
     // Close menu when clicking outside
@@ -331,7 +334,7 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
                 <div ref={navLeftRef} className="flex items-center gap-3 md:gap-5 h-full shrink-0">
                     {/* Logo / Brand */}
                     <div className="font-semibold text-xl flex items-center cursor-pointer" onClick={() => setActiveTab('dashboard')} style={{ color: 'var(--color-text-primary)' }}>
-                        Orbitra<span style={{ color: 'var(--color-primary)' }}>.link</span>
+                        <BrandMark />
                     </div>
 
                     {/* Suite Switcher — icon-only capsule (~95px): the labels
@@ -447,8 +450,13 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
                     <div className="flex items-center space-x-4">
                         {/* Settings Menu (shown only when the user may open at least one entry) */}
                         {visibleAdminMenuItems.length > 0 && (
-                            <div className="relative" ref={adminMenuRef}>
-                            <div
+                            <div className="relative" ref={adminMenuRef} onKeyDown={(event) => { if (event.key === 'Escape') { setAdminMenuOpen(false); adminToggleRef.current?.focus(); } }}>
+                            <button
+                                type="button"
+                                ref={adminToggleRef}
+                                aria-label={t('navbar.adminTitle')}
+                                aria-expanded={adminMenuOpen}
+                                aria-controls="administration-panel"
                                 onClick={() => setAdminMenuOpen(!adminMenuOpen)}
                                 className={`flex items-center justify-center w-10 h-10 rounded-2xl cursor-pointer transition-all
                                 ${adminMenuOpen
@@ -458,10 +466,10 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
                                 title={t('navbar.adminTitle')}
                             >
                                 <Settings size={18} />
-                            </div>
+                            </button>
 
                             {adminMenuOpen && (
-                                <div className="absolute right-0 top-full mt-1 w-max min-w-[14rem] max-w-[min(20rem,calc(100vw-1.5rem))] rounded-lg shadow-xl py-1 z-[100] border" style={{ backgroundColor: 'var(--color-bg-card)', borderColor: 'var(--color-border)' }}>
+                                <div id="administration-panel" className="absolute right-0 top-full mt-1 w-max min-w-[14rem] max-w-[min(20rem,calc(100vw-1.5rem))] rounded-lg shadow-xl py-1 z-[100] border" style={{ backgroundColor: 'var(--color-bg-card)', borderColor: 'var(--color-border)' }}>
                                     {/* Width follows the longest label of the active locale (w-max) instead of a
                                     fixed w-56 that wrapped "Пользователи и профиль" onto two centred lines;
                                     capped so a long translation truncates rather than leaving the screen. */}
@@ -586,7 +594,11 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
                         className="p-2 -mr-2 rounded-xl transition flex items-center justify-center"
                         style={{ color: 'var(--color-text-secondary)' }}
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        ref={mobileToggleRef}
                         aria-label="Toggle navigation menu"
+                        aria-expanded={drawerOpen}
+                        aria-controls="mobile-navigation-panel"
+                        onKeyDown={(event) => { if (event.key === 'Escape') { setMobileMenuOpen(false); mobileToggleRef.current?.focus(); } }}
                     >
                         {drawerOpen ? <X size={22} /> : <Menu size={22} />}
                     </button>
@@ -603,6 +615,8 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
                         style={{ top: 0 }}
                     />
                     <div
+                        id="mobile-navigation-panel"
+                        onKeyDown={(event) => { if (event.key === 'Escape') { setMobileMenuOpen(false); mobileToggleRef.current?.focus(); } }}
                         className="fixed right-0 top-0 bottom-0 z-[1501] overflow-y-auto"
                         style={{
                             width: '280px',
@@ -614,9 +628,9 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
                     >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                             <span className="font-semibold text-lg" style={{ color: 'var(--color-text-primary)' }}>
-                                Orbitra<span style={{ color: 'var(--color-primary)' }}>.link</span>
+                                <BrandMark />
                             </span>
-                            <button onClick={() => setMobileMenuOpen(false)} style={{ color: 'var(--color-text-secondary)', padding: '4px' }}>
+                            <button type="button" aria-label="Close navigation menu" onClick={() => { setMobileMenuOpen(false); mobileToggleRef.current?.focus(); }} style={{ color: 'var(--color-text-secondary)', padding: '4px' }}>
                                 <X size={20} />
                             </button>
                         </div>
@@ -780,7 +794,7 @@ const NavItem = ({ icon, label, active, onClick, compact = false }) => {
     // its label so the bar still says where you are.
     const iconOnly = compact && !active;
     return (
-        <div
+        <button type="button"
             onClick={(e) => {
                 // Lets a page close an overlay of its own (the campaign report)
                 // when its tab is clicked again — setActiveTab to the same tab
@@ -788,7 +802,6 @@ const NavItem = ({ icon, label, active, onClick, compact = false }) => {
                 window.dispatchEvent(new CustomEvent('orbitra:nav-click'));
                 onClick && onClick(e);
             }}
-            role="button"
             aria-label={label}
             className={`group relative flex items-center gap-1.5 py-1.5 rounded-2xl cursor-pointer transition-all text-xs font-semibold whitespace-nowrap leading-none
                 ${iconOnly ? 'px-2' : 'px-2.5'}
@@ -814,7 +827,7 @@ const NavItem = ({ icon, label, active, onClick, compact = false }) => {
             ) : (
                 <span className="whitespace-nowrap">{label}</span>
             )}
-        </div>
+        </button>
     );
 };
 

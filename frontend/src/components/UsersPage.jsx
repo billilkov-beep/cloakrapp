@@ -453,7 +453,7 @@ const UsersPage = ({ user, subTabHint = null }) => {
             mcpServers: {
                 orbitra: {
                     command: 'node',
-                    args: ['/absolute/path/to/Orbitra/mcp/src/index.js'],
+                    args: ['/absolute/path/to/application/mcp/src/index.js'],
                     env: {
                         ORBITRA_URL: origin,
                         ORBITRA_API_KEY: '<your-api-key>'
@@ -1024,7 +1024,7 @@ const UsersPage = ({ user, subTabHint = null }) => {
                             <div style={{
                                 fontSize: '12px', color: 'var(--color-text-muted)', marginBottom: '10px', lineHeight: 1.5
                             }}>
-                                {t('users.apiKeyHint', 'Read keys allow analytics only. Write keys also allow managing campaigns/offers/domains — used by the Orbitra MCP server for AI assistants (see mcp/README.md).')}
+                                {t('users.apiKeyHint', 'Read keys allow analytics only. Write keys also allow managing campaigns/offers/domains — used by the {brandName} MCP server for AI assistants (see mcp/README.md).')}
                             </div>
                             <div className="flex gap-2">
                                 <button

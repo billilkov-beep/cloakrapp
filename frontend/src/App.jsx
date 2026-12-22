@@ -1,3 +1,4 @@
+import BrandMark from './components/BrandMark';
 import React, { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react';
 import axios from 'axios';
 import { AlertCircle, X } from 'lucide-react';
@@ -1004,7 +1005,7 @@ function App() {
     return (
       <div className="ob-boot ob-boot--inline" role="status" aria-live="polite">
         <div className="ob-boot-orbit"><span className="ob-boot-dot"></span></div>
-        <div className="ob-boot-mark">Orbitra<span className="ob-boot-tld">.link</span></div>
+        <div className="ob-boot-mark"><BrandMark /></div>
         <div className="ob-boot-bar"><span></span></div>
         <div className="ob-boot-caption">LOADING</div>
       </div>
@@ -1047,7 +1048,7 @@ function App() {
                 rendering this generic h1 on top duplicated the title twice. */}
             {!['leadforge', 'crm'].includes(activeTab) && (
             <div className="flex justify-between items-center mb-2">
-              <h1 className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+              {["dashboard", "domains", "backorder", "campaigns", "offers", "sources", "networks", "conversions", "postback", "landings", "simulation", "leadforge", "crm"].includes(activeTab) && (<h1 className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
                 {activeTab === 'dashboard' && t('app.dashboard')}
                 {activeTab === 'domains' && t('app.domains')}
                 {activeTab === 'backorder' && t('app.backorder')}
@@ -1061,7 +1062,7 @@ function App() {
                 {activeTab === 'simulation' && t('app.simulation')}
                 {activeTab === 'leadforge' && (t('leadforge.title') || 'LeadForge')}
                 {activeTab === 'crm' && (t('crm.title') || 'CRM')}
-              </h1>
+              </h1>)}
               {activeTab === 'dashboard' && (
                 <div className="text-sm hidden md:block" style={{ color: 'var(--color-text-secondary)' }}>
                   {t('app.updated')} {serverTime ? formatDateTime(serverTime) : new Date().toLocaleTimeString(undefined, hourCycleOptions())}

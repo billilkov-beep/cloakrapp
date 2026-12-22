@@ -1,3 +1,5 @@
+import BrandMark from './BrandMark';
+import { getBrand } from '../config/branding';
 import React, { useState } from 'react';
 import { User, Lock, Globe, Clock, Eye, EyeOff, Check, AlertCircle, Terminal } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -109,7 +111,7 @@ const SetupWizard = ({ onComplete }) => {
                 {/* Logo */}
                 <div className="text-center mb-8">
                     <h1 className="text-3xl font-bold text-white flex justify-center items-center">
-                        <span className="text-indigo-500 mr-1">Orbitra</span>.link
+                        <BrandMark />
                     </h1>
                     <p className="text-slate-400 mt-2">{t('setup.title')}</p>
                 </div>
@@ -346,7 +348,7 @@ const SetupWizard = ({ onComplete }) => {
                 )}
 
                 <p className="text-center text-slate-500 text-sm mt-6">
-                    © 2026 Orbitra.link
+                    © {new Date().getFullYear()} {getBrand().name}
                 </p>
             </div>
         </div>

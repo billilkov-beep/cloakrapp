@@ -1,3 +1,5 @@
+import BrandMark from './BrandMark';
+import { getBrand } from '../config/branding';
 import React, { useEffect, useRef, useState } from 'react';
 import { Lock, User, Eye, EyeOff, Terminal, X, AlertCircle, Smartphone } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -121,8 +123,6 @@ const Login = ({ onLogin }) => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [showRecoveryModal, setShowRecoveryModal] = useState(false);
-    const [usernameReady, setUsernameReady] = useState(false);
-    const [passwordReady, setPasswordReady] = useState(false);
     // Two-factor login: the backend answers code 'totp_required' for accounts
     // with TOTP on; the same login is then repeated with totp_code while
     // username/password stay in state. 'totp_invalid' flags the code field.
@@ -147,11 +147,9 @@ const Login = ({ onLogin }) => {
 
             if (domUsername) {
                 setUsername(domUsername);
-                setUsernameReady(true);
             }
             if (domPassword) {
                 setPassword(domPassword);
-                setPasswordReady(true);
             }
         };
 
@@ -272,7 +270,7 @@ const Login = ({ onLogin }) => {
             >
                 <div className="text-center">
                     <h2 className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
-                        Orbitra<span style={{ color: 'var(--color-primary)' }}>.link</span>
+                        <BrandMark />
                     </h2>
                     <p className="text-sm mt-2" style={{ color: 'var(--color-text-secondary)' }}>
                         {t('login.flowTitle')}
@@ -299,9 +297,9 @@ const Login = ({ onLogin }) => {
                     {/* Logo */}
                     <div className="text-center mb-8">
                         <h1 className="text-3xl font-bold text-[var(--color-text-primary)] flex justify-center items-center">
-                            <span className="text-[var(--color-primary)] mr-1">Orbitra</span>.link
+                            <BrandMark />
                         </h1>
-                        <p className="text-[var(--color-text-secondary)] mt-2">{t('login.subtitle')}</p>
+                        <p className="text-[var(--color-text-secondary)] mt-2">{getBrand().tagline || t('login.subtitle')}</p>
                     </div>
 
                     {/* Login Form */}
@@ -313,7 +311,7 @@ const Login = ({ onLogin }) => {
                         {error && (
                             <div className="bg-[var(--color-danger-bg)] border border-[var(--color-danger-border)] text-[var(--color-danger)] px-4 py-3 rounded-lg mb-4 text-sm flex items-center gap-2">
                                 <AlertCircle size={16} />
-                                {error}
+                                <span role="alert">{error}</span>
                             </div>
                         )}
 
@@ -321,7 +319,7 @@ const Login = ({ onLogin }) => {
                             <div className="space-y-4">
                                 {/* Username */}
                                 <div>
-                                    <label className="block text-sm font-medium text-[var(--color-text-primary)] mb-1">
+                                    <label htmlFor="username" className="block text-sm font-medium text-[var(--color-text-primary)] mb-1">
                                         {t('login.usernameLabel')}
                                     </label>
                                     <div className="relative">
@@ -335,10 +333,7 @@ const Login = ({ onLogin }) => {
                                             autoCapitalize="none"
                                             autoCorrect="off"
                                             spellCheck={false}
-                                            readOnly={!usernameReady}
                                             value={username}
-                                            onFocus={() => setUsernameReady(true)}
-                                            onMouseDown={() => setUsernameReady(true)}
                                             onChange={(e) => setUsername(e.target.value)}
                                             className="w-full !pl-10 pr-4 py-2.5 border border-[var(--color-border)] rounded-lg transition-all placeholder:text-[var(--color-text-muted)] focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent"
                                             placeholder={t('login.usernamePlaceholder')}
@@ -348,7 +343,7 @@ const Login = ({ onLogin }) => {
 
                                 {/* Password */}
                                 <div>
-                                    <label className="block text-sm font-medium text-[var(--color-text-primary)] mb-1">
+                                    <label htmlFor="password" className="block text-sm font-medium text-[var(--color-text-primary)] mb-1">
                                         {t('login.passwordLabel')}
                                     </label>
                                     <div className="relative">
@@ -362,10 +357,7 @@ const Login = ({ onLogin }) => {
                                             autoCapitalize="none"
                                             autoCorrect="off"
                                             spellCheck={false}
-                                            readOnly={!passwordReady}
                                             value={password}
-                                            onFocus={() => setPasswordReady(true)}
-                                            onMouseDown={() => setPasswordReady(true)}
                                             onChange={(e) => setPassword(e.target.value)}
                                             className="w-full !pl-10 !pr-10 py-2.5 border border-[var(--color-border)] rounded-lg transition-all placeholder:text-[var(--color-text-muted)] focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent"
                                             placeholder={t('login.passwordPlaceholder')}
@@ -373,7 +365,9 @@ const Login = ({ onLogin }) => {
                                         <button
                                             type="button"
                                             onClick={() => setShowPassword(!showPassword)}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] focus:outline-none"
+                                            aria-label={showPassword ? t('login.hidePassword', 'Hide password') : t('login.showPassword', 'Show password')}
+                                            aria-pressed={showPassword}
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] rounded-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                                         >
                                             {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                                         </button>
@@ -384,7 +378,7 @@ const Login = ({ onLogin }) => {
                                     backend answers code 'totp_required'. */}
                                 {totpRequired && (
                                     <div>
-                                        <label className="block text-sm font-medium text-[var(--color-text-primary)] mb-1">
+                                        <label htmlFor="totp_code" className="block text-sm font-medium text-[var(--color-text-primary)] mb-1">
                                             {t('security.totpCodeLabel')}
                                         </label>
                                         <div className="relative">
@@ -465,7 +459,7 @@ const Login = ({ onLogin }) => {
                     </div>
 
                     <p className="text-center text-[var(--color-text-secondary)] text-sm mt-3">
-                        © 2026 Orbitra.link. {t('login.allRightsReserved')}
+                        © {new Date().getFullYear()} {getBrand().name}. {getBrand().environment_label}
                     </p>
                 </div>
 

@@ -16,12 +16,8 @@
        (LanguageProvider) so the browser never offers it in the first place. -->
   <meta name="google" content="notranslate" />
   <link rel="icon" type="image/svg+xml" href="/frontend/dist/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <title>Orbitra.link</title>
+  <link rel="stylesheet" href="/frontend/dist/local/fonts.css">
+  <title>__APP_BRAND_NAME__</title>
   <script>
     // Apply the saved theme before first paint so dark themes don't flash
     // the light default while the bundle parses. Shape-check only — App.jsx
@@ -216,9 +212,10 @@
       .ob-boot-bar > span { width: 100%; }
     }
   </style>
-  <script type="module" crossorigin src="/frontend/dist/assets/index-C7JaKYHB.js"></script>
+  <script id="public-branding" type="application/json">__APP_BRAND_JSON__</script>
+  <script type="module" crossorigin src="/frontend/dist/assets/index-BeAXUgss.js"></script>
   <link rel="modulepreload" crossorigin href="/frontend/dist/assets/vendor-BoRMiFpE.js">
-  <link rel="stylesheet" crossorigin href="/frontend/dist/assets/index-jsPreLbG.css">
+  <link rel="stylesheet" crossorigin href="/frontend/dist/assets/index-BU3ZafNI.css">
 </head>
 
 <body>
@@ -228,12 +225,12 @@
        until App.jsx has painted its own copy and removes it by id. -->
   <div id="ob-boot" class="ob-boot" role="status" aria-live="polite">
     <div class="ob-boot-orbit"><span class="ob-boot-dot"></span></div>
-    <div class="ob-boot-mark">Orbitra<span class="ob-boot-tld">.link</span></div>
+    <div class="ob-boot-mark">__APP_BRAND_NAME__</div>
     <div class="ob-boot-bar"><span></span></div>
     <div class="ob-boot-caption">LOADING</div>
   </div>
   <div id="root"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="/frontend/dist/local/jszip.min.js"></script>
 </body>
 
 </html>

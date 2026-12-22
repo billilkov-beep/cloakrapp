@@ -1,3 +1,5 @@
+import { getBrand } from '../config/branding';
+import { interpolateMessage } from '../utils/interpolateMessage';
 import React, { useState, useEffect } from 'react';
 import { translations, LanguageContext, isSupportedLanguage, loadLocale, resolveInitialLanguage } from './LanguageContext';
 
@@ -64,10 +66,6 @@ export const LanguageProvider = ({ children }) => {
     // braces (macro examples like {subid}) without the call wiping them.
     // null/undefined collapse to '' — the pre-interpolation .replace() chains
     // did the same, and "Окно: … (undefined)" is not a value anyone wants.
-    const interpolate = (str, vars) => str.replace(/\{\{(\w+)\}\}|\{(\w+)\}/g, (match, double, single) => {
-        const key = double || single;
-        return Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key] ?? '') : match;
-    });
 
     const t = (key, fallback = '') => {
         const vars = (fallback !== null && typeof fallback === 'object' && !Array.isArray(fallback)) ? fallback : null;
@@ -93,18 +91,18 @@ export const LanguageProvider = ({ children }) => {
         let value = resolve(translations[language]);
         if (value !== null && value !== undefined) {
             const str = typeof value === 'string' ? value : String(value);
-            return vars ? interpolate(str, vars) : str;
+            return interpolateMessage(str, vars, getBrand().name);
         }
 
         if (language !== 'en') {
             let fallbackValue = resolve(translations['en']);
             if (fallbackValue !== null && fallbackValue !== undefined) {
                 const str = typeof fallbackValue === 'string' ? fallbackValue : String(fallbackValue);
-                return vars ? interpolate(str, vars) : str;
+                return interpolateMessage(str, vars, getBrand().name);
             }
         }
 
-        return defaultText || key;
+        return interpolateMessage(defaultText || key, vars, getBrand().name);
     };
 
     return (

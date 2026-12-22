@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/core/branding.php";
+$publicBrand = orbitraGetPublicBrand();
 // The IP access list runs before anything else: an unlisted client must never
 // learn the panel exists, so it does not see the login form, the secret-path
 // 404, or even the fact that this URL serves an admin surface. An empty list
@@ -68,9 +70,9 @@ if (isset($_GET['orbitra_manifest'])) {
     header('Content-Type: application/manifest+json; charset=utf-8');
     $panelPath = orbitraPanelPath();
     echo json_encode([
-        'name' => 'Orbitra',
-        'short_name' => 'Orbitra',
-        'description' => 'Orbitra tracking panel',
+        'name' => $publicBrand['name'],
+        'short_name' => mb_substr($publicBrand['name'],0,32,'UTF-8'),
+        'description' => $publicBrand['tagline'],
         'id' => $panelPath,
         'start_url' => $panelPath,
         'scope' => '/',
@@ -79,10 +81,10 @@ if (isset($_GET['orbitra_manifest'])) {
         'background_color' => '#f4f5f7',
         'theme_color' => '#f05a3e',
         'icons' => [
-            ['src' => '/frontend/dist/icons/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
-            ['src' => '/frontend/dist/icons/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],
-            ['src' => '/frontend/dist/icons/maskable-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'maskable'],
-            ['src' => '/frontend/dist/icons/maskable-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
+            ['src' => $publicBrand['icon192_url'], 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
+            ['src' => $publicBrand['icon512_url'], 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],
+            ['src' => $publicBrand['icon192_url'], 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'maskable'],
+            ['src' => $publicBrand['icon512_url'], 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
         ],
     ], JSON_UNESCAPED_SLASHES);
     exit;
@@ -125,4 +127,9 @@ $pwaHead = ''
     . '<meta name="theme-color" content="#f05a3e">'
     . '<link rel="apple-touch-icon" href="/frontend/dist/icons/apple-touch-icon.png">';
 $html = str_replace('</head>', $pwaHead . '</head>', $html);
+$brandNameHtml=htmlspecialchars($publicBrand['name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$brandJson=json_encode($publicBrand,JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
+$html=str_replace(['__APP_BRAND_NAME__','__APP_BRAND_JSON__'],[$brandNameHtml,$brandJson],$html);
+$html=str_replace('href="/frontend/dist/favicon.svg"','href="'.htmlspecialchars($publicBrand['favicon_url'],ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8').'"',$html);
+$html=str_replace('href="/frontend/dist/icons/apple-touch-icon.png"','href="'.htmlspecialchars($publicBrand['apple_touch_icon_url'],ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8').'"',$html);
 echo $html;
