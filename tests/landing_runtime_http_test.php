@@ -17,6 +17,8 @@ $harness->start();
 try {
     $pdo = $harness->getPdo();
     $pdo->exec("INSERT OR REPLACE INTO settings (key, value) VALUES ('allow_php_landings', '1')");
+    // The development router dispatches /lander paths on registered hosts.
+    $pdo->exec("INSERT INTO domains (name, status, admin_access) VALUES ('127.0.0.1', 'OK', 1)");
     $pdo->exec("INSERT INTO landings (name, url, type, state, slug, is_archived)
         VALUES ('Isolated fixture', '', 'local', 'active', 'runtime-fixture', 0)");
     $dir = $harness->getWorkingDir() . '/landings/runtime-fixture';
@@ -25,7 +27,7 @@ try {
     file_put_contents($dir . '/render.php', '<?php echo "Dynamic fixture page";');
 
     $page = $harness->get('/lander/runtime-fixture/');
-    expectRuntimeHttp($page['code'] === 200 && str_contains($page['body'], 'Static fixture page'), 'Ordinary static landing routes still render');
+    expectRuntimeHttp($page['code'] === 200 && str_contains($page['body'], 'Static fixture page'), 'Ordinary static landing routes still render (HTTP ' . $page['code'] . ')');
     $phpPage = $harness->get('/lander/runtime-fixture/render.php');
     expectRuntimeHttp($phpPage['code'] === 503 && !str_contains($phpPage['body'], 'Dynamic fixture page'), 'The host policy prevents in-process execution of a local PHP page');
 
