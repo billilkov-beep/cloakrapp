@@ -6,6 +6,7 @@ import App from './App.jsx'
 import UpdateToast from './components/UpdateToast'
 import { LanguageProvider } from './contexts/LanguageProvider'
 import { loadLocale, resolveInitialLanguage } from './contexts/LanguageContext'
+import { removeLegacyLeadForgeCredentials } from './utils/leadForgeStorage'
 
 // Browser page translation (Chrome / Google Translate, Yandex, extensions)
 // swaps React's text nodes for its own <font> wrappers. When React later
@@ -49,6 +50,7 @@ window.addEventListener('vite:preloadError', (event) => {
 // UpdateToast sits outside App so the service worker registers on the login
 // screen too — updates are detected before the first authenticated session.
 applyBrandToDocument();
+removeLegacyLeadForgeCredentials();
 
 const render = () => {
     createRoot(document.getElementById('root')).render(

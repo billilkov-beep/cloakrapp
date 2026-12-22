@@ -209,9 +209,9 @@ const LeadForgePage = ({ setActiveTab, refreshData }) => {
     // Integration config
     const [mode, setMode] = useState(() => localStorage.getItem('orbitra_lf_mode') || 'auto');
     const [selectedNetwork, setSelectedNetwork] = useState(() => localStorage.getItem('orbitra_lf_network') || 'drcash');
-    const [apiKey, setApiKey] = useState(() => localStorage.getItem(`orbitra_lf_key_${localStorage.getItem('orbitra_lf_network') || 'drcash'}`) || '');
+    const [apiKey, setApiKey] = useState('');
     // Second credential some networks need besides the key (M1: webmaster ID / ref).
-    const [accountId, setAccountId] = useState(() => localStorage.getItem(`orbitra_lf_account_${localStorage.getItem('orbitra_lf_network') || 'drcash'}`) || '');
+    const [accountId, setAccountId] = useState('');
     const [offerId, setOfferId] = useState('');
     const [selectedGeo, setSelectedGeo] = useState('IT');
     const [currency, setCurrency] = useState('USD');
@@ -318,8 +318,8 @@ const LeadForgePage = ({ setActiveTab, refreshData }) => {
     const handleNetworkChange = (netId) => {
         setSelectedNetwork(netId);
         localStorage.setItem('orbitra_lf_network', netId);
-        setApiKey(localStorage.getItem(`orbitra_lf_key_${netId}`) || '');
-        setAccountId(localStorage.getItem(`orbitra_lf_account_${netId}`) || '');
+        setApiKey('');
+        setAccountId('');
         setMyNetSuggestion(null);
         const netObj = networks.find(n => n.id === netId);
         if (netObj) {
@@ -338,7 +338,8 @@ const LeadForgePage = ({ setActiveTab, refreshData }) => {
         if (!row) return;
         setSelectedNetwork('custom');
         localStorage.setItem('orbitra_lf_network', 'custom');
-        setApiKey(localStorage.getItem('orbitra_lf_key_custom') || '');
+        setApiKey('');
+        setAccountId('');
         if (row.endpoint) setOfferId(row.endpoint);
         setMyNetSuggestion(row.suggested_network ? { network: row.suggested_network, from: row.name } : null);
         const custom = networks.find(n => n.id === 'custom');
@@ -348,15 +349,6 @@ const LeadForgePage = ({ setActiveTab, refreshData }) => {
         }
     };
 
-    const handleApiKeyChange = (val) => {
-        setApiKey(val);
-        localStorage.setItem(`orbitra_lf_key_${selectedNetwork}`, val);
-    };
-
-    const handleAccountIdChange = (val) => {
-        setAccountId(val);
-        localStorage.setItem(`orbitra_lf_account_${selectedNetwork}`, val);
-    };
     const selectedNetObj = networks.find(n => n.id === selectedNetwork);
 
     const handleModeChange = (m) => {
@@ -1067,7 +1059,7 @@ const LeadForgePage = ({ setActiveTab, refreshData }) => {
                                         <input
                                             type="text"
                                             value={accountId}
-                                            onChange={(e) => handleAccountIdChange(e.target.value)}
+                                            onChange={(e) => setAccountId(e.target.value)}
                                             placeholder={t('leadforge.fromExport')}
                                             className="w-full px-3.5 py-2.5 rounded-xl border bg-[var(--color-bg-main)] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                                             style={{ borderColor: 'var(--color-border)', color: 'var(--color-text-primary)' }}
@@ -1083,7 +1075,7 @@ const LeadForgePage = ({ setActiveTab, refreshData }) => {
                                     <input
                                         type="text"
                                         value={apiKey}
-                                        onChange={(e) => handleApiKeyChange(e.target.value)}
+                                        onChange={(e) => setApiKey(e.target.value)}
                                         placeholder={t('leadforge.apiKeyPlaceholder', 'Paste CPA network API Key / Token…')}
                                         className="w-full px-3.5 py-2.5 rounded-xl border bg-[var(--color-bg-main)] text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
                                         style={{ borderColor: 'var(--color-border)', color: 'var(--color-text-primary)' }}

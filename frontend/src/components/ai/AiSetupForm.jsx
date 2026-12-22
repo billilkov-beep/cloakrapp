@@ -45,11 +45,11 @@ export default function AiSetupForm({ t, compact = false, onSaved }) {
                 if (res.data.status !== 'success') return;
                 const d = res.data.data;
                 setSaved(d);
-                setForm({ provider: d.provider || 'glm', base_url: d.base_url || '', api_key: '', model: d.model || '', confirm_mode: d.confirm_mode || 'writes' });
+                setForm({ provider: d.provider || 'glm', base_url: d.base_url || '', api_key: '', model: d.model || '' });
                 setAdvanced(!!d.base_url && d.provider !== 'custom');
                 if (d.configured) loadModels({ provider: d.provider, base_url: d.base_url || '', api_key: '', model: d.model || 'x' });
             })
-            .catch(() => setForm({ provider: 'glm', base_url: '', api_key: '', model: '', confirm_mode: 'writes' }));
+            .catch(() => setForm({ provider: 'glm', base_url: '', api_key: '', model: '' }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -153,13 +153,7 @@ export default function AiSetupForm({ t, compact = false, onSaved }) {
             </div>
 
             {!compact && (
-                <label style={label}>
-                    {t('ai.setup.confirmMode')}
-                    <select className="form-select text-xs" value={form.confirm_mode} onChange={e => setForm({ ...form, confirm_mode: e.target.value })}>
-                        <option value="writes">{t('ai.setup.confirmWrites')}</option>
-                        <option value="dangerous">{t('ai.setup.confirmDangerous')}</option>
-                    </select>
-                </label>
+                <p className="text-xs">{t('ai.setup.confirmWrites')}</p>
             )}
 
             {form.provider !== 'custom' && form.provider !== 'ollama' && (

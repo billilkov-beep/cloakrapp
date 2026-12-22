@@ -3851,112 +3851,28 @@ if ($uriPath === '/push-unsubscribe') {
     exit;
 }
 
-/**
- * Constant-time verification of an /crm-ingest HMAC signature (audit #19).
- *
- * The expected value is the lowercase hex SHA-256 HMAC of the raw request body
- * under the operator's `crm_ingest_secret`; the header is normalized (trimmed,
- * lowercased) so uppercase hex or stray whitespace in a sender's framing does
- * not turn an honest signature into a rejection. Pure function, unit-testable
- * in isolation from the router.
- */
-function orbitraCrmIngestSignatureValid(string $rawBody, string $secret, string $headerValue): bool
-{
-    $headerValue = strtolower(trim($headerValue));
-    if ($headerValue === '') {
-        return false;
-    }
-    return hash_equals($headerValue, hash_hmac('sha256', $rawBody, $secret));
-}
-
-// === CRM lead ingest: POST /crm-ingest (LeadForge /crm-ingest route) ===
-// The public counterpart of the pixel's conversion endpoint: a LeadForge
-// landing deployed on foreign hosting POSTs its full lead snapshot here.
-// Same exposure model as /pixel.gif?action=conversion — anyone can call it,
-// so it attaches to existing clicks only and creates none; QA-flagged leads
-// are stored for the CRM audit trail but never touch analytics.
+// Remote CRM lead intake. The handler performs no external calls.
 if ($uriPath === '/crm-ingest') {
+    require_once __DIR__ . '/core/CrmIntake.php';
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     header('Access-Control-Allow-Origin: *');
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+        header('Allow: POST');
         http_response_code(405);
         echo json_encode(['status' => 'error', 'message' => 'POST method required']);
         exit;
     }
-    $rawBody = (string) file_get_contents('php://input');
-    if (strlen($rawBody) > 131072) {
-        http_response_code(413);
-        echo json_encode(['status' => 'error', 'message' => 'Payload too large']);
-        exit;
-    }
-    // Optional HMAC gate (audit #19). While settings carry no crm_ingest_secret
-    // the endpoint stays public (rate-limited below, as before). The moment the
-    // operator saves a non-empty secret, every request must present an
-    // 'X-Orbitra-Signature' header — hash_hmac('sha256', rawBody, secret) — or
-    // it is answered 401 without any further processing: no rate-limit
-    // bookkeeping, no JSON parsing, no lead storage. Setting the secret is
-    // therefore what switches the endpoint into "signed requests only" mode.
-    // The campaign flow's full settings map is loaded further down; this early
-    // route reads its one key directly, the same way the pixel and privacy
-    // routes do. A settings read is deliberately NOT fail-open here: if the
-    // table is unreadable the secret reads as empty and the endpoint keeps its
-    // historical public behavior instead of locking every sender out.
-    $crmIngestSecret = '';
-    try {
-        $crmSecretStmt = $pdo->prepare("SELECT value FROM settings WHERE key = 'crm_ingest_secret' LIMIT 1");
-        $crmSecretStmt->execute();
-        $crmIngestSecret = trim((string) ($crmSecretStmt->fetchColumn() ?: ''));
-    } catch (\Throwable $e) {
-        // Unreadable settings = no secret configured = public endpoint.
-    }
-    if ($crmIngestSecret !== ''
-        && !orbitraCrmIngestSignatureValid($rawBody, $crmIngestSecret, (string) ($_SERVER['HTTP_X_ORBITRA_SIGNATURE'] ?? ''))
-    ) {
-        // Same neutral body shape as the neighboring error responses; the
-        // message does not reveal whether a secret is configured at all.
-        http_response_code(401);
-        echo json_encode(['status' => 'error', 'message' => 'Unauthorized']);
-        exit;
-    }
-    // Application-level rate limit (60 requests/min per IP). Without a
-    // crm_ingest_secret the endpoint is deliberately unauthenticated (same
-    // exposure model as the conversion pixel), so the per-IP cap is the only
-    // brake on a write flood; with a secret it stays on as a second layer
-    // behind the signature check above. Reuses the
-    // rate_limits table api.php already creates lazily — same schema, simple
-    // INSERT + COUNT keyed on the client IP and the current minute bucket.
-    // Fail-open on DB trouble: ingest is best-effort, a broken store must not
-    // take the endpoint down with it.
-    try {
-        $ingestIp = orbitraClientIp();
-        $ingestBucket = gmdate('YmdHi');
-        $pdo->exec("CREATE TABLE IF NOT EXISTS rate_limits (key VARCHAR(255) PRIMARY KEY, count INTEGER, expires_at DATETIME)");
-        $pdo->prepare("DELETE FROM rate_limits WHERE expires_at < datetime('now')")->execute();
-        $rlKey = 'crm_ingest:' . $ingestIp . ':' . $ingestBucket;
-        $pdo->prepare("INSERT INTO rate_limits (key, count, expires_at) VALUES (?, 1, datetime('now', '+120 seconds'))
-                       ON CONFLICT(key) DO UPDATE SET count = count + 1")->execute([$rlKey]);
-        $rlStmt = $pdo->prepare("SELECT count FROM rate_limits WHERE key = ?");
-        $rlStmt->execute([$rlKey]);
-        $ingestCount = (int) ($rlStmt->fetchColumn() ?: 0);
-        if ($ingestCount > 60) {
-            http_response_code(429);
-            echo json_encode(['status' => 'error', 'message' => 'Too many requests']);
-            exit;
-        }
-    } catch (\Throwable $ingestRlError) {
-        // Rate-limit bookkeeping failed — admit the request anyway.
-    }
-    $ingest = json_decode($rawBody, true);
-    if (!is_array($ingest)) {
-        http_response_code(400);
-        echo json_encode(['status' => 'error', 'message' => 'JSON body required']);
-        exit;
-    }
-    $ingest['ip'] = $ingest['ip'] ?? orbitraClientIp();
-    $ingest['user_agent'] = $ingest['user_agent'] ?? ($_SERVER['HTTP_USER_AGENT'] ?? '');
-    $res = orbitraCrmRecordLead($pdo, $ingest, false);
-    echo json_encode(['status' => $res['ok'] ? 'success' : 'error', 'message' => $res['message'], 'data' => ['lead_id' => $res['lead_id']]]);
+    header('X-Request-Id: ' . bin2hex(random_bytes(16)));
+    [$status, $message, $leadId] = orbitraCrmReceiveLead(
+        $pdo,
+        (string) file_get_contents('php://input', false, null, 0, 131073),
+        (string) ($_SERVER['HTTP_X_ORBITRA_SIGNATURE'] ?? ''),
+        orbitraClientIp(),
+        (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')
+    );
+    http_response_code($status);
+    echo json_encode(['status' => $status < 400 ? 'success' : 'error', 'message' => $message, 'data' => ['lead_id' => $leadId]]);
     exit;
 }
 

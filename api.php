@@ -4384,7 +4384,6 @@ try {
                     'ai_base_url' => $aiBase,
                     'ai_api_key' => $aiKey,
                     'ai_model' => mb_substr(trim((string) ($aiIn['model'] ?? '')), 0, 120),
-                    'ai_confirm_mode' => ($aiIn['confirm_mode'] ?? 'writes') === 'dangerous' ? 'dangerous' : 'writes',
                 ];
                 $aiUp = $pdo->prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
                 foreach ($aiVals as $aiK => $aiV) {
@@ -4583,7 +4582,6 @@ try {
                     'today' => date('Y-m-d H:i'),
                     'timezone' => $userTimezone,
                     'role' => (string) ($_SESSION['role'] ?? 'user'),
-                    'confirm_mode' => AiClient::settings($pdo)['confirm_mode'],
                     // The tracker's currency code so the assistant quotes money
                     // in it (RUB → ₽, EUR → €) instead of assuming dollars.
                     'currency' => CurrencyRates::trackerCurrency($pdo),
@@ -19780,58 +19778,18 @@ try {
                 $now = time();
 
                 // --- Outbound postback / CAPI queue -------------------------------
-                $queue = [
-                    'pending' => 0,
-                    'oldest_pending_minutes' => null,
-                    'last_ping_minutes' => null,
-                    'scheduled' => false,
-                ];
+                require_once __DIR__ . '/core/PostbackQueueHealth.php';
                 try {
-                    // "Stalled" means due and not picked up: a row waiting out its
-                    // retry backoff (a Google Ads upload for a click Google cannot
-                    // see yet waits hours by design) is not a stuck worker.
-                    $qRow = $pdo->query("
-                        SELECT COUNT(*) AS pending,
-                               MIN(CASE WHEN status = 'in_flight'
-                                          OR COALESCE(next_retry_at, created_at) <= datetime('now')
-                                        THEN COALESCE(next_retry_at, created_at) END) AS oldest
-                        FROM s2s_postbacks_log
-                        WHERE status IN ('pending', 'in_flight')
-                    ")->fetch(PDO::FETCH_ASSOC) ?: [];
-                    $queue['pending'] = (int) ($qRow['pending'] ?? 0);
-                    if (!empty($qRow['oldest'])) {
-                        $oldestTs = strtotime((string) $qRow['oldest'] . ' UTC');
-                        if ($oldestTs) {
-                            $queue['oldest_pending_minutes'] = (int) floor(($now - $oldestTs) / 60);
-                        }
-                    }
-
-                    $ping = $pdo->query("SELECT value FROM settings WHERE key = 'postback_queue_last_ping_at'")->fetchColumn();
-                    if ($ping) {
-                        $pingTs = strtotime((string) $ping . ' UTC');
-                        if ($pingTs) {
-                            $queue['last_ping_minutes'] = (int) floor(($now - $pingTs) / 60);
-                        }
-                    }
-                    // The worker pings on every run, so a recent ping is proof it is
-                    // scheduled; anything older than 15 minutes is not a live cron.
-                    $queue['scheduled'] = $queue['last_ping_minutes'] !== null && $queue['last_ping_minutes'] <= 15;
-                } catch (\Throwable $e) {
-                }
-
-                if (!$queue['scheduled'] && $queue['pending'] > 0) {
-                    $issues[] = [
-                        'level' => 'error',
-                        'key' => 'queueWorkerMissing',
-                        'count' => $queue['pending'],
-                        'minutes' => $queue['oldest_pending_minutes'],
-                    ];
-                } elseif ($queue['oldest_pending_minutes'] !== null && $queue['oldest_pending_minutes'] > 15) {
-                    $issues[] = [
-                        'level' => 'warning',
-                        'key' => 'queueStalled',
-                        'count' => $queue['pending'],
-                        'minutes' => $queue['oldest_pending_minutes'],
+                    $queue = orbitraPostbackQueueHealth($pdo, $now);
+                    $issues = array_merge($issues, $queue['issues']);
+                    unset($queue['issues']);
+                } catch (Throwable) {
+                    $queue = [
+                        'pending' => 0,
+                        'oldest_pending_minutes' => null,
+                        'last_ping_minutes' => null,
+                        'scheduled' => false,
+                        'completion_fresh' => false,
                     ];
                 }
 

@@ -145,7 +145,7 @@ try {
     $rows = $dueStmt->fetchAll(PDO::FETCH_ASSOC);
 
     if (empty($rows)) {
-        orbitraPqSetSetting($pdo, 'postback_queue_last_checked_at', $tsUtc);
+        orbitraPqSetSetting($pdo, 'postback_queue_last_checked_at', gmdate('Y-m-d H:i:s'));
         exit(0);
     }
 
@@ -391,7 +391,7 @@ try {
     }
 
     // Health/state for the UI.
-    orbitraPqSetSetting($pdo, 'postback_queue_last_checked_at', $tsUtc);
+    orbitraPqSetSetting($pdo, 'postback_queue_last_checked_at', gmdate('Y-m-d H:i:s'));
     orbitraPqSetSetting($pdo, 'postback_queue_last_run_processed', (string) $processed);
     orbitraPqSetSetting($pdo, 'postback_queue_last_run_delivered', (string) $delivered);
     orbitraPqSetSetting($pdo, 'postback_queue_last_run_requeued', (string) $requeued);

@@ -86,12 +86,11 @@ class AiClient
         $out = ['provider' => 'openai', 'base_url' => '', 'api_key' => '', 'model' => '', 'confirm_mode' => 'writes'];
         try {
             $rows = $pdo->query("SELECT key, value FROM settings WHERE key IN
-                ('ai_provider','ai_base_url','ai_api_key','ai_model','ai_confirm_mode')")->fetchAll(PDO::FETCH_KEY_PAIR);
+                ('ai_provider','ai_base_url','ai_api_key','ai_model')")->fetchAll(PDO::FETCH_KEY_PAIR);
             $out['provider'] = in_array($rows['ai_provider'] ?? '', self::PROVIDERS, true) ? $rows['ai_provider'] : 'openai';
             $out['base_url'] = (string) ($rows['ai_base_url'] ?? '');
             $out['api_key'] = (string) ($rows['ai_api_key'] ?? '');
             $out['model'] = (string) ($rows['ai_model'] ?? '');
-            $out['confirm_mode'] = ($rows['ai_confirm_mode'] ?? 'writes') === 'dangerous' ? 'dangerous' : 'writes';
         } catch (\Throwable $e) {
         }
         return $out;

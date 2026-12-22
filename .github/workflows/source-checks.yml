@@ -48,6 +48,37 @@ jobs:
           php -l admin.php
           php -l core/branding.php
           php tests/presentation/branding_contract.php
+      - name: CRM intake and queue health fixtures
+        run: |
+          php -l index.php
+          php -l core/CrmIntake.php
+          php -l core/PostbackQueueHealth.php
+          php -l postback_queue_cron.php
+          for case in authorization retries validation recovery; do
+            php tests/crm_intake_test.php "$case"
+          done
+          php tests/crm_intake_http_test.php
+          for case in fresh backoff stalled disabled; do
+            php tests/postback_queue_health_test.php "$case"
+          done
+      - name: Reporting, delivery, and assistant regressions
+        run: |
+          php tests/report_metrics_test.php
+          php tests/report_date_range_test.php
+          php tests/postback_attribution_test.php
+          php tests/postback_status_codes_test.php
+          php tests/postback_fx_test.php
+          php tests/postback_queue_response_test.php
+          php tests/tiktok_cost_timezone_test.php
+          php tests/cost_unmatched_diagnostic_test.php
+          php tests/ai_agent_test.php
+      - name: Operator access and retention regressions
+        run: |
+          php tests/mcp_key_scopes_test.php
+          php tests/security_followup_http_test.php
+          php tests/session_lifetime_test.php
+          php tests/resource_scope_test.php
+          php tests/stats_retention_validation_test.php
       - name: Presentation contracts and frontend build
         working-directory: frontend
         run: |

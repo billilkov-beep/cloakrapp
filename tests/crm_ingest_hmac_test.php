@@ -5,11 +5,6 @@
 // CloakDetector iCloud Private Relay / VPN-ASN changes (audit #15).
 // Run: php tests/crm_ingest_hmac_test.php   (exit code 0 = all passed)
 //
-// The HMAC verifier lives inside index.php at file scope, so the real shipped
-// function is extracted from the source and eval()ed here instead of a copy
-// being tested. The detector checks use explicit config options, so no
-// database (and therefore no settings row) is involved.
-
 error_reporting(E_ALL);
 
 $orbitraTestFailures = 0;
@@ -24,16 +19,7 @@ function orbitraTestCheck(string $name, bool $condition): void
     }
 }
 
-// --- Part 1: orbitraCrmIngestSignatureValid, extracted from index.php ---------
-
-$indexSrc = (string) file_get_contents(dirname(__DIR__) . '/index.php');
-if (preg_match('/function orbitraCrmIngestSignatureValid\(.*?^\}/ms', $indexSrc, $m) !== 1) {
-    echo "FAIL  orbitraCrmIngestSignatureValid() not found in index.php\n";
-    exit(1);
-}
-// The match is anchored to the function's own top-level closing brace: every
-// interior line is indented, so ^\} can only end the declaration itself.
-eval($m[0]);
+require_once dirname(__DIR__) . '/core/CrmIntake.php';
 
 $secret = 'unit-test-secret';
 $body = json_encode(['name' => 'John Doe', 'phone' => '+1 555 0100', 'click_id' => 'abc']);
