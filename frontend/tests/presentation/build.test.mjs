@@ -33,9 +33,9 @@ test('the built shell uses its own coherent entry and local dependencies', () =>
   assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/.test(shell), false);
 });
 
-test('Cloakr public configuration and generated icon sizes agree with the build', () => {
+test('Geeks of Cybernet logos and app icons agree with the public configuration', () => {
   const brand = JSON.parse(fs.readFileSync('../branding.json', 'utf8'));
-  assert.equal(brand.name, 'Cloakr');
+  assert.equal(brand.name, 'Geeks of Cybernet');
   assert.equal(brand.show_vendor_promotions, false);
   assert.equal(brand.environment_label, 'Production');
   assert.equal(brand.support_email, '');
@@ -48,7 +48,13 @@ test('Cloakr public configuration and generated icon sizes agree with the build'
     assert.equal(icon.readUInt32BE(20), size);
     assert.deepEqual(icon, fs.readFileSync(path.join('public', relative)));
   }
-  builtFile(brand.favicon_url.replace(/^\/frontend\/dist\//, ''));
+  for (const field of ['logo_url', 'logo_dark_url', 'favicon_url']) {
+    const relative = brand[field].replace(/^\/frontend\/dist\//, '');
+    const asset = fs.readFileSync(builtFile(relative));
+    assert.match(asset.toString('utf8'), /<title[^>]*>Geeks of Cybernet/);
+    assert.doesNotMatch(asset.toString('utf8'), /<script\b|<foreignObject\b|(?:xlink:)?href="https?:/i);
+    assert.deepEqual(asset, fs.readFileSync(path.join('public', relative)));
+  }
 });
 
 test('local fonts, JSZip and required notices retain their source bytes', () => {

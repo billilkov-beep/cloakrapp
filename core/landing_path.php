@@ -17,6 +17,7 @@
  */
 
 require_once __DIR__ . '/../core/admin_path.php';
+require_once __DIR__ . '/LandingArchivePolicy.php';
 
 /**
  * Cyrillic -> Latin, used when the intl extension is not installed.
@@ -311,6 +312,12 @@ function orbitraRmdirTree(string $dir): bool
  */
 function orbitraExtractArchiveSwap(ZipArchive $zip, string $destDir, PDO $pdo): array
 {
+    $archiveError = orbitraLandingArchiveError($zip);
+    if ($archiveError !== null) {
+        $zip->close();
+        return ['ok' => false, 'error' => ['message' => $archiveError]];
+    }
+
     $stage = $destDir . '.stage-' . bin2hex(random_bytes(4));
     if (!@mkdir($stage, 0775, true) && !is_dir($stage)) {
         $zip->close();

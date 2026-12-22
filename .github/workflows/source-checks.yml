@@ -17,7 +17,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: pdo_sqlite, sqlite3, mbstring, json
+          extensions: pdo_sqlite, sqlite3, mbstring, json, zip
           coverage: none
       - name: Syntax checks for changed deployment files
         run: |
@@ -48,6 +48,15 @@ jobs:
           php -l admin.php
           php -l core/branding.php
           php tests/presentation/branding_contract.php
+          php tests/presentation/branding_http_test.php
+      - name: Landing archive policy fixtures
+        run: |
+          php -l core/LandingArchivePolicy.php
+          php -l core/landing_path.php
+          php -l core/LeadForge.php
+          for case in static entry_budget expanded_budget portable_names; do
+            php tests/landing_archive_policy_test.php "$case"
+          done
       - name: CRM intake and queue health fixtures
         run: |
           php -l index.php
@@ -72,6 +81,7 @@ jobs:
           php tests/tiktok_cost_timezone_test.php
           php tests/cost_unmatched_diagnostic_test.php
           php tests/ai_agent_test.php
+          php tests/telegram_bot_test.php
       - name: Operator access and retention regressions
         run: |
           php tests/mcp_key_scopes_test.php

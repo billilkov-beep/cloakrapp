@@ -601,31 +601,59 @@ setChatFlag($pdo, '100', 'language', 'ru');
 $pdo->exec("INSERT OR REPLACE INTO settings (key, value) VALUES ('telegram_daily_time', '00:00')");
 $pdo->exec("INSERT OR REPLACE INTO settings (key, value) VALUES ('telegram_daily_last_sent', '')");
 setChatFlag($pdo, '100', 'notify_daily', 1);
+$pdo->exec("CREATE TABLE aggregator_connections (
+    is_active INTEGER, last_sync_at TEXT, last_sync_status TEXT, last_sync_error TEXT
+)");
+$pdo->exec("INSERT INTO aggregator_connections VALUES (1, '2026-04-01 00:00:00', 'error', 'fixture-provider-private-detail')");
+$pdo->exec("CREATE TABLE s2s_postbacks_log (
+    status TEXT, created_at TEXT, updated_at TEXT, next_retry_at TEXT, url TEXT
+)");
+$pdo->exec("INSERT INTO s2s_postbacks_log VALUES
+    ('pending', '2026-04-01 00:00:00', NULL, '2026-04-01 00:05:00', 'https://example.test/fixture-private-detail')");
+$day = new DateTimeImmutable('2026-04-15 19:00:00');
+$dayKey = $day->format('Y-m-d');
 
 outboxReset();
-orbitraTelegramMaybeSendDaily($pdo);
+orbitraTelegramMaybeSendDaily($pdo, $day->getTimestamp());
 assertTrue(in_array('sendMessage', outboxMethods(), true), 'daily summary sends when due');
 assertContains('Ежедневная сводка', outboxLast('sendMessage')['text'], 'summary is in the chat language');
 $dailyText = outboxLast('sendMessage')['text'];
+assertContains('Reporting timezone:', $dailyText, 'daily summary identifies the reporting timezone');
+assertContains('Review cost imports: 1', $dailyText, 'daily summary calls out an unsuccessful import');
+assertContains('Review postback delivery: 1', $dailyText, 'daily summary calls out overdue delivery');
+assertTrue(!str_contains($dailyText, 'private-detail'), 'daily summary contains no provider error payloads or queued URLs');
 assertContains('₽', $dailyText, 'the daily summary shows money in the tracker currency (RUB since section 6b)');
 assertTrue(strpos($dailyText, '$') === false, 'no dollar sign is left in the daily summary when the tracker is in RUB');
 $claimed = $pdo->query("SELECT value FROM settings WHERE key = 'telegram_daily_last_sent'")->fetchColumn();
-assertEquals(date('Y-m-d'), $claimed, 'summary claim recorded for today');
+assertEquals($dayKey, $claimed, 'summary claim recorded for the owner’s local day');
 
 outboxReset();
-orbitraTelegramMaybeSendDaily($pdo);
+orbitraTelegramMaybeSendDaily($pdo, $day->getTimestamp());
 assertEquals([], outboxMethods(), 'second call the same day sends nothing');
+orbitraTelegramMaybeSendDaily($pdo, $day->modify('-1 day')->getTimestamp());
+assertEquals([], outboxMethods(), 'a clock rollback cannot send an older digest again');
 
 $pdo->exec("UPDATE settings SET value = '23:59' WHERE key = 'telegram_daily_time'");
-$pdo->exec("UPDATE settings SET value = '" . date('Y-m-d', strtotime('-1 day')) . "' WHERE key = 'telegram_daily_last_sent'");
+$nextDay = $day->modify('+1 day');
 outboxReset();
-orbitraTelegramMaybeSendDaily($pdo);
+orbitraTelegramMaybeSendDaily($pdo, $nextDay->getTimestamp());
 assertEquals([], outboxMethods(), 'before the configured time nothing sends');
+
+// An outbound channel that has not been configured must leave the daily
+// claim free so an operator can finish setup before the day ends.
+$storedToken = $pdo->query("SELECT value FROM settings WHERE key = 'telegram_bot_token'")->fetchColumn();
+$pdo->exec("UPDATE settings SET value = '' WHERE key = 'telegram_bot_token'");
+$pdo->exec("UPDATE settings SET value = '00:00' WHERE key = 'telegram_daily_time'");
+orbitraTelegramMaybeSendDaily($pdo, $nextDay->getTimestamp());
+assertEquals($dayKey, $pdo->query("SELECT value FROM settings WHERE key = 'telegram_daily_last_sent'")->fetchColumn(), 'missing token does not reserve the day');
+$pdo->prepare("UPDATE settings SET value = ? WHERE key = 'telegram_bot_token'")->execute([$storedToken]);
+orbitraTelegramMaybeSendDaily($pdo, $nextDay->getTimestamp());
+assertEquals(['sendMessage'], outboxMethods(), 'configuring the token lets that day send once');
 
 setChatFlag($pdo, '100', 'notify_daily', 0);
 $pdo->exec("UPDATE settings SET value = '00:00' WHERE key = 'telegram_daily_time'");
 outboxReset();
-orbitraTelegramMaybeSendDaily($pdo);
+orbitraTelegramMaybeSendDaily($pdo, $nextDay->modify('+1 day')->getTimestamp());
 assertEquals([], outboxMethods(), 'no subscribed chats → no summary and no day claim');
 
 // Allowlist (audit #5) ----------------------------------------------------------

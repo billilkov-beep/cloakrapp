@@ -258,8 +258,13 @@ class LeadForge
                 self::rrmdir($dir);
                 return ['error' => 'Invalid or corrupted ZIP archive'];
             }
-            $zip->extractTo($dir);
+            $archiveError = orbitraLandingArchiveError($zip);
+            $extracted = $archiveError === null && $zip->extractTo($dir);
             $zip->close();
+            if (!$extracted) {
+                self::rrmdir($dir);
+                return ['error' => $archiveError ?? 'zip_extract_failed'];
+            }
             orbitraFlattenSingleNestedDir($dir);
         } else {
             $base = strtolower(pathinfo($origName, PATHINFO_EXTENSION)) === 'php' ? 'index.php' : 'index.html';
@@ -467,8 +472,13 @@ class LeadForge
                 self::rrmdir($tempDir);
                 return ['ok' => false, 'message' => 'Invalid or corrupted ZIP archive', 'logs' => $logs];
             }
-            $zip->extractTo($tempDir);
+            $archiveError = orbitraLandingArchiveError($zip);
+            $extracted = $archiveError === null && $zip->extractTo($tempDir);
             $zip->close();
+            if (!$extracted) {
+                self::rrmdir($tempDir);
+                return ['ok' => false, 'message' => $archiveError ?? 'zip_extract_failed', 'logs' => $logs];
+            }
             orbitraFlattenSingleNestedDir($tempDir);
         } else {
             copy($zipPath, $tempDir . '/index.html');

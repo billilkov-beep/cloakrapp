@@ -2723,3 +2723,26 @@ body.col-resizing * {
   box-shadow: none;
   background-color: var(--color-bg-soft);
 }
+.brand-mark {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.brand-mark img {
+    width: auto;
+    max-width: 160px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.brand-mark .brand-mark__dark {
+    display: none;
+}
+
+:is([data-theme="dark"], [data-theme$="-dark"], [data-theme="neon"], [data-theme="terminal"], [data-theme="aurora"]) .brand-mark--adaptive .brand-mark__light {
+    display: none;
+}
+
+:is([data-theme="dark"], [data-theme$="-dark"], [data-theme="neon"], [data-theme="terminal"], [data-theme="aurora"]) .brand-mark .brand-mark__dark {
+    display: block;
+}

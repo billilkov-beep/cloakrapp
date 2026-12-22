@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600" role="img" aria-labelledby="title desc">
+<title id="title">Geeks of Cybernet</title><desc id="desc">Geeks of Cybernet, Business Growth Technology Company</desc>
+<defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2A68"/><stop offset="0.55" stop-color="#0B5CFF"/><stop offset="1" stop-color="#13B9B0"/></linearGradient>
+  <linearGradient id="word" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081D43"/><stop offset="1" stop-color="#0A2A68"/></linearGradient>
+  <linearGradient id="cyber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B5CFF"/><stop offset="1" stop-color="#1752D3"/></linearGradient>
+</defs>
+<!-- orbit mark -->
+<g transform="translate(55 70)">
+  <circle cx="235" cy="230" r="182" fill="none" stroke="url(#blue)" stroke-width="18" stroke-dasharray="250 42 120 58 195 78 122 40" stroke-linecap="round" transform="rotate(-28 235 230)"/>
+  <path d="M72 314 C108 180 205 92 354 68" fill="none" stroke="#0B5CFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M94 126 C184 182 274 248 394 294" fill="none" stroke="#13B9B0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M112 365 C188 310 249 251 331 148" fill="none" stroke="#0A2A68" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="70" cy="126" r="28" fill="#13AFA8"/><circle cx="355" cy="70" r="30" fill="#174BE0"/>
+  <circle cx="402" cy="296" r="23" fill="#13AFA8"/><circle cx="116" cy="365" r="31" fill="#081D43"/>
+  <circle cx="285" cy="410" r="30" fill="#0B5CFF"/><circle cx="150" cy="181" r="13" fill="#13AFA8"/>
+  <text x="235" y="310" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="245" font-weight="760" fill="url(#word)">G</text>
+</g>
+<!-- wordmark -->
+<g transform="translate(520 92)">
+  <text x="0" y="170" font-family="DejaVu Sans,Arial,sans-serif" font-size="175" font-weight="760" letter-spacing="9" fill="url(#word)">GEEKS</text>
+  <path d="M8 230 H348 M642 230 H1002" stroke="#13B9B0" stroke-width="8"/>
+  <text x="500" y="252" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="74" font-weight="700" letter-spacing="9" fill="#13AFA8">OF</text>
+  <text x="0" y="410" font-family="DejaVu Sans,Arial,sans-serif" font-size="145" font-weight="650" letter-spacing="14" fill="url(#cyber)">CYBERNET</text>
+</g>
+<text x="900" y="565" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="41" font-weight="600" letter-spacing="16" fill="#081D43">BUSINESS GROWTH TECHNOLOGY COMPANY</text>
+</svg>

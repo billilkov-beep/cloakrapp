@@ -1,4 +1,4 @@
-# Cloakr operator runbook
+# Geeks of Cybernet operator runbook
 
 Use the same approved product, material claims, price, and order terms on every public destination. Verify those facts before assigning tracking IDs or sending traffic.
 
@@ -41,6 +41,14 @@ Use the same date boundaries, timezone, filters, currency and revenue scope in t
 2. In the queue, use the event or conversion reference and sanitized response classification. Compare the last attempt and next retry with the incident time. Leave scheduled backoff intact while the receiver is recovering.
 3. Confirm recovery using one synthetic event in isolated staging. Verify the receiver stores one event when a retry arrives. Review terminal failures before manual requeue.
 4. Reconcile the resulting conversion in the matching report period. Record the symptom, first observed time, last healthy time, assigned operator, and confirmation of recovery. Use internal references for incidents.
+
+## Daily digest
+
+Confirm the panel owner's timezone and the approved Telegram chat before enabling the daily summary in that chat. The digest includes the day's reporting window, attributed spend, conversion activity and profit. It shows the latest successful cost sync and flags stale imports or overdue postbacks. A single claim permits one send attempt per reporting day. Use the report and queue to verify delivery after an interruption. Run the mock outbox suite before enabling a new schedule. [Digest tests](../../tests/telegram_bot_test.php)
+
+## Landing uploads
+
+The same checks run before unpacking a direct upload or a LeadForge archive. The limits are 6,000 entries, 256 MiB per expanded file and 768 MiB for all expanded files. Names must be portable across supported hosts. An archive rejected during these checks leaves the installed landing intact. Exercise a static fixture first and record who operates any application that handles form data.
 
 ## Receive remote CRM leads
 

@@ -25,6 +25,7 @@ if (!function_exists('botText')) {
 require_once __DIR__ . '/core/AdminPushNotify.php';
 // Which lost postbacks get an alert and how often (no side effects on load).
 require_once __DIR__ . '/core/PostbackAlertGate.php';
+require_once __DIR__ . '/core/PostbackQueueHealth.php';
 
 function notifyConversion($pdo, $clickId, $status, $payout, $campaignId, $currency = 'USD')
 {
@@ -173,7 +174,7 @@ function notifyUnmatchedPostback($pdo, string $reason, ?string $clickId, ?string
  * poller cron (see orbitraTelegramMaybeSendDaily for the once-a-day claim);
  * keyed to each chat's own language.
  */
-function sendDailySummary($pdo)
+function sendDailySummary($pdo, ?int $now = null)
 {
     // Get bot token
     $stmt = $pdo->query("SELECT value FROM settings WHERE key = 'telegram_bot_token'");
@@ -181,7 +182,10 @@ function sendDailySummary($pdo)
     if (!$token)
         return;
 
-    $today = date('Y-m-d');
+    $now ??= time();
+    $zone = AdminPushNotify::panelTimezone($pdo);
+    $local = (new DateTimeImmutable('@' . $now))->setTimezone(new DateTimeZone($zone));
+    $today = $local->format('Y-m-d');
 
     // Totals and top campaigns come from the SAME shared window helper the
     // panel push digests use (core/AdminPushNotify.php, required at the top
@@ -189,7 +193,7 @@ function sendDailySummary($pdo)
     // numbers. The window is UTC, like the clicks table.
     // The day is the panel owner's local day (profile timezone), the same
     // zone the daily_time picker is read in.
-    $dayWindow = AdminPushNotify::digestWindow('daily', time(), AdminPushNotify::panelTimezone($pdo));
+    $dayWindow = AdminPushNotify::digestWindow('daily', $now, $zone);
     $data = AdminPushNotify::windowStats($pdo, $dayWindow['from'], $dayWindow['to']);
 
     // Get top campaigns
@@ -208,6 +212,7 @@ function sendDailySummary($pdo)
     $costVal = number_format((float)$data['cost'], 2);
     $profit = number_format((float)$data['revenue'] - (float)$data['cost'], 2);
     $sym = CurrencyRates::trackerSymbol($pdo);
+    $operations = orbitraTelegramDailyOperations($pdo, $now, $zone);
 
     // Get all chats with daily enabled
     $stmt = $pdo->query("SELECT chat_id, language FROM telegram_bot_chats WHERE notify_daily = 1 AND is_active = 1");
@@ -281,9 +286,9 @@ function sendDailySummary($pdo)
                 }
             } catch (\Throwable $e) {
             }
-            $w2From = date('Y-m-d', strtotime('-6 days'));
-            $w1From = date('Y-m-d', strtotime('-13 days'));
-            $w1To = date('Y-m-d', strtotime('-7 days'));
+            $w2From = $local->modify('-6 days')->format('Y-m-d');
+            $w1From = $local->modify('-13 days')->format('Y-m-d');
+            $w1To = $local->modify('-7 days')->format('Y-m-d');
             $stmt = $pdo->prepare("
                 SELECT ma.orig_name AS name,
                        SUM(CASE WHEN cd.day >= ? THEN cd.revenue ELSE 0 END) AS rev2,
@@ -333,8 +338,42 @@ function sendDailySummary($pdo)
             // campaigns part above already went out, this section just skips.
         }
 
-        sendTelegramNotification($token, $chat['chat_id'], $msg);
+        sendTelegramNotification($token, $chat['chat_id'], $msg . $operations);
     }
+}
+
+/** Daily operational context shared by all subscribed, active chats. */
+function orbitraTelegramDailyOperations(PDO $pdo, int $now, string $zone): string
+{
+    $lines = ['Reporting timezone: ' . orbitraTelegramEscape($zone)];
+    try {
+        $cutoff = gmdate('Y-m-d H:i:s', $now - 3600);
+        $stmt = $pdo->prepare("SELECT COUNT(*) AS connections,
+            COALESCE(SUM(CASE WHEN last_sync_status = 'success' AND last_sync_at >= ? THEN 0 ELSE 1 END),0) AS stale,
+            MAX(CASE WHEN last_sync_status = 'success' THEN last_sync_at END) AS last_success
+            FROM aggregator_connections WHERE is_active = 1");
+        $stmt->execute([$cutoff]);
+        $imports = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ((int) $imports['connections'] > 0) {
+            $last = $imports['last_success'];
+            $stamp = is_string($last) && preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D', $last) ? $last . ' UTC' : 'unavailable';
+            $lines[] = 'Latest successful cost sync: ' . $stamp;
+            if ((int) $imports['stale'] > 0) {
+                $lines[] = 'Review cost imports: ' . (int) $imports['stale'] . ' connection(s) failed or older than 60 minutes.';
+            }
+        }
+    } catch (Throwable) {
+        $lines[] = 'Cost import status unavailable.';
+    }
+    try {
+        $queue = orbitraPostbackQueueHealth($pdo, $now);
+        if ($queue['issues']) {
+            $lines[] = 'Review postback delivery: ' . $queue['issues'][0]['count'] . ' pending or in-flight.';
+        }
+    } catch (Throwable) {
+        $lines[] = 'Postback delivery status unavailable.';
+    }
+    return "\n\n" . implode("\n", $lines);
 }
 
 /**
@@ -342,18 +381,22 @@ function sendDailySummary($pdo)
  * cron: the day is claimed with an UPDATE that only one process can win, so
  * the poller and any other cron can race on this without double-sending.
  *
- * Uses the server's PHP timezone — the same clock the panel's daily_time
+ * Uses the panel owner's timezone — the same clock the daily_time
  * picker writes against. A chat that enables /daily after the time has
  * already passed simply starts receiving from the next day.
  */
-function orbitraTelegramMaybeSendDaily($pdo)
+function orbitraTelegramMaybeSendDaily($pdo, ?int $now = null)
 {
+    $token = $pdo->query("SELECT value FROM settings WHERE key = 'telegram_bot_token'")->fetchColumn();
+    if (!is_string($token) || trim($token) === '') {
+        return;
+    }
     $stmt = $pdo->query("SELECT value FROM settings WHERE key = 'telegram_daily_time'");
     $dailyTime = $stmt ? (string)$stmt->fetchColumn() : '';
     if ($stmt) {
         $stmt->closeCursor();
     }
-    if ($dailyTime === '') {
+    if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D', $dailyTime)) {
         $dailyTime = '21:00';
     }
 
@@ -363,7 +406,8 @@ function orbitraTelegramMaybeSendDaily($pdo)
         return;
     }
 
-    $local = (new DateTimeImmutable('now'))->setTimezone(new DateTimeZone(AdminPushNotify::panelTimezone($pdo)));
+    $now ??= time();
+    $local = (new DateTimeImmutable('@' . $now))->setTimezone(new DateTimeZone(AdminPushNotify::panelTimezone($pdo)));
     if (strcmp($local->format('H:i'), $dailyTime) < 0) {
         return;
     }
@@ -371,13 +415,14 @@ function orbitraTelegramMaybeSendDaily($pdo)
     // Atomic claim: the UPDATE only matches when the flag still holds another
     // day, so exactly one caller proceeds even with several crons racing.
     $pdo->prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('telegram_daily_last_sent', '')")->execute();
-    $claim = $pdo->prepare("UPDATE settings SET value = ? WHERE key = 'telegram_daily_last_sent' AND value != ?");
+    $claim = $pdo->prepare("UPDATE settings SET value = ? WHERE key = 'telegram_daily_last_sent'
+        AND (COALESCE(value, '') NOT GLOB '????-??-??' OR value < ?)");
     $claim->execute([$local->format('Y-m-d'), $local->format('Y-m-d')]);
     if ($claim->rowCount() === 0) {
         return;
     }
 
-    sendDailySummary($pdo);
+    sendDailySummary($pdo, $now);
 }
 
 function sendTelegramNotification($token, $chatId, $text)

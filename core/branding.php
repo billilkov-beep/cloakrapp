@@ -3,7 +3,7 @@
 function orbitraGetPublicBrand(?string $path = null): array {
     $legacy = [
         'name'=>'Orbitra.link', 'tagline'=>'Traffic Management System',
-        'logo_url'=>'', 'favicon_url'=>'/frontend/dist/favicon.svg',
+        'logo_url'=>'', 'logo_dark_url'=>'', 'favicon_url'=>'/frontend/dist/favicon.svg',
         'icon192_url'=>'/frontend/dist/icons/icon-192.png',
         'icon512_url'=>'/frontend/dist/icons/icon-512.png',
         'apple_touch_icon_url'=>'/frontend/dist/icons/apple-touch-icon.png',
@@ -26,7 +26,7 @@ function orbitraGetPublicBrand(?string $path = null): array {
                 && !preg_match('/[\x00-\x1F\x7F<>]/u', $value)) $brand[$key] = $value;
         }
     }
-    foreach (['logo_url','favicon_url','icon192_url','icon512_url','apple_touch_icon_url'] as $key) {
+    foreach (['logo_url','logo_dark_url','favicon_url','icon192_url','icon512_url','apple_touch_icon_url'] as $key) {
         $value = $raw[$key] ?? '';
         if (is_string($value) && preg_match('~^/(?!/)(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:svg|png|webp|ico)$~D', $value)) $brand[$key] = $value;
     }
