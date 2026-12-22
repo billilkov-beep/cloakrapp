@@ -175,6 +175,12 @@ $threw = null;
 try { orbitraLogsParseParamFilters('not json'); } catch (InvalidArgumentException $e) { $threw = $e->getMessage(); }
 $assert('malformed JSON rejected', strpos((string) $threw, 'malformed') !== false, true);
 $threw = null;
+try { orbitraLogsParseParamFilters('{}'); } catch (InvalidArgumentException $e) { $threw = $e->getMessage(); }
+$assert('JSON object rejected instead of clearing the filter', strpos((string) $threw, 'malformed') !== false, true);
+$threw = null;
+try { orbitraLogsParseParamFilters('[{"param":"ad_id","op":"eq","value":[]}]'); } catch (InvalidArgumentException $e) { $threw = $e->getMessage(); }
+$assert('structured parameter value rejected', strpos((string) $threw, 'must be scalar') !== false, true);
+$threw = null;
 try { orbitraLogsParseExportColumns('p:bad-name,created_at'); } catch (InvalidArgumentException $e) { $threw = $e->getMessage(); }
 $assert('bad export param column rejected', strpos((string) $threw, 'invalid parameter column') !== false, true);
 $threw = null;

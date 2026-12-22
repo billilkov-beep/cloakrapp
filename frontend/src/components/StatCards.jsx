@@ -83,7 +83,7 @@ const StatCards = ({ metrics, preferences, activeMetrics = [], setActiveMetrics,
         { id: 'approve_rate', title: t('metrics.approveRate', 'Approve %'), value: formatPercent(metrics?.approve_rate), color: '--color-success' },
         { id: 'lp_ctr', title: t('metrics.lpCtr', 'LP CTR %'), value: formatPercent(metrics?.lp_ctr), color: '--color-accent-purple' },
         { id: 'bot_rate', title: t('metrics.botRate', 'Bot %'), value: formatPercent(metrics?.bot_rate), color: '--color-danger' },
-        { id: 'ctr', title: t('metrics.ctr'), value: formatPercent(metrics?.ctr), color: '--color-ctr' },
+        { id: 'ctr', title: t('metrics.ctr'), value: metrics?.ctr == null ? 'N/A' : formatPercent(metrics.ctr), color: '--color-ctr' },
     ];
 
     return (

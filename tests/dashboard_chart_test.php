@@ -110,7 +110,7 @@ $check('cpa', 5.0, $series['cpa'][9]);
 $check('sales', 1, $series['sales'][9]);
 $check('leads', 1, $series['leads'][9]);
 $check('bot rate', 25.0, $series['bot_rate'][9]);
-$check('ctr keeps the card placeholder', 100, $series['ctr'][9]);
+$check('ctr is unavailable in every bucket without impression data', array_fill(0, 24, null), $series['ctr']);
 
 // The chart must agree with the cards: same function, same input.
 $card = orbitraComputeDerivedMetrics($rows[1]);

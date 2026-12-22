@@ -59,7 +59,7 @@ function orbitraLogsParseParamFilters(?string $json): array
     if ($json === null || $json === '') {
         return [];
     }
-    $decoded = json_decode($json, true);
+    $decoded = json_decode($json);
     if (!is_array($decoded)) {
         throw new InvalidArgumentException('param_filters: malformed JSON');
     }
@@ -67,13 +67,19 @@ function orbitraLogsParseParamFilters(?string $json): array
         throw new InvalidArgumentException('param_filters: at most ' . ORBITRA_LOGS_PARAM_FILTER_MAX . ' filters allowed');
     }
     $out = [];
-    foreach (array_values($decoded) as $i => $row) {
-        if (!is_array($row)) {
+    foreach ($decoded as $i => $row) {
+        if (!$row instanceof stdClass) {
             throw new InvalidArgumentException("param_filters[$i]: each filter must be an object");
         }
-        $param = trim((string) ($row['param'] ?? ''));
-        $op = (string) ($row['op'] ?? '');
-        $value = (string) ($row['value'] ?? '');
+        $param = $row->param ?? '';
+        $op = $row->op ?? '';
+        $value = $row->value ?? '';
+        if (!is_scalar($param) || !is_scalar($op) || !is_scalar($value)) {
+            throw new InvalidArgumentException("param_filters[$i]: param, op and value must be scalar");
+        }
+        $param = trim((string) $param);
+        $op = (string) $op;
+        $value = (string) $value;
         if (!orbitraLogsValidParamName($param)) {
             throw new InvalidArgumentException("param_filters[$i]: invalid parameter name");
         }

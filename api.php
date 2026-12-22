@@ -4049,9 +4049,8 @@ try {
             }
             $metrics = orbitraComputeDerivedMetrics($metricsStmt->fetch(PDO::FETCH_ASSOC) ?: []);
 
-            // CTR remains the legacy placeholder until impression tracking is
-            // available; CR/LP CTR/Bot rate above are measured values.
-            $metrics['ctr'] = 100;
+            // Dashboard click data does not include ad impressions.
+            $metrics['ctr'] = null;
 
             $financeFlags = orbitraRequestFinanceFlags();
             if (!orbitraAllFinanceVisible($financeFlags)) {
@@ -12691,6 +12690,7 @@ try {
             // CSV export always select the same rows for the same filters.
             $type = $_GET['type'] ?? 'traffic';
             if (!in_array($type, ORBITRA_LOGS_TYPES, true)) {
+                http_response_code(400);
                 echo json_encode(['status' => 'error', 'message' => 'Неизвестный тип логов']);
                 break;
             }
@@ -12713,9 +12713,14 @@ try {
             // Anything malformed is a 400, never a silently dropped filter: the
             // operator would read unfiltered rows as filtered ones.
             try {
-                $logFilters['param_filters'] = orbitraLogsParseParamFilters($_GET['param_filters'] ?? null);
+                $paramFilters = $_GET['param_filters'] ?? '';
+                $paramColumns = $_GET['param_cols'] ?? '';
+                if (!is_string($paramFilters) || !is_string($paramColumns)) {
+                    throw new InvalidArgumentException('param_filters and param_cols must be strings');
+                }
+                $logFilters['param_filters'] = orbitraLogsParseParamFilters($paramFilters);
                 $paramCols = [];
-                foreach (explode(',', (string) ($_GET['param_cols'] ?? '')) as $token) {
+                foreach (explode(',', $paramColumns) as $token) {
                     $token = trim($token);
                     if ($token === '') {
                         continue;
@@ -12731,7 +12736,11 @@ try {
                 // The export projection may itself request parameter columns.
                 $exportColumns = [];
                 if ($action === 'logs_export') {
-                    $exportColumns = orbitraLogsParseExportColumns($_GET['columns'] ?? null);
+                    $columns = $_GET['columns'] ?? '';
+                    if (!is_string($columns)) {
+                        throw new InvalidArgumentException('columns must be a string');
+                    }
+                    $exportColumns = orbitraLogsParseExportColumns($columns);
                     foreach ($exportColumns as $key) {
                         if (strpos($key, 'p_') === 0) {
                             $paramCols[] = substr($key, 2);
@@ -12746,6 +12755,7 @@ try {
                 }
                 $logFilters['param_cols'] = array_values(array_unique($paramCols));
             } catch (InvalidArgumentException $e) {
+                http_response_code(400);
                 echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
                 break;
             }

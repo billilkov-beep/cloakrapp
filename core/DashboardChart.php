@@ -220,9 +220,6 @@ if (!function_exists('orbitraDashboardChartMetricKeys')) {
                 continue;
             }
             $m = orbitraComputeDerivedMetrics($byPeriod[$period] ?? []);
-            // CTR stays the same placeholder the card shows until impression
-            // tracking exists (see the `metrics` action).
-            $m['ctr'] = 100;
             foreach ($keys as $key) {
                 $series[$key][] = $m[$key] ?? null;
             }
