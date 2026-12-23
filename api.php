@@ -4944,6 +4944,16 @@ try {
             }
             break;
 
+        case 'facebook_campaign_reporting':
+            if (($_SESSION['role'] ?? '') !== 'admin' || $apiKeyAuth !== null) {
+                http_response_code(403);
+                echo json_encode(['status' => 'error', 'message' => 'Administrator sign-in required.']);
+                break;
+            }
+            require_once __DIR__ . '/core/facebook_campaign_reporting.php';
+            cloakrFacebookCampaignReporting($pdo);
+            break;
+
         case 'campaigns':
             $date_from = $_GET['date_from'] ?? null;
             $date_to = $_GET['date_to'] ?? null;

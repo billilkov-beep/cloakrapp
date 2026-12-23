@@ -29,6 +29,7 @@ import { currencySymbol } from '../utils/currency';
 import { campaignLinkUrl } from '../utils/campaignUrl';
 import { financeVisibility, financeHiddenMetric, canWriteResource } from '../utils/permissions';
 import StatusCount from './common/StatusCount';
+import FacebookCampaignReporting from './FacebookCampaignReporting';
 import { COLOR_COLUMN_KEYS, isStatusCountMetric } from '../utils/conversionTypesStore';
 
 // Pinned column widths in the phone table view (see mobileTable below): the
@@ -1183,6 +1184,8 @@ const Campaigns = ({ campaigns: initialCampaigns, refreshData, setActiveTab, set
             <InfoBanner storageKey="help_campaigns" title={t('help.campaignBannerTitle')}>
                 <p>{t('help.campaignBanner')}</p>
             </InfoBanner>
+
+            {user?.role === 'admin' && <FacebookCampaignReporting campaigns={campaignList || []} from={dateFrom} to={dateTo} />}
 
             {/* Toolbar Header */}
             <div className="page-header flex-wrap gap-4">
