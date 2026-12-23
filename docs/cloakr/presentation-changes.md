@@ -1,10 +1,10 @@
-# Geeks of Cybernet presentation changes
+# Cloakr presentation changes
 
 This change adds the completed branding, login presentation and keyboard navigation work to the current 2.5.8 application. It includes a matching compiled frontend. It does not represent completion of the wider implementation plan or a production deployment.
 
 ## Included work
 
-- Central public presentation configuration with the product name **Geeks of Cybernet**. The light wordmark, reversed wordmark, mark, and Apple touch icon come from the official site. App icons at 192 and 512 pixels use the official mark. The app serves local copies. [Company site](https://geeksofcybernet.com/)
+- Central public presentation configuration with the product name **Cloakr**. The light wordmark, reversed wordmark, mark, and Apple touch icon come from the official site. App icons at 192 and 512 pixels use the official mark. The app serves local copies. [Company site](https://geeksofcybernet.com/)
 - Configured names on login, navigation, loading screens, browser title and PWA metadata. Missing or malformed branding falls back to neutral presentation.
 - Generic operator support with required software notices. No support email or destination is invented. The current upstream support component remains available through the explicit promotion setting, which is disabled by default.
 - Exactly 413 name substitutions across nine language dictionaries. Newer 2.5.8 translations, integration identifiers and existing interpolation tokens are preserved.

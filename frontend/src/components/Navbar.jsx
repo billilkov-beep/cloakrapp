@@ -326,7 +326,7 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
         return () => { alive = false; };
     }, [remeasureNav]);
 
-    const drawerOpen = mobileMenuOpen && navCollapsed;
+    const drawerOpen = mobileMenuOpen;
 
     return (
         <div className="w-full fixed top-0 z-[1500] px-4 pt-4 md:px-6 md:pt-6 transition-all">
@@ -587,22 +587,21 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
                     </div>
                     )}
 
-                    {/* Burger button (whenever the full row does not fit) */}
-                    {navCollapsed && (
+                    {/* Full labelled navigation, available at every screen width. */}
                     <button
                         type="button"
-                        className="p-2 -mr-2 rounded-xl transition flex items-center justify-center"
+                        className="btn btn-secondary shrink-0 flex items-center gap-2 whitespace-nowrap text-xs font-semibold"
                         style={{ color: 'var(--color-text-secondary)' }}
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         ref={mobileToggleRef}
-                        aria-label="Toggle navigation menu"
+                        aria-label={t('nav.allTools', 'All tools')}
                         aria-expanded={drawerOpen}
                         aria-controls="mobile-navigation-panel"
                         onKeyDown={(event) => { if (event.key === 'Escape') { setMobileMenuOpen(false); mobileToggleRef.current?.focus(); } }}
                     >
-                        {drawerOpen ? <X size={22} /> : <Menu size={22} />}
+                        {drawerOpen ? <X size={16} /> : <Menu size={16} />}
+                        <span>{t('nav.allTools', 'All tools')}</span>
                     </button>
-                    )}
                 </div>
             </nav>
 
@@ -628,7 +627,7 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
                     >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                             <span className="font-semibold text-lg" style={{ color: 'var(--color-text-primary)' }}>
-                                <BrandMark />
+                                {t('nav.allTools', 'All tools')}
                             </span>
                             <button type="button" aria-label="Close navigation menu" onClick={() => { setMobileMenuOpen(false); mobileToggleRef.current?.focus(); }} style={{ color: 'var(--color-text-secondary)', padding: '4px' }}>
                                 <X size={20} />
@@ -789,10 +788,6 @@ const Navbar = ({ activeTab, setActiveTab, user, onLogout }) => {
 };
 
 const NavItem = ({ icon, label, active, onClick, compact = false }) => {
-    // Compact row: inactive tabs are icon-only and name themselves in a
-    // hover label (same look as the suite capsule's); the active tab keeps
-    // its label so the bar still says where you are.
-    const iconOnly = compact && !active;
     return (
         <button type="button"
             onClick={(e) => {
@@ -804,29 +799,14 @@ const NavItem = ({ icon, label, active, onClick, compact = false }) => {
             }}
             aria-label={label}
             className={`group relative flex items-center gap-1.5 py-1.5 rounded-2xl cursor-pointer transition-all text-xs font-semibold whitespace-nowrap leading-none
-                ${iconOnly ? 'px-2' : 'px-2.5'}
+                ${compact ? 'flex-col gap-1 px-1.5 text-[11px]' : 'px-2.5'}
                 ${active
                     ? 'bg-[var(--color-primary-light)] text-[var(--color-primary)]'
                     : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]'
                 }`}
         >
             <span className="shrink-0">{icon}</span>
-            {iconOnly ? (
-                <span
-                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2 px-2 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                    style={{
-                        backgroundColor: 'var(--color-bg-card)',
-                        border: '1px solid var(--color-border)',
-                        color: 'var(--color-text-primary)',
-                        boxShadow: 'var(--shadow-main)',
-                        zIndex: 60
-                    }}
-                >
-                    {label}
-                </span>
-            ) : (
-                <span className="whitespace-nowrap">{label}</span>
-            )}
+            <span className="whitespace-nowrap">{label}</span>
         </button>
     );
 };

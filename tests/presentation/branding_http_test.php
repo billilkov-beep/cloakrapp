@@ -29,7 +29,7 @@ try {
         }
     }
     $page = $harness->get('/admin.php');
-    expectBrandHttp($page['code'] === 200 && str_contains($page['body'], '<title>Geeks of Cybernet</title>')
+    expectBrandHttp($page['code'] === 200 && str_contains($page['body'], '<title>Cloakr</title>')
         && !str_contains($page['body'], '__APP_BRAND_'), 'Login HTML renders the requested product name');
     preg_match('/<script id="public-branding" type="application\/json">(.*?)<\/script>/s', $page['body'], $match);
     $publicBrand = json_decode($match[1] ?? '', true, 512, JSON_THROW_ON_ERROR);
@@ -38,8 +38,8 @@ try {
 
     $manifestResponse = $harness->get('/admin.php?orbitra_manifest=1');
     $manifest = json_decode($manifestResponse['body'], true, 512, JSON_THROW_ON_ERROR);
-    expectBrandHttp($manifestResponse['code'] === 200 && $manifest['name'] === 'Geeks of Cybernet'
-        && $manifest['icons'][0]['src'] === $config['icon192_url'], 'Installed app metadata uses Geeks of Cybernet and its app icon');
+    expectBrandHttp($manifestResponse['code'] === 200 && $manifest['name'] === 'Cloakr'
+        && $manifest['icons'][0]['src'] === $config['icon192_url'], 'Installed app metadata uses Cloakr and its app icon');
 
     foreach ($assetKeys as $key) {
         $url = $config[$key];

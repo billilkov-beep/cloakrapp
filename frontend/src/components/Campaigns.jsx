@@ -45,7 +45,7 @@ const CARD_METRIC_OPTIONS = ALL_REPORT_METRICS.map(m => ({ id: m.id, label: m.sh
 
 const API_URL = '/api.php';
 
-const Campaigns = ({ campaigns: initialCampaigns, refreshData, setActiveTab, setEditingCampaignId, user }) => {
+const Campaigns = ({ campaigns: initialCampaigns, refreshData, setActiveTab, setEditingCampaignId, user, readOnly = false }) => {
     const { t } = useLanguage();
     const [actionModal, setActionModal] = useState({ type: null, campaignId: null });
     const [selectedCampaignIds, setSelectedCampaignIds] = useState(() => {
@@ -344,7 +344,7 @@ const Campaigns = ({ campaigns: initialCampaigns, refreshData, setActiveTab, set
     const financeVis = useMemo(() => financeVisibility(user), [user]);
     // Mirrors core/resource_access.php: 'read' users get 403 on every write
     // action, so the write controls stay hidden instead of erroring.
-    const canWriteCampaigns = canWriteResource(user, 'campaigns');
+    const canWriteCampaigns = !readOnly && canWriteResource(user, 'campaigns');
     const visibleColumns = useMemo(
         () => chosenColumns.filter(id => !financeHiddenMetric(id, financeVis)),
         [chosenColumns, financeVis]
@@ -1188,10 +1188,10 @@ const Campaigns = ({ campaigns: initialCampaigns, refreshData, setActiveTab, set
             <div className="page-header flex-wrap gap-4">
                 {/* Left Side Action Buttons */}
                 <div className="flex flex-wrap gap-2.5 items-center">
-                    {canWriteCampaigns && (
+                    {canWriteResource(user, 'campaigns') && (
                         <button onClick={handleCreate} className="btn btn-primary text-xs py-1.5 px-3 rounded-xl flex items-center gap-1.5 font-medium">
                             <Plus className="w-3.5 h-3.5" />
-                            {t('common.create')}
+                            {readOnly ? 'Create campaign' : t('common.create')}
                         </button>
                     )}
                     <button onClick={() => { try { sessionStorage.removeItem('orbitra_reports_range'); } catch { /* storage unavailable */ } setShowGlobalReports(true); }} className="btn btn-secondary text-xs py-1.5 px-3 rounded-xl flex items-center gap-1.5 font-medium" title={reportTargetCampaign ? `${t('campaignReports.report')}: ${reportTargetCampaign.name}` : t('campaignReports.report')}>

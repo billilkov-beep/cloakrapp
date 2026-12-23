@@ -4970,7 +4970,7 @@ function orbitraRenderTestTrace(array $ctx): void
 
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-store');
-    echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Orbitra — routing trace</title></head>'
+    echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cloakr — routing trace</title></head>'
         . '<body style="font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;max-width:880px;margin:24px auto;padding:0 16px">'
         . '<h1 style="font-size:20px;margin:0 0 4px">Routing trace — test click</h1>'
         . '<div style="color:#64748b;margin-bottom:16px">Nothing was logged: no clicks row, no uniqueness, no debounce. Add <b>_geo=XX</b> to reroute as another country.</div>'

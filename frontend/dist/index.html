@@ -79,8 +79,8 @@
       /* The mesh is two soft radial washes rather than an image: no request,
          nothing to wait for, and it tints itself from the theme's accent. */
       background-image:
-        radial-gradient(60% 50% at 15% 12%, var(--ob-boot-glow, rgba(37, 99, 235, .10)), transparent 70%),
-        radial-gradient(50% 45% at 85% 88%, var(--ob-boot-glow, rgba(37, 99, 235, .08)), transparent 70%);
+        radial-gradient(60% 50% at 15% 12%, var(--ob-boot-glow, rgba(8, 120, 110, .10)), transparent 70%),
+        radial-gradient(50% 45% at 85% 88%, var(--ob-boot-glow, rgba(8, 120, 110, .08)), transparent 70%);
       transition: opacity .18s ease;
     }
     /* The React copy sits inside the layout, not over it. */
@@ -105,15 +105,15 @@
       height: 8px;
       margin-left: -4px;
       border-radius: 50%;
-      background: var(--ob-boot-accent, #2563eb);
-      box-shadow: 0 0 12px var(--ob-boot-accent, #2563eb);
+      background: var(--ob-boot-accent, #08786e);
+      box-shadow: 0 0 12px var(--ob-boot-accent, #08786e);
     }
     .ob-boot-mark {
       font-size: 20px;
       font-weight: 700;
       letter-spacing: -.02em;
     }
-    .ob-boot-tld { color: var(--ob-boot-accent, #2563eb); }
+    .ob-boot-tld { color: var(--ob-boot-accent, #08786e); }
     .ob-boot-bar {
       position: relative;
       width: 168px;
@@ -129,7 +129,7 @@
       height: 100%;
       width: 40%;
       border-radius: 2px;
-      background: var(--ob-boot-accent, #2563eb);
+      background: var(--ob-boot-accent, #08786e);
       animation: ob-boot-sweep 1.15s ease-in-out infinite;
     }
     .ob-boot-caption {
@@ -157,11 +157,11 @@
     [data-theme="neon"] .ob-boot,
     [data-theme="terminal"] .ob-boot,
     [data-theme="aurora"] .ob-boot {
-      background-color: #0b0f17;
+      background-color: #0d1b1c;
       color: #e5e7eb;
       --ob-boot-ring: rgba(229, 231, 235, .16);
     }
-    [data-theme="dark"] .ob-boot        { --ob-boot-accent: #3b82f6; --ob-boot-glow: rgba(59, 130, 246, .12); }
+    [data-theme="dark"] .ob-boot        { --ob-boot-accent: #49cfb3; --ob-boot-glow: rgba(73, 207, 179, .12); }
     [data-theme="green"] .ob-boot       { background-color: #f4f7f6; --ob-boot-accent: #114d32; --ob-boot-glow: rgba(17, 77, 50, .10); }
     [data-theme="green-dark"] .ob-boot  { background-color: #0b1310; --ob-boot-accent: #3ccf86; --ob-boot-glow: rgba(60, 207, 134, .12); }
     /* Light twins keep the light shell and only take their accent. */
@@ -213,9 +213,9 @@
     }
   </style>
   <script id="public-branding" type="application/json">__APP_BRAND_JSON__</script>
-  <script type="module" crossorigin src="/frontend/dist/assets/index-C7P-vwMu.js"></script>
+  <script type="module" crossorigin src="/frontend/dist/assets/index-BGlPqjgx.js"></script>
   <link rel="modulepreload" crossorigin href="/frontend/dist/assets/vendor-BoRMiFpE.js">
-  <link rel="stylesheet" crossorigin href="/frontend/dist/assets/index-BSV637_P.css">
+  <link rel="stylesheet" crossorigin href="/frontend/dist/assets/index-CMsqtNzw.css">
 </head>
 
 <body>
@@ -230,7 +230,7 @@
     <div class="ob-boot-caption">LOADING</div>
   </div>
   <div id="root"></div>
-  <script src="/frontend/dist/local/jszip.min.js"></script>
+  <script src="/frontend/dist/local/jszip.min.js"></script>
 </body>
 
 </html>

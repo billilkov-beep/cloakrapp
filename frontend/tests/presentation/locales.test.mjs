@@ -3,7 +3,23 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 const approved=new Set(["costDiag.no_clicks", "costDiag.no_ids", "costDiag.ids_differ", "feedback.appreciationTitle", "domains.cfZoneHint", "domains.cfProxyHint", "domains.sslModeAutoHint", "aggregator.clickIdParamHint", "aggregator.manualStep2Desc", "postback.postbackDefaultKeyWarning", "users.apiKeyHint", "offerEditor.tgPostbackHint", "networkEditor.postbackMacros", "navbar.installAppHint", "automation.userCronInstalled", "orbitraPixel.title", "orbitraPixel.description", "orbitraPixel.what3", "orbitraPixel.whenNeeded", "orbitraPixel.step4Hint", "orbitraPixel.check_pasted", "orbitraPixel.err_blocked", "pixelVault.browserPixelHint", "pixelVault.quickTokenHint", "pixels.capiHint", "pixels.gadsHint", "integrations.landingTipKclient", "integrations.landingTipWidget", "integrations.introText", "migrations.keitaroInfo", "migrations.dryRunNote1", "migrations.keitaroPreserveCampaignIds", "migrations.keitaroPreserveCampaignIdsHint", "migrations.keitaroImportBtn", "update.gitUpdateDesc", "extCosts.description", "cloudflare.description", "tiktokCosts.oneClickDesc", "tiktokCosts.popupBlocked", "googleAdsCosts.oneClickDesc", "googleAdsCosts.popupBlocked", "fbCosts.oneClickDesc", "fbCosts.popupBlocked", "leadforge.optInjectAdapter", "panelPush.intro", "ai.title"]),dicts={},oldDicts={},changes=[];
 function leaves(node,p=[],result={}){if(node.type==='ObjectExpression')for(const property of node.properties){if(property.type!=='ObjectProperty')continue;const key=property.key.name??property.key.value,branch=[...p,key];if(property.value.type==='ObjectExpression')leaves(property.value,branch,result);else if(property.value.type==='StringLiteral')result[branch.join('.')]=property.value.value;}return result;}
 function values(source){const ast=parse(source,{sourceType:'module'});return leaves(ast.program.body.find(x=>x.type==='ExportDefaultDeclaration').declaration);}
-for(const file of fs.readdirSync('./src/locales').filter(f=>f.endsWith('.js'))){dicts[file]=values(fs.readFileSync('./src/locales/'+file,'utf8'));const baseline=JSON.parse(fs.readFileSync(new URL('./fixtures/locales-before.json',import.meta.url),'utf8')).locales[file];assert.equal(digest(JSON.stringify(Object.keys(dicts[file]).sort())),baseline.keySetHash,file+' keys');const unchanged=Object.fromEntries(Object.entries(dicts[file]).filter(([key])=>!(key in baseline.approvedBefore)));assert.equal(digest(JSON.stringify(unchanged)),baseline.unapprovedHash,file+' unchanged translations');oldDicts[file]={...dicts[file],...baseline.approvedBefore};}
+const renamedProductLabels = new Set([
+    'extension.title', 'integrations.kclientPhpDesc', 'wpPlugin.install4',
+    'wpPlugin.pluginDesc', 'tracking.instWordpress', 'dynadot.dnsSafety', 'migrations.binomInfo',
+]);
+for (const file of fs.readdirSync('./src/locales').filter(file => file.endsWith('.js'))) {
+    const dictionary = values(fs.readFileSync('./src/locales/' + file, 'utf8'));
+    dicts[file] = dictionary;
+    assert.ok(dictionary['nav.allTools']?.trim(), file + ' has a labeled tools menu');
+    const { ['nav.allTools']: allTools, ...priorKeys } = dictionary;
+    const baseline = JSON.parse(fs.readFileSync(new URL('./fixtures/locales-before.json', import.meta.url), 'utf8')).locales[file];
+    assert.equal(digest(JSON.stringify(Object.keys(priorKeys).sort())), baseline.keySetHash, file + ' original keys');
+    const unchanged = Object.fromEntries(Object.entries(priorKeys)
+        .filter(([key]) => !(key in baseline.approvedBefore))
+        .map(([key, value]) => [key, renamedProductLabels.has(key) ? value.replaceAll('Cloakr', 'Orbitra') : value]));
+    assert.equal(digest(JSON.stringify(unchanged)), baseline.unapprovedHash, file + ' original translations and product label text');
+    oldDicts[file] = { ...dictionary, ...baseline.approvedBefore };
+}
 const provider=fs.readFileSync('./src/contexts/LanguageProvider.jsx','utf8');const providerAst=parse(provider,{sourceType:'module',plugins:['jsx']});let tNode;
 function find(node){if(!node||typeof node!=='object')return;if(node.type==='VariableDeclarator'&&node.id.name==='t')tNode=node.init;for(const [k,v] of Object.entries(node)){if(k==='loc')continue;if(Array.isArray(v))v.forEach(find);else if(v&&typeof v==='object')find(v);}}find(providerAst);
 const actualT=new Function('translations','language','interpolateMessage','getBrand',`return (${provider.slice(tNode.start,tNode.end)})`);

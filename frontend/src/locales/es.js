@@ -470,6 +470,7 @@ export default {
         "more": "Más"
     },
     "nav": {
+        "allTools": "Todas las herramientas",
         "mediaGallery": "Galería",
         "navigation": "Navegación",
         "adminUsers": "Cuentas, roles y claves API",
@@ -3176,7 +3177,7 @@ export default {
         "selectAll": "Seleccionar todas las filas"
     },
     "extension": {
-        "title": "Superposición de Orbitra para Ads Manager",
+        "title": "Superposición de Cloakr para Ads Manager",
         "last3Days": "Últimos 3 días",
         "last4Days": "Últimos 4 días",
         "today": "Hoy",
@@ -3680,7 +3681,7 @@ export default {
         "kclientPhpIntro": "Conecta el rastreador a sitios web de varias páginas.",
         "kclientJsIntro": "Para creadores de sitios web como Shopify o Tilda.",
         "jsBannerIntro": "Muestra pancartas en su sitio y permite realizar pruebas divididas.",
-        "kclientPhpDesc": "Para un sitio o landing en su propio hosting PHP. Unas líneas al inicio de index.php: el tracker cuenta la visita y aplica las reglas de la campaña: muestra la página, redirige o muestra la white page a los bots. Las landings subidas a Orbitra no lo necesitan.",
+        "kclientPhpDesc": "Para un sitio o landing en su propio hosting PHP. Unas líneas al inicio de index.php: el tracker cuenta la visita y aplica las reglas de la campaña: muestra la página, redirige o muestra la white page a los bots. Las landings subidas a Cloakr no lo necesitan.",
         "kclientJsDesc": "Para un sitio o landing donde solo se puede añadir HTML: Tilda, Shopify, Webflow, WordPress o HTML simple en su hosting. Cuenta la visita y aplica las reglas de la campaña directamente en el navegador.",
         "jsBannerTitle": "Publicidad JS (Banner)",
         "jsBannerDesc": "Un espacio para banners en su sitio o landing. El tracker elige qué banner mostrar, reparte el tráfico entre banners y cuenta impresiones y clics.",
@@ -3739,8 +3740,8 @@ export default {
         "install1": "Descargue el archivo ZIP del complemento",
         "install2": "Vaya a Administrador de WordPress → Complementos → Agregar nuevo → Cargar complemento",
         "install3": "Activar el complemento",
-        "install4": "Configurar en Ajustes → Orbitra Tracker",
-        "pluginDesc": "Integre Orbitra Tracker: redirecciones geográficas, píxeles de seguimiento, pancartas y cuentas regresivas."
+        "install4": "Configurar en Ajustes → Cloakr Tracker",
+        "pluginDesc": "Integre Cloakr Tracker: redirecciones geográficas, píxeles de seguimiento, pancartas y cuentas regresivas."
     },
     "migrations": {
         "title": "Migraciones de bases de datos",
@@ -4185,7 +4186,7 @@ export default {
         "instPixel": "Píxel de clic: en el HTML del email o banner. Píxel de conversión: en la página de agradecimiento tras el formulario.",
         "instWidgets": "Pegue el código en el HTML del landing justo antes del </body> de cierre.",
         "instBackButton": "Pegue el código en el HTML de su landing justo antes de la etiqueta de cierre </body>. La trampa funciona en cuanto el visitante ha hecho clic o tocado la página al menos una vez: así protegen los navegadores el botón Atrás. Para probar: abra la landing, haga clic en cualquier parte de la página y pulse Atrás.",
-        "instWordpress": "Instale el plugin de Orbitra y pegue los shortcodes en entradas, páginas o la página de confirmación de CF7."
+        "instWordpress": "Instale el plugin de Cloakr y pegue los shortcodes en entradas, páginas o la página de confirmación de CF7."
     },
     "costSync": {
         "title": "Sincronización de costos",

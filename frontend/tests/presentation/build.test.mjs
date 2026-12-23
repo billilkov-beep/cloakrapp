@@ -33,9 +33,9 @@ test('the built shell uses its own coherent entry and local dependencies', () =>
   assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/.test(shell), false);
 });
 
-test('Geeks of Cybernet logos and app icons agree with the public configuration', () => {
+test('Cloakr logos and app icons agree with the public configuration', () => {
   const brand = JSON.parse(fs.readFileSync('../branding.json', 'utf8'));
-  assert.equal(brand.name, 'Geeks of Cybernet');
+  assert.equal(brand.name, 'Cloakr');
   assert.equal(brand.show_vendor_promotions, false);
   assert.equal(brand.environment_label, 'Production');
   assert.equal(brand.support_email, '');
@@ -51,7 +51,7 @@ test('Geeks of Cybernet logos and app icons agree with the public configuration'
   for (const field of ['logo_url', 'logo_dark_url', 'favicon_url']) {
     const relative = brand[field].replace(/^\/frontend\/dist\//, '');
     const asset = fs.readFileSync(builtFile(relative));
-    assert.match(asset.toString('utf8'), /<title[^>]*>Geeks of Cybernet/);
+    assert.match(asset.toString('utf8'), /<title[^>]*>Cloakr/);
     assert.doesNotMatch(asset.toString('utf8'), /<script\b|<foreignObject\b|(?:xlink:)?href="https?:/i);
     assert.deepEqual(asset, fs.readFileSync(path.join('public', relative)));
   }

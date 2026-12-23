@@ -37,6 +37,7 @@ import { formatDateTime, hourCycleOptions, useTimeFormat } from './utils/timeFor
 const Domains = lazy(() => import('./components/Domains'));
 const BackorderDomains = lazy(() => import('./components/BackorderDomains'));
 const Campaigns = lazy(() => import('./components/Campaigns'));
+const CreateRedirectCampaign = lazy(() => import('./components/CreateRedirectCampaign'));
 const TrafficSimulation = lazy(() => import('./components/TrafficSimulation'));
 const Landings = lazy(() => import('./components/Landings'));
 const Offers = lazy(() => import('./components/Offers'));
@@ -1204,19 +1205,16 @@ function App() {
               />
             )}
 
-            {activeTab === 'campaigns' && (isPrivateTest ? (
-              <p className="card p-4 text-[var(--color-text-secondary)]" role="status">
-                {t('campaigns.privateTestUnavailable', 'Campaign management is unavailable in this private test.')}
-              </p>
-            ) : (
+            {activeTab === 'campaigns' && (
               <Campaigns
                 campaigns={campaigns}
                 refreshData={fetchData}
                 setActiveTab={setActiveTab}
                 setEditingCampaignId={setEditingCampaignId}
                 user={user}
+                readOnly={isPrivateTest}
               />
-            ))}
+            )}
 
             {activeTab === 'landings' && (
               <Landings
@@ -1297,7 +1295,14 @@ function App() {
               />
             )}
 
-            {activeTab === 'campaign_editor' && (
+            {activeTab === 'campaign_editor' && isPrivateTest && !editingCampaignId && canWriteResource(user, 'campaigns') && (
+              <CreateRedirectCampaign onClose={saved => {
+                setActiveTab('campaigns');
+                if (saved) fetchData();
+              }} />
+            )}
+
+            {activeTab === 'campaign_editor' && (!isPrivateTest || editingCampaignId) && (
               <CampaignEditor
                 campaignId={editingCampaignId}
                 onClose={(saved) => {

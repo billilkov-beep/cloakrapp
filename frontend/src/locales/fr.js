@@ -470,6 +470,7 @@ export default {
         "more": "Plus"
     },
     "nav": {
+        "allTools": "Tous les outils",
         "mediaGallery": "Galerie",
         "navigation": "Navigation",
         "adminUsers": "Comptes, rôles et clés API",
@@ -3176,7 +3177,7 @@ export default {
         "selectAll": "Sélectionner toutes les lignes"
     },
     "extension": {
-        "title": "Superposition Orbitra pour Ads Manager",
+        "title": "Superposition Cloakr pour Ads Manager",
         "last3Days": "3 derniers jours",
         "last4Days": "4 derniers jours",
         "today": "Aujourd’hui",
@@ -3680,7 +3681,7 @@ export default {
         "kclientPhpIntro": "Connecte le tracker à des sites Web multipages.",
         "kclientJsIntro": "Pour les créateurs de sites Web comme Shopify ou Tilda.",
         "jsBannerIntro": "Affiche des bannières sur votre site et permet des tests fractionnés.",
-        "kclientPhpDesc": "Pour un site ou une landing sur votre propre hébergement PHP. Quelques lignes en tête d'index.php : le tracker compte la visite et applique les règles de la campagne — affiche la page, redirige ou montre la white page aux bots. Inutile pour les landings téléversées dans Orbitra.",
+        "kclientPhpDesc": "Pour un site ou une landing sur votre propre hébergement PHP. Quelques lignes en tête d'index.php : le tracker compte la visite et applique les règles de la campagne — affiche la page, redirige ou montre la white page aux bots. Inutile pour les landings téléversées dans Cloakr.",
         "kclientJsDesc": "Pour un site ou une landing où l'on ne peut ajouter que du HTML — Tilda, Shopify, Webflow, WordPress ou du HTML simple sur votre hébergement. Compte la visite et applique les règles de la campagne directement dans le navigateur.",
         "jsBannerTitle": "Publicité JS (bannière)",
         "jsBannerDesc": "Un emplacement de bannière sur votre site ou landing. Le tracker choisit la bannière à afficher, répartit le trafic entre les bannières et compte affichages et clics.",
@@ -3739,8 +3740,8 @@ export default {
         "install1": "Téléchargez le fichier ZIP du plugin",
         "install2": "Allez dans l'administrateur WordPress → Plugins → Ajouter Nouveau → Télécharger le plugin",
         "install3": "Activer le plugin",
-        "install4": "Configurer dans Paramètres → Orbitra Tracker",
-        "pluginDesc": "Intégrer Orbitra Tracker - redirections géographiques, pixels de suivi, bannières, comptes à rebours."
+        "install4": "Configurer dans Paramètres → Cloakr Tracker",
+        "pluginDesc": "Intégrer Cloakr Tracker - redirections géographiques, pixels de suivi, bannières, comptes à rebours."
     },
     "migrations": {
         "title": "Migrations de bases de données",
@@ -4185,7 +4186,7 @@ export default {
         "instPixel": "Pixel de clic : dans le HTML de l'e-mail ou de la bannière. Pixel de conversion : sur la page de remerciement après le formulaire.",
         "instWidgets": "Collez le code dans le HTML du landing juste avant la balise </body> fermante.",
         "instBackButton": "Collez le code dans le HTML de votre landing juste avant la balise fermante </body>. Le piège se déclenche dès que le visiteur a cliqué ou touché la page au moins une fois : c'est ainsi que les navigateurs protègent le bouton Retour. Pour tester : ouvrez la landing, cliquez n'importe où sur la page, puis appuyez sur Retour.",
-        "instWordpress": "Installez le plugin Orbitra et collez les shortcodes dans vos articles, pages ou la page de confirmation CF7."
+        "instWordpress": "Installez le plugin Cloakr et collez les shortcodes dans vos articles, pages ou la page de confirmation CF7."
     },
     "costSync": {
         "title": "Synchro des coûts",

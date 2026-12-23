@@ -51,7 +51,7 @@ function cacheKey(payload, endpoint) {
 async function requestStats(message, force = false) {
   const settings = await chrome.storage.sync.get(DEFAULT_SETTINGS);
   if (!settings.trackerUrl || !settings.apiKey) {
-    throw new Error('Open the Orbitra extension popup and save the Tracker URL and API key.');
+    throw new Error('Open the Cloakr extension popup and save the Tracker URL and API key.');
   }
 
   let endpoint;
@@ -87,10 +87,10 @@ async function requestStats(message, force = false) {
   try {
     body = await response.json();
   } catch (_error) {
-    throw new Error(`Orbitra returned HTTP ${response.status} instead of JSON.`);
+    throw new Error(`Cloakr returned HTTP ${response.status} instead of JSON.`);
   }
   if (!response.ok || body.status !== 'success') {
-    throw new Error(body.message || `Orbitra request failed with HTTP ${response.status}.`);
+    throw new Error(body.message || `Cloakr request failed with HTTP ${response.status}.`);
   }
 
   responseCache.set(key, { data: body.data || {}, createdAt: Date.now() });
@@ -108,7 +108,7 @@ async function requestStats(message, force = false) {
 async function requestDeepStats(entities) {
   const settings = await chrome.storage.sync.get(DEFAULT_SETTINGS);
   if (!settings.trackerUrl || !settings.apiKey) {
-    throw new Error('Open the Orbitra extension popup and save the Tracker URL and API key.');
+    throw new Error('Open the Cloakr extension popup and save the Tracker URL and API key.');
   }
   const valid = (Array.isArray(entities) ? entities : [])
     .filter(e => e && ['ad', 'adset', 'campaign'].includes(e.type) && /^\d{1,32}$/.test(String(e.id)))
@@ -142,10 +142,10 @@ async function requestDeepStats(entities) {
   try {
     body = await response.json();
   } catch (_error) {
-    throw new Error(`Orbitra returned HTTP ${response.status} instead of JSON.`);
+    throw new Error(`Cloakr returned HTTP ${response.status} instead of JSON.`);
   }
   if (!response.ok || body.status !== 'success') {
-    throw new Error(body.message || `Orbitra request failed with HTTP ${response.status}.`);
+    throw new Error(body.message || `Cloakr request failed with HTTP ${response.status}.`);
   }
   const data = body.data || {};
   responseCache.set(key, { data, createdAt: Date.now() });

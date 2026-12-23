@@ -78,8 +78,8 @@ if (isset($_GET['orbitra_manifest'])) {
         'scope' => '/',
         'display' => 'standalone',
         'orientation' => 'any',
-        'background_color' => '#f4f5f7',
-        'theme_color' => '#f05a3e',
+        'background_color' => '#f2f7f5',
+        'theme_color' => '#08786e',
         'icons' => [
             ['src' => $publicBrand['icon192_url'], 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
             ['src' => $publicBrand['icon512_url'], 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],
@@ -124,7 +124,7 @@ if (is_file($manifestFile)) {
 $panelPath = orbitraPanelPath();
 $pwaHead = ''
     . '<link rel="manifest" href="' . htmlspecialchars($panelPath . '?orbitra_manifest=1', ENT_QUOTES) . '">'
-    . '<meta name="theme-color" content="#f05a3e">'
+    . '<meta name="theme-color" content="#08786e">'
     . '<link rel="apple-touch-icon" href="/frontend/dist/icons/apple-touch-icon.png">';
 // The private gateway sets this response header before loading the panel.
 if (in_array('X-Cloakr-Environment: private-test', headers_list(), true)) {

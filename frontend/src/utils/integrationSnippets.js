@@ -31,7 +31,7 @@ export const EXIT_BUTTON_COLORS = [
 /** Our own reference for the PHP client — the panel links it the way Keitaro
  *  links theirs at the bottom of the KClient block. */
 export const KCLIENT_PHP_DOCS_URL =
-    'https://github.com/fenjo26/Orbitra.link/blob/main/docs/tracking-client-php.md';
+    'https://github.com/billilkov-beep/cloakrapp/blob/main/docs/tracking-client-php.md';
 
 /** method id => locale key with the "where do I paste this" instruction. */
 export const METHOD_INSTALL_HINTS = {

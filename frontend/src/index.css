@@ -193,24 +193,24 @@
 /* CSS Variables for Theming */
 :root {
   /* Base */
-  --color-bg-main: #f4f5f7;
+  --color-bg-main: #F2F7F5;
   --color-bg-card: #ffffff;
-  --color-bg-sidebar: #f4f5f7;
-  --color-bg-hover: #f0f1f3;
-  --color-bg-soft: #f0f1f3;
+  --color-bg-sidebar: #F2F7F5;
+  --color-bg-hover: #E6F0EB;
+  --color-bg-soft: #EAF3EF;
   --color-bg-dropdown: #ffffff;
 
   /* Text */
-  --color-text-primary: #111111;
-  --color-text-secondary: #8f9196;
-  --color-text-muted: #b6b8bc;
+  --color-text-primary: #102F31;
+  --color-text-secondary: #465F60;
+  --color-text-muted: #536B6C;
   --color-text-inverse: #ffffff;
 
   /* Accent */
-  --color-primary: #f05a3e;
-  --color-primary-hover: #e14f34;
-  --color-primary-light: #ffe7e1;
-  --color-primary-shadow: rgba(240, 90, 62, 0.25);
+  --color-primary: #08786E;
+  --color-primary-hover: #05665E;
+  --color-primary-light: #D9F1E9;
+  --color-primary-shadow: rgba(8, 120, 110, 0.22);
   --color-accent-turquoise: #0ea5e9;
   --color-accent-purple: #8b5cf6;
   --color-real-rev: #4338CA;
@@ -218,8 +218,8 @@
   --color-ctr: #EC4899;
 
   /* Borders */
-  --color-border: #ececec;
-  --color-border-dark: #ececec;
+  --color-border: #DCE8E2;
+  --color-border-dark: #D4E2DB;
 
   /* Shadows */
   --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.04);
@@ -238,8 +238,8 @@
   --color-info-bg: #dbeafe;
 
   /* Header Colors */
-  --color-bg-header: #f4f5f7;
-  --color-text-header: #111111;
+  --color-bg-header: #F2F7F5;
+  --color-text-header: #102F31;
 
   /* Sidebar */
   --sidebar-width: 240px;
@@ -255,26 +255,25 @@
 
 /* Dark Mode Overrides */
 [data-theme="dark"] {
-  --color-bg-main: #121417;
-  --color-bg-card: #1A1D21;
-  --color-bg-sidebar: #1A1D21;
-  --color-bg-hover: #22262B;
-  --color-bg-soft: #22262B;
-  --color-bg-dropdown: #22262B;
+  --color-bg-main: #0D1B1C;
+  --color-bg-card: #142627;
+  --color-bg-sidebar: #142627;
+  --color-bg-hover: #223A39;
+  --color-bg-soft: #1B302F;
+  --color-bg-dropdown: #203636;
 
-  --color-text-primary: #F5F5F5;
-  --color-text-secondary: #A1A5AB;
-  --color-text-muted: #6C7178;
-  /* On the primary accent this theme inherits coral from :root, so text on
-     primary stays white — the value existed but had no consumers until
-     .btn-primary started using it. */
-  --color-text-inverse: #ffffff;
+  --color-text-primary: #EDF8F4;
+  --color-text-secondary: #B1C9C5;
+  --color-text-muted: #93AFAB;
+  --color-text-inverse: #092421;
 
-  --color-primary-shadow: rgba(240, 90, 62, 0.15);
-  --color-primary-light: rgba(240, 90, 62, 0.15);
+  --color-primary: #49CFB3;
+  --color-primary-hover: #73DEC5;
+  --color-primary-shadow: rgba(67, 208, 181, 0.18);
+  --color-primary-light: rgba(67, 208, 181, 0.14);
 
-  --color-border: #2A2E34;
-  --color-border-dark: #2A2E34;
+  --color-border: #2B4441;
+  --color-border-dark: #2B4441;
 
   --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.6);
   --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -293,7 +292,7 @@
   --color-info-bg: rgba(59, 130, 246, 0.12);
   --color-info-border: rgba(59, 130, 246, 0.35);
 
-  --color-bg-header: #181b1f;
+  --color-bg-header: #142627;
   --color-text-header: #F5F5F5;
 }
 

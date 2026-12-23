@@ -470,6 +470,7 @@ export default {
         "more": "更多"
     },
     "nav": {
+        "allTools": "全部工具",
         "mediaGallery": "图库",
         "navigation": "导航",
         "adminUsers": "账户、角色与 API 密钥",
@@ -3176,7 +3177,7 @@ export default {
         "selectAll": "全选所有行"
     },
     "extension": {
-        "title": "Orbitra 广告管理工具悬浮层",
+        "title": "Cloakr 广告管理工具悬浮层",
         "last3Days": "最近 3 天",
         "last4Days": "最近 4 天",
         "today": "今天",
@@ -3680,7 +3681,7 @@ export default {
         "kclientPhpIntro": "将跟踪器连接到多页面网站。",
         "kclientJsIntro": "适用于 Shopify 或 Tilda 等网站建设者。",
         "jsBannerIntro": "在您的网站上显示横幅并允许进行对比测试。",
-        "kclientPhpDesc": "适用于您自己 PHP 主机上的网站或落地页。在 index.php 开头加几行代码：跟踪器会记录访问并执行广告系列规则——显示页面、跳转，或向机器人显示白页。已上传到 Orbitra 的落地页不需要它。",
+        "kclientPhpDesc": "适用于您自己 PHP 主机上的网站或落地页。在 index.php 开头加几行代码：跟踪器会记录访问并执行广告系列规则——显示页面、跳转，或向机器人显示白页。已上传到 Cloakr 的落地页不需要它。",
         "kclientJsDesc": "适用于只能插入 HTML 的网站或落地页——Tilda、Shopify、Webflow、WordPress 或您主机上的普通 HTML。直接在浏览器中记录访问并执行广告系列规则。",
         "jsBannerTitle": "JS广告（横幅）",
         "jsBannerDesc": "在您的网站或落地页上放置横幅位。跟踪器自动选择显示哪个横幅，在横幅之间分配流量，并统计展示和点击。",
@@ -3739,8 +3740,8 @@ export default {
         "install1": "下载插件 ZIP 文件",
         "install2": "转到 WordPress 管理→插件→添加新→上传插件",
         "install3": "激活插件",
-        "install4": "在“设置”→“Orbitra 追踪器”中配置",
-        "pluginDesc": "集成 Orbitra Tracker - 地理重定向、跟踪像素、横幅、倒计时。"
+        "install4": "在“设置”→“Cloakr 追踪器”中配置",
+        "pluginDesc": "集成 Cloakr Tracker - 地理重定向、跟踪像素、横幅、倒计时。"
     },
     "migrations": {
         "title": "数据库迁移",
@@ -4185,7 +4186,7 @@ export default {
         "instPixel": "点击像素：放入邮件或横幅的 HTML 正文。转化像素：放在表单后的感谢页。",
         "instWidgets": "将代码粘贴到落地页 HTML 中 </body> 结束标签之前。",
         "instBackButton": "将代码粘贴到落地页 HTML 的 </body> 结束标签之前。访客至少点击或轻触过页面一次后，拦截才会生效——这是浏览器保护“返回”按钮的规则。测试方法：打开落地页，在页面任意位置点击一下，然后点“返回”。",
-        "instWordpress": "安装 Orbitra 插件，然后将短代码粘贴到文章、页面或 CF7 确认页。"
+        "instWordpress": "安装 Cloakr 插件，然后将短代码粘贴到文章、页面或 CF7 确认页。"
     },
     "costSync": {
         "title": "花费同步",

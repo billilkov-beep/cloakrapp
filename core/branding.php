@@ -2,12 +2,12 @@
 /** Public presentation settings only; never return credentials or routing rules. */
 function orbitraGetPublicBrand(?string $path = null): array {
     $legacy = [
-        'name'=>'Orbitra.link', 'tagline'=>'Traffic Management System',
+        'name'=>'Cloakr', 'tagline'=>'Traffic Management System',
         'logo_url'=>'', 'logo_dark_url'=>'', 'favicon_url'=>'/frontend/dist/favicon.svg',
         'icon192_url'=>'/frontend/dist/icons/icon-192.png',
         'icon512_url'=>'/frontend/dist/icons/icon-512.png',
         'apple_touch_icon_url'=>'/frontend/dist/icons/apple-touch-icon.png',
-        'support_email'=>'info@orbitra.link', 'support_url'=>'https://t.me/fenjo26',
+        'support_email'=>'', 'support_url'=>'',
         'show_vendor_promotions'=>true, 'environment_label'=>''
     ];
     $neutral = array_replace($legacy, [

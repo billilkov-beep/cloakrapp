@@ -4155,7 +4155,7 @@ const IntegrationsPage = () => {
             iconColor: '#f59e0b',
             title: t('extCosts.title', 'Dolphin / FBTool API'),
             subtitle: t('intgCards.dolphin_fbtool_sub'),
-            description: t('extCosts.description', 'Приём расходов из Dolphin и Fbtool.pro через Orbitra Automation API endpoint'),
+            description: t('extCosts.description', 'Приём расходов из Dolphin и Fbtool.pro через Cloakr Automation API endpoint'),
             isConnected: true,
             statText: t('intgCards.dolphin_fbtool_stat'),
             ctaText: t('integrations.viewApiKeys', 'View API Keys'),
@@ -4699,7 +4699,7 @@ const IntegrationsPage = () => {
                                         <Monitor size={23} />
                                     </div>
                                     <h3 style={{ fontSize: '21px', fontWeight: 700, margin: 0 }}>
-                                        Orbitra {t('integrations.chromeExtension')} (Ads Manager Overlay)
+                                        Cloakr {t('integrations.chromeExtension')} (Ads Manager Overlay)
                                     </h3>
                                 </div>
                                 <p style={{ margin: 0, color: '#ede9fe', fontSize: '14px', lineHeight: 1.6 }}>
@@ -4813,7 +4813,7 @@ const IntegrationsPage = () => {
                                 Summer Scale Campaign <span style={{ color: '#94a3b8', fontWeight: 500 }}>1203849102948</span>
                             </div>
                             <div style={{ display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px', padding: '6px 8px', marginLeft: '24px', borderRadius: '8px', background: 'linear-gradient(135deg,#151322,#211a38)', border: '1px solid rgba(139,92,246,.45)', boxShadow: '0 4px 14px rgba(15,23,42,.18)' }}>
-                                <span style={{ color: '#c4b5fd', fontSize: '10px', fontWeight: 700 }}>Orbitra</span>
+                                <span style={{ color: '#c4b5fd', fontSize: '10px', fontWeight: 700 }}>Cloakr</span>
                                 {preview.map(([label, value], index) => (
                                     <React.Fragment key={label}>
                                         {index > 0 && <span style={{ color: '#64748b', fontSize: '10px' }}>|</span>}
@@ -5168,7 +5168,7 @@ class Orbitra_Tracker {
     }
     
     public function admin_menu() {
-        add_options_page('Orbitra Tracker', 'Orbitra Tracker', 'manage_options', 'orbitra-tracker', array(\\$this, 'admin_page'));
+        add_options_page('Cloakr Tracker', 'Cloakr Tracker', 'manage_options', 'orbitra-tracker', array(\\$this, 'admin_page'));
     }
     
     public function admin_init() {
@@ -5180,7 +5180,7 @@ class Orbitra_Tracker {
         ?>
         <div class="wrap">
             <h1 style="display:flex;align-items:center;gap:8px;">
-                <span style="background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">Orbitra</span> Tracker
+                <span style="background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">Cloakr</span> Tracker
             </h1>
             
             <div style="background:#fff;border:1px solid #ccd0d4;border-radius:8px;padding:20px;margin:20px 0;max-width:700px;">
@@ -5255,7 +5255,7 @@ class Orbitra_Tracker {
 Orbitra_Tracker::get_instance();
 `;
 
-        const readmeTxt = `=== Orbitra Tracker Integration ===
+        const readmeTxt = `=== Cloakr Tracker Integration ===
 Contributors: orbitra
 Tags: tracker, affiliate, geo, redirect, banner, button
 Requires at least: 5.0
@@ -5263,11 +5263,11 @@ Tested up to: 6.5
 Stable tag: 1.1.0
 License: GPLv2 or later
 
-Integrate Orbitra Tracker with WordPress - geo redirects, tracking pixels, banners, buttons, countdowns.
+Integrate Cloakr Tracker with WordPress - geo redirects, tracking pixels, banners, buttons, countdowns.
 
 == Description ==
 
-This plugin integrates your WordPress site with Orbitra Tracker installed at: ${trackerUrl}
+This plugin integrates your WordPress site with Cloakr Tracker installed at: ${trackerUrl}
 
 Features:
 * Geo-based redirects - show different offers per country
@@ -5304,7 +5304,7 @@ Countdown timer with CTA button.
 
 1. Upload plugin folder to /wp-content/plugins/
 2. Activate the plugin
-3. Go to Settings > Orbitra Tracker
+3. Go to Settings > Cloakr Tracker
 4. Test connection and configure tracking
 `;
 

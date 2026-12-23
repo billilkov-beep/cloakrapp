@@ -470,6 +470,7 @@ export default {
         "more": "Thêm"
     },
     "nav": {
+        "allTools": "Tất cả công cụ",
         "mediaGallery": "Thư viện nội dung",
         "navigation": "Điều hướng",
         "adminUsers": "Tài khoản, vai trò và API key",
@@ -3176,7 +3177,7 @@ export default {
         "selectAll": "Chọn tất cả các dòng"
     },
     "extension": {
-        "title": "Orbitra Ads Manager Overlay",
+        "title": "Cloakr Ads Manager Overlay",
         "last3Days": "3 ngày qua",
         "last4Days": "4 ngày qua",
         "today": "Hôm nay",
@@ -3680,7 +3681,7 @@ export default {
         "kclientPhpIntro": "Kết nối tracker với trang web nhiều trang.",
         "kclientJsIntro": "Dành cho trình tạo trang web như Shopify hoặc Tilda.",
         "jsBannerIntro": "Hiển thị banner trên trang web và hỗ trợ split test.",
-        "kclientPhpDesc": "Dành cho trang web hoặc landing trên hosting PHP riêng. Thêm vài dòng ở đầu index.php: tracker đếm lượt truy cập và áp dụng quy tắc chiến dịch — hiển thị trang, chuyển hướng hoặc hiển thị trang trắng cho bot. Landing tải lên Orbitra không cần mã này.",
+        "kclientPhpDesc": "Dành cho trang web hoặc landing trên hosting PHP riêng. Thêm vài dòng ở đầu index.php: tracker đếm lượt truy cập và áp dụng quy tắc chiến dịch — hiển thị trang, chuyển hướng hoặc hiển thị trang trắng cho bot. Landing tải lên Cloakr không cần mã này.",
         "kclientJsDesc": "Dành cho trang web hoặc landing chỉ cho phép thêm HTML — Tilda, Shopify, Webflow, WordPress hoặc HTML thuần trên hosting riêng. Đếm lượt truy cập và áp dụng quy tắc chiến dịch ngay trong trình duyệt.",
         "jsBannerTitle": "Quảng cáo JS (Banner)",
         "jsBannerDesc": "Vị trí đặt banner trên trang web hoặc landing. Tracker chọn banner hiển thị, chia traffic giữa các banner, đồng thời đếm lượt xem và click.",
@@ -3739,8 +3740,8 @@ export default {
         "install1": "Tải file ZIP của plugin",
         "install2": "Vào WordPress Admin → Plugins → Add New → Upload Plugin",
         "install3": "Kích hoạt plugin",
-        "install4": "Cấu hình tại Settings → Orbitra Tracker",
-        "pluginDesc": "Tích hợp Orbitra Tracker - chuyển hướng theo địa lý, pixel theo dõi, banner, đếm ngược."
+        "install4": "Cấu hình tại Settings → Cloakr Tracker",
+        "pluginDesc": "Tích hợp Cloakr Tracker - chuyển hướng theo địa lý, pixel theo dõi, banner, đếm ngược."
     },
     "migrations": {
         "title": "Migration cơ sở dữ liệu",
@@ -3796,7 +3797,7 @@ export default {
         "keitaroPreviewBtn": "Xem trước",
         "keitaroImportBtn": "Nhập vào {brandName}",
         "binomTitle": "Nhập từ Binom (API)",
-        "binomInfo": "Orbitra lấy siêu dữ liệu (mạng, offer, landing, tên miền, chiến dịch kèm cấu trúc) trực tiếp từ tracker của bạn qua Binom v2 Public API — không cần file dump. Khóa và địa chỉ không bao giờ được lưu; bạn nhập lại mỗi lần nhập dữ liệu.",
+        "binomInfo": "Cloakr lấy siêu dữ liệu (mạng, offer, landing, tên miền, chiến dịch kèm cấu trúc) trực tiếp từ tracker của bạn qua Binom v2 Public API — không cần file dump. Khóa và địa chỉ không bao giờ được lưu; bạn nhập lại mỗi lần nhập dữ liệu.",
         "binomKeyHow": "API key: trong bảng điều khiển Binom → Settings → User (mỗi người dùng có khóa riêng). Chỉ cần quyền đọc; nhập lại sẽ cập nhật dữ liệu thay vì tạo bản trùng.",
         "binomUrlLabel": "URL tracker Binom",
         "binomUrlPlaceholder": "https://track.example.com",
@@ -4185,7 +4186,7 @@ export default {
         "instPixel": "Pixel click: đặt vào phần thân HTML của email hoặc banner. Pixel chuyển đổi: đặt trên trang Cảm ơn, sau biểu mẫu.",
         "instWidgets": "Dán mã vào HTML của landing ngay trước thẻ đóng </body>.",
         "instBackButton": "Dán mã vào HTML của landing ngay trước thẻ đóng </body>. Bẫy chỉ kích hoạt sau khi khách đã click hoặc chạm vào trang ít nhất một lần — đây là cơ chế trình duyệt dùng để bảo vệ nút Quay lại. Cách kiểm tra: mở landing, click vào bất kỳ đâu trên trang, rồi nhấn Quay lại.",
-        "instWordpress": "Cài plugin Orbitra, sau đó dán shortcode vào bài viết, trang hoặc trang xác nhận CF7."
+        "instWordpress": "Cài plugin Cloakr, sau đó dán shortcode vào bài viết, trang hoặc trang xác nhận CF7."
     },
     "costSync": {
         "title": "Đồng bộ chi phí",

@@ -470,6 +470,7 @@ export default {
         "more": "더보기"
     },
     "nav": {
+        "allTools": "모든 도구",
         "mediaGallery": "콘텐츠 갤러리",
         "navigation": "내비게이션",
         "adminUsers": "계정, 역할 및 API 키",
@@ -3176,7 +3177,7 @@ export default {
         "selectAll": "모든 행 선택"
     },
     "extension": {
-        "title": "Orbitra Ads Manager 오버레이",
+        "title": "Cloakr Ads Manager 오버레이",
         "last3Days": "최근 3일",
         "last4Days": "최근 4일",
         "today": "오늘",
@@ -3739,8 +3740,8 @@ export default {
         "install1": "플러그인 ZIP 파일 다운로드",
         "install2": "WordPress 관리자 → 플러그인 → 새로 추가 → 플러그인 업로드로 이동",
         "install3": "플러그인 활성화",
-        "install4": "설정 → Orbitra Tracker에서 구성",
-        "pluginDesc": "Orbitra Tracker를 연동하세요. Geo 리다이렉트, 추적 픽셀, 배너, 카운트다운을 지원해요."
+        "install4": "설정 → Cloakr Tracker에서 구성",
+        "pluginDesc": "Cloakr Tracker를 연동하세요. Geo 리다이렉트, 추적 픽셀, 배너, 카운트다운을 지원해요."
     },
     "migrations": {
         "title": "데이터베이스 마이그레이션",
@@ -4185,7 +4186,7 @@ export default {
         "instPixel": "클릭 픽셀: 이메일이나 배너의 HTML 본문에 넣으세요. 전환 픽셀: 폼 제출 후 감사 페이지에 넣으세요.",
         "instWidgets": "랜딩 페이지 HTML의 닫는 </body> 태그 바로 앞에 코드를 붙여넣으세요.",
         "instBackButton": "랜딩 페이지 HTML의 닫는 </body> 태그 바로 앞에 코드를 붙여넣으세요. 방문자가 페이지를 한 번 이상 클릭하거나 탭해야 트랩이 작동해요. 브라우저가 뒤로 가기 버튼을 보호하는 방식이기 때문이에요. 테스트하려면 랜딩을 열고 페이지 아무 곳이나 클릭한 다음 뒤로 가기를 누르세요.",
-        "instWordpress": "Orbitra 플러그인을 설치한 다음, 쇼트코드를 글, 페이지 또는 CF7 확인 페이지에 붙여넣으세요."
+        "instWordpress": "Cloakr 플러그인을 설치한 다음, 쇼트코드를 글, 페이지 또는 CF7 확인 페이지에 붙여넣으세요."
     },
     "costSync": {
         "title": "비용 동기화",

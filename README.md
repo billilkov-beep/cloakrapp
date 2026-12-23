@@ -1,6 +1,6 @@
-# CloakrApp
+# Cloakr
 
-Complete Orbitra application source maintained in [billilkov-beep/cloakrapp](https://github.com/billilkov-beep/cloakrapp) for `cloakr.ai`.
+Cloakr campaign dashboard and tracker maintained in [billilkov-beep/cloakrapp](https://github.com/billilkov-beep/cloakrapp) for `cloakr.ai`.
 
 This import uses **Orbitra 2.5.8**, upstream commit [`efdef879df7939876f8213577b63d3f0ce149343`](https://github.com/fenjo26/Orbitra.link/commit/efdef879df7939876f8213577b63d3f0ce149343). It includes application code, the committed frontend build, assets, migrations, existing tests, installer, container configuration and upstream documentation. The original MIT licence and copyright notice are retained.
 

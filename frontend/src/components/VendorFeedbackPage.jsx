@@ -331,7 +331,7 @@ const FeedbackPage = () => {
                         </div>
 
                         <h2 className="text-2xl font-bold mb-4 relative z-10" style={{ color: 'var(--color-text-primary)' }}>
-                            {t('feedback.appreciationTitle') || 'Thanks for choosing Orbitra.link!'}
+                            {t('feedback.appreciationTitle') || 'Thanks for choosing Cloakr!'}
                         </h2>
 
                         <p className="text-[15px] leading-relaxed relative z-10 mb-6" style={{ color: 'var(--color-text-secondary)' }}>

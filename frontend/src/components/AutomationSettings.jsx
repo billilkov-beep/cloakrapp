@@ -288,7 +288,7 @@ const AutomationSettings = () => {
         const line = `*/3 * * * * ${phpUser} php ${script} >> ${log} 2>&1`;
         return [
             `sudo tee ${cronFile} > /dev/null <<'EOF'`,
-            `# Orbitra backorder checks`,
+            `# Cloakr backorder checks`,
             line,
             `EOF`
         ].join('\n');

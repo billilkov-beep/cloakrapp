@@ -470,6 +470,7 @@ export default {
         "more": "Mehr"
     },
     "nav": {
+        "allTools": "Alle Werkzeuge",
         "mediaGallery": "Galerie",
         "navigation": "Navigation",
         "adminUsers": "Konten, Rollen und API-Schlüssel",
@@ -3176,7 +3177,7 @@ export default {
         "selectAll": "Alle Zeilen auswählen"
     },
     "extension": {
-        "title": "Orbitra Ads Manager Overlay",
+        "title": "Cloakr Ads Manager Overlay",
         "last3Days": "Letzte 3 Tage",
         "last4Days": "Letzte 4 Tage",
         "today": "Heute",
@@ -3680,7 +3681,7 @@ export default {
         "kclientPhpIntro": "Verbindet den Tracker mit mehrseitigen Websites.",
         "kclientJsIntro": "Für Website-Builder wie Shopify oder Tilda.",
         "jsBannerIntro": "Zeigt Banner auf Ihrer Website an und ermöglicht Split-Tests.",
-        "kclientPhpDesc": "Für eine Website oder Landingpage auf Ihrem eigenen PHP-Hosting. Ein paar Zeilen am Anfang von index.php: Der Tracker zählt den Besuch und wendet die Kampagnenregeln an – zeigt die Seite, leitet weiter oder zeigt Bots die White Page. In Orbitra hochgeladene Landingpages brauchen ihn nicht.",
+        "kclientPhpDesc": "Für eine Website oder Landingpage auf Ihrem eigenen PHP-Hosting. Ein paar Zeilen am Anfang von index.php: Der Tracker zählt den Besuch und wendet die Kampagnenregeln an – zeigt die Seite, leitet weiter oder zeigt Bots die White Page. In Cloakr hochgeladene Landingpages brauchen ihn nicht.",
         "kclientJsDesc": "Für eine Website oder Landingpage, in die Sie nur HTML einfügen können – Tilda, Shopify, Webflow, WordPress oder einfaches HTML auf Ihrem Hosting. Zählt den Besuch und wendet die Kampagnenregeln direkt im Browser an.",
         "jsBannerTitle": "JS-Werbung (Banner)",
         "jsBannerDesc": "Ein Bannerplatz auf Ihrer Website oder Landingpage. Der Tracker wählt das Banner, verteilt den Traffic zwischen Bannern und zählt Einblendungen und Klicks.",
@@ -3739,8 +3740,8 @@ export default {
         "install1": "Plugin-ZIP-Datei herunterladen",
         "install2": "Gehen Sie zu WordPress Admin → Plugins → Neu hinzufügen → Plugin hochladen",
         "install3": "Plugin aktivieren",
-        "install4": "In Einstellungen → Orbitra Tracker konfigurieren",
-        "pluginDesc": "Orbitra Tracker integrieren – geografische Weiterleitungen, Tracking-Pixel, Banner, Countdowns."
+        "install4": "In Einstellungen → Cloakr Tracker konfigurieren",
+        "pluginDesc": "Cloakr Tracker integrieren – geografische Weiterleitungen, Tracking-Pixel, Banner, Countdowns."
     },
     "migrations": {
         "title": "Datenbankmigrationen",
@@ -4185,7 +4186,7 @@ export default {
         "instPixel": "Klick-Pixel: in den HTML-Body der E-Mail oder des Banners. Conversion-Pixel: auf der Danke-Seite nach dem Formular.",
         "instWidgets": "Den Code im Landing-HTML direkt vor dem schließenden </body> einfügen.",
         "instBackButton": "Fügen Sie den Code direkt vor dem schließenden </body>-Tag Ihrer Landingpage ein. Die Falle greift, sobald der Besucher die Seite mindestens einmal angeklickt oder angetippt hat – so schützen Browser die Zurück-Taste. Test: Landingpage öffnen, irgendwo auf die Seite klicken, dann „Zurück“ drücken.",
-        "instWordpress": "Orbitra-Plugin installieren und die Shortcodes in Beiträge, Seiten oder die CF7-Bestätigungsseite einfügen."
+        "instWordpress": "Cloakr-Plugin installieren und die Shortcodes in Beiträge, Seiten oder die CF7-Bestätigungsseite einfügen."
     },
     "costSync": {
         "title": "Kosten-Sync",

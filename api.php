@@ -81,6 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 header('Content-Type: application/json');
 $action = $_GET['action'] ?? '';
+if ($action === 'create_redirect_campaign' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    define('CLOAKR_CREATE_REDIRECT_CAMPAIGN', true);
+    $action = 'save_campaign';
+    $_GET['action'] = $action;
+    $_REQUEST['action'] = $action;
+}
 
 // Public endpoints for landings / third-party sites: no session, no admin-IP
 // allowlist, no CSRF — see core/public_endpoints.php for why they sit here.
@@ -5729,6 +5735,32 @@ try {
         case 'save_campaign':
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $data = json_decode(orbitraRequestBody(), true);
+                if (defined('CLOAKR_CREATE_REDIRECT_CAMPAIGN')) {
+                    $name = is_string($data['name'] ?? null) ? trim($data['name']) : '';
+                    $destination = is_string($data['destination'] ?? null) ? trim($data['destination']) : '';
+                    $requestId = $data['request_id'] ?? null;
+                    $scheme = strtolower((string)parse_url($destination, PHP_URL_SCHEME));
+                    if ($name === '' || mb_strlen($name) > 160 || !is_string($requestId)
+                        || !preg_match('/^[0-9a-f]{32}$/D', $requestId)) {
+                        http_response_code(422);
+                        echo json_encode(['status' => 'error', 'message' => 'Enter a campaign name (up to 160 characters) and try again.']);
+                        break;
+                    }
+                    if (strlen($destination) > 2048 || !filter_var($destination, FILTER_VALIDATE_URL)
+                        || !in_array($scheme, ['http', 'https'], true) || !parse_url($destination, PHP_URL_HOST)
+                        || parse_url($destination, PHP_URL_USER) !== null || preg_match('/[\x00-\x20\x7f\\\\]/', $destination)) {
+                        http_response_code(422);
+                        echo json_encode(['status' => 'error', 'message' => 'Enter a complete HTTP or HTTPS destination URL without embedded credentials.']);
+                        break;
+                    }
+                    $alias = 'go-' . $requestId;
+                    $stream = [
+                        'name' => $name . ' destination', 'type' => 'regular', 'is_active' => 1,
+                        'schema_type' => 'redirect', 'filters' => [], 'collect_clicks' => 1,
+                        'schema_custom' => ['redirect_mode' => 'direct_url', 'direct_url' => $destination, 'redirect_type' => 'redirect'],
+                    ];
+                    $data = ['name' => $name, 'alias' => $alias, 'streams' => [$stream]];
+                }
                 $id = !empty($data['id']) ? (int) $data['id'] : null;
                 // Per-campaign scope (issue #6): updates only inside the
                 // user's granted/own set. A scope-limited user with write
@@ -5739,6 +5771,23 @@ try {
                         orbitraAssertCampaignInScope($campaignScope, $id, true);
                     } elseif (!$campaignScope['write']) {
                         orbitraDenyResourceAccess();
+                    }
+                }
+                if (defined('CLOAKR_CREATE_REDIRECT_CAMPAIGN')) {
+                    $lookup = $pdo->prepare('SELECT c.id, c.name, s.schema_custom_json FROM campaigns c LEFT JOIN streams s ON s.campaign_id=c.id WHERE c.alias=?');
+                    $lookup->execute([$alias]);
+                    $existing = $lookup->fetchAll(PDO::FETCH_ASSOC);
+                    if ($existing) {
+                        $priorId = (int)$existing[0]['id'];
+                        if ($campaignScope !== null) orbitraAssertCampaignInScope($campaignScope, $priorId, true);
+                        $priorStream = json_decode((string)$existing[0]['schema_custom_json'], true);
+                        if (count($existing) !== 1 || $existing[0]['name'] !== $name || ($priorStream['direct_url'] ?? '') !== $destination) {
+                            http_response_code(409);
+                            echo json_encode(['status' => 'error', 'message' => 'This creation request was already used. Open Create campaign again.']);
+                        } else {
+                            echo json_encode(['status' => 'success', 'data' => ['id' => $priorId, 'alias' => $alias]]);
+                        }
+                        break;
                     }
                 }
                 // A restricted editor loads a masked (null) cost_value; saving
@@ -6048,6 +6097,10 @@ try {
                     }
 
                     $pdo->commit();
+                    if (defined('CLOAKR_CREATE_REDIRECT_CAMPAIGN')) {
+                        echo json_encode(['status' => 'success', 'data' => ['id' => (int)$id, 'alias' => $alias]]);
+                        break;
+                    }
                     $stmtTokOut = $pdo->prepare("SELECT token FROM campaigns WHERE id = ? LIMIT 1");
                     $stmtTokOut->execute([(int) $id]);
                     $tokenOut = $stmtTokOut->fetchColumn();

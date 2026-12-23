@@ -1,4 +1,4 @@
-# Geeks of Cybernet operator runbook
+# Cloakr operator runbook
 
 Use the same approved product, material claims, price, and order terms on every public destination. Verify those facts before assigning tracking IDs or sending traffic.
 

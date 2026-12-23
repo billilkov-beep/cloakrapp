@@ -19,7 +19,7 @@ $escaped=orbitraGetPublicBrand($file);
 expect(htmlspecialchars($escaped['name'],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')==='test &amp; QA','HTML escaping contract.');
 expect($escaped['support_url']==='' && $escaped['favicon_url']==='/frontend/dist/favicon.svg','No credential-bearing URLs or path traversal.');
 $configured = orbitraGetPublicBrand();
-expect($configured['name'] === 'Geeks of Cybernet' && $configured['logo_url'] !== '' && $configured['logo_dark_url'] !== '', 'Configured wordmarks for the two themes.');
+expect($configured['name'] === 'Cloakr' && $configured['logo_url'] !== '' && $configured['logo_dark_url'] !== '', 'Configured wordmarks for the two themes.');
 foreach (['logo_url', 'logo_dark_url', 'favicon_url', 'icon192_url', 'icon512_url', 'apple_touch_icon_url'] as $field) {
     expect(is_file(dirname(__DIR__, 2) . $configured[$field]), 'Built asset exists: ' . $field);
 }

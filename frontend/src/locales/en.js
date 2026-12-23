@@ -470,6 +470,7 @@ export default {
         "more": "More"
     },
     "nav": {
+        "allTools": "All tools",
         "mediaGallery": "Content Gallery",
         "navigation": "Navigation",
         "adminUsers": "Accounts, roles and API keys",
@@ -3176,7 +3177,7 @@ export default {
         "selectAll": "Select all rows"
     },
     "extension": {
-        "title": "Orbitra Ads Manager Overlay",
+        "title": "Cloakr Ads Manager Overlay",
         "last3Days": "Last 3 Days",
         "last4Days": "Last 4 Days",
         "today": "Today",
@@ -3680,7 +3681,7 @@ export default {
         "kclientPhpIntro": "Connects the tracker to multi-page websites.",
         "kclientJsIntro": "For website builders like Shopify or Tilda.",
         "jsBannerIntro": "Displays banners on your site and allows split testing.",
-        "kclientPhpDesc": "For a site or landing on your own PHP hosting. A few lines at the top of index.php: the tracker counts the visit and applies the campaign rules — shows the page, redirects, or shows bots the white page. Landings uploaded to Orbitra don't need it.",
+        "kclientPhpDesc": "For a site or landing on your own PHP hosting. A few lines at the top of index.php: the tracker counts the visit and applies the campaign rules — shows the page, redirects, or shows bots the white page. Landings uploaded to Cloakr don't need it.",
         "kclientJsDesc": "For a site or landing where you can only add HTML — Tilda, Shopify, Webflow, WordPress or plain HTML on your own hosting. Counts the visit and applies the campaign rules right in the browser.",
         "jsBannerTitle": "JS Advertising (Banner)",
         "jsBannerDesc": "A banner slot for your site or landing. The tracker picks which banner to show, splits traffic between banners and counts views and clicks.",
@@ -3739,8 +3740,8 @@ export default {
         "install1": "Download the plugin ZIP file",
         "install2": "Go to WordPress Admin → Plugins → Add New → Upload Plugin",
         "install3": "Activate the plugin",
-        "install4": "Configure in Settings → Orbitra Tracker",
-        "pluginDesc": "Integrate Orbitra Tracker - geo redirects, tracking pixels, banners, countdowns."
+        "install4": "Configure in Settings → Cloakr Tracker",
+        "pluginDesc": "Integrate Cloakr Tracker - geo redirects, tracking pixels, banners, countdowns."
     },
     "migrations": {
         "title": "Database Migrations",
@@ -4185,7 +4186,7 @@ export default {
         "instPixel": "Click pixel: into the HTML body of your email or banner. Conversion pixel: on the Thank You page after the form.",
         "instWidgets": "Paste the code into your landing page HTML right before the closing </body> tag.",
         "instBackButton": "Paste the code into your landing page HTML right before the closing </body> tag. The trap fires once the visitor has clicked or tapped the page at least once — that is how browsers protect the Back button. To test: open the landing, click anywhere on the page, then press Back.",
-        "instWordpress": "Install the Orbitra plugin, then paste the shortcodes into your posts, pages or the CF7 confirmation page."
+        "instWordpress": "Install the Cloakr plugin, then paste the shortcodes into your posts, pages or the CF7 confirmation page."
     },
     "costSync": {
         "title": "Cost Sync",

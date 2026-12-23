@@ -446,7 +446,7 @@ const GeoDBPage = () => {
                             spellCheck="false"
                             value={urlInput}
                             onChange={(e) => setUrlInput(e.target.value)}
-                            placeholder="https://orbitra.link/geo/…"
+                            placeholder="https://example.com/geo/…"
                             disabled={urlLoading}
                             className="form-input"
                             style={{ maxWidth: '480px' }}

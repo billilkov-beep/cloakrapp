@@ -1,4 +1,4 @@
-# Orbitra v2.5.8 Tracker
+# Cloakr v2.5.8 Tracker
 
 **🌐 Язык: [English](README.md) | Русский**
 
@@ -9,7 +9,7 @@
 ![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite)
 ![Status: Production Ready](https://img.shields.io/badge/Status-Production_Ready-brightgreen)
 
-Orbitra — современная система управления трафиком и трекинга конверсий. Более простая и быстрая альтернатива Keitaro Tracker с сохранением полной совместимости по API и функциям.
+Cloakr — современная система управления трафиком и трекинга конверсий. Более простая и быстрая альтернатива Keitaro Tracker с сохранением полной совместимости по API и функциям.
 
 ## 🆕 Новое в v2.5.8
 

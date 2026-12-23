@@ -74,7 +74,7 @@ self.addEventListener('push', (event) => {
     try {
         payload = event.data ? event.data.json() : {};
     } catch (e) {
-        payload = { title: 'Orbitra', body: event.data ? event.data.text() : '' };
+        payload = { title: 'Cloakr', body: event.data ? event.data.text() : '' };
     }
     const icon = payload.icon || '/frontend/dist/icons/icon-192.png';
     const options = {
@@ -96,7 +96,7 @@ self.addEventListener('push', (event) => {
                 old.forEach((n) => n.close());
             } catch (e) { /* older engines: show anyway */ }
         }
-        await self.registration.showNotification(payload.title || 'Orbitra', options);
+        await self.registration.showNotification(payload.title || 'Cloakr', options);
     })());
 });
 

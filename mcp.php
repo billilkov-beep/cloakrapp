@@ -219,7 +219,7 @@ foreach ($messages as $msg) {
                     'capabilities' => ['tools' => ['listChanged' => false]],
                     'serverInfo' => [
                         'name' => 'orbitra',
-                        'title' => 'Orbitra Tracker',
+                        'title' => 'Cloakr Tracker',
                         'version' => defined('ORBITRA_VERSION') ? ORBITRA_VERSION : '0.0.0',
                     ],
                     'instructions' => 'Orbitra traffic tracker. Read tools cover metrics, campaigns, offers, '
